@@ -93,7 +93,7 @@
   .svc{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
   .svc .name{font-family:var(--serif);font-size:1.3rem;display:flex;align-items:baseline;gap:12px}
   .svc .name::after{content:"";flex:1;border-bottom:1px dotted var(--taupe);transform:translateY(-4px);opacity:.6}
-  .svc .price{font-family:var(--serif);font-size:1.3rem}
+  .svc .price{font-family:var(--serif);font-size:1.3rem;text-align:right}
   .svc .desc{font-size:.88rem;color:var(--muted)}
   .svc .dur{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);text-align:right}
   .panel{display:none}.panel.active{display:block;animation:fade .4s}
@@ -214,7 +214,7 @@
       <span class="badge">Our speciality</span>
       <svg viewBox="0 0 48 48" fill="none" stroke-width="1.4"><path d="M17 44V20c0-6 3-12 7-12s7 6 7 12v24"/><path d="M19 20c0-4 2-8 5-8s5 4 5 8"/><path d="M14 44h20"/></svg>
       <h3>Nails</h3>
-      <p>Manicures, pedicures, gel, BIAB, extensions and hand-painted nail art — finished with care and precision.</p>
+      <p>Manicures, pedicures, gel, BIAB, acrylic, extensions and nail art — finished with care and precision.</p>
       <span class="more">Explore nails →</span>
     </a>
     <a href="#hair" class="pillar reveal">
@@ -246,32 +246,61 @@
     </div>
     <div class="reveal">
       <div class="tabs" data-for="nails">
-        <button class="active" data-t="mani">Manicure</button>
-        <button data-t="pedi">Pedicure</button>
-        <button data-t="ext">Extensions &amp; BIAB</button>
-        <button data-t="art">Nail art &amp; extras</button>
+        <button class="active" data-t="hands">Hands</button>
+        <button data-t="feet">Feet</button>
+        <button data-t="both">Hands &amp; Feet</button>
+        <button data-t="ext">BIAB &amp; Extensions</button>
+        <button data-t="rem">Removals</button>
+        <button data-t="add">Add-ons &amp; Art</button>
       </div>
-      <div class="panel active" data-p="mani">
-        <div class="svc"><span class="name">Classic Manicure</span><span class="price">£25</span><span class="desc">Shape, cuticle care, hand massage and polish.</span><span class="dur">40 min</span></div>
-        <div class="svc"><span class="name">Gel Manicure</span><span class="price">£35</span><span class="desc">Long-lasting, high-shine gel colour with full prep.</span><span class="dur">50 min</span></div>
-        <div class="svc"><span class="name">Sora Signature Manicure</span><span class="price">£45</span><span class="desc">Gel manicure with exfoliation, mask and extended massage.</span><span class="dur">70 min</span></div>
-        <div class="svc"><span class="name">Gel Removal &amp; Tidy</span><span class="price">£15</span><span class="desc">Gentle soak-off, shape and nourishing oil.</span><span class="dur">25 min</span></div>
+      <div class="panel active" data-p="hands">
+        <div class="svc"><span class="name">Polish Hands</span><span class="price">£17</span><span class="desc"></span><span class="dur">20 min</span></div>
+        <div class="svc"><span class="name">Classic Manicure</span><span class="price">£25</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Gel Polish Hands</span><span class="price">£28</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Gel Manicure</span><span class="price">£35</span><span class="desc"></span><span class="dur">45 min</span></div>
       </div>
-      <div class="panel" data-p="pedi">
-        <div class="svc"><span class="name">Classic Pedicure</span><span class="price">£32</span><span class="desc">Soak, shape, cuticle care, hard-skin removal and polish.</span><span class="dur">50 min</span></div>
-        <div class="svc"><span class="name">Gel Pedicure</span><span class="price">£40</span><span class="desc">Full pedicure finished with long-lasting gel.</span><span class="dur">60 min</span></div>
-        <div class="svc"><span class="name">Sora Signature Pedicure</span><span class="price">£52</span><span class="desc">Gel pedicure with scrub, mask and warm-towel massage.</span><span class="dur">75 min</span></div>
+      <div class="panel" data-p="feet">
+        <div class="svc"><span class="name">Polish Toes</span><span class="price">£17</span><span class="desc"></span><span class="dur">20 min</span></div>
+        <div class="svc"><span class="name">Gel Polish Toes</span><span class="price">£28</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Classic Pedicure</span><span class="price">£38</span><span class="desc"></span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Gel Pedicure</span><span class="price">£48</span><span class="desc"></span><span class="dur">50 min</span></div>
+        <div class="svc"><span class="name">SORA Spa Pedicure</span><span class="price">£60</span><span class="desc"></span><span class="dur">75 min</span></div>
+      </div>
+      <div class="panel" data-p="both">
+        <div class="svc"><span class="name">Polish Hands &amp; Toes</span><span class="price">£32</span><span class="desc"></span><span class="dur">40 min</span></div>
+        <div class="svc"><span class="name">Gel Hands &amp; Feet</span><span class="price">£53</span><span class="desc"></span><span class="dur">60 min</span></div>
+        <div class="svc"><span class="name">Gel Pedicure &amp; Gel Manicure</span><span class="price">£80</span><span class="desc"></span><span class="dur">115 min</span></div>
       </div>
       <div class="panel" data-p="ext">
-        <div class="svc"><span class="name">BIAB Overlay</span><span class="price">£40</span><span class="desc">Builder gel to strengthen and grow your natural nails.</span><span class="dur">60 min</span></div>
-        <div class="svc"><span class="name">BIAB Infill</span><span class="price">£36</span><span class="desc">Rebalance and refresh an existing BIAB set.</span><span class="dur">55 min</span></div>
-        <div class="svc"><span class="name">Gel Extensions — Full Set</span><span class="price">£55</span><span class="desc">Sculpted length and shape, finished in colour of choice.</span><span class="dur">90 min</span></div>
-        <div class="svc"><span class="name">Gel Extensions — Infill</span><span class="price">£42</span><span class="desc">Maintain your set, two to three weeks after application.</span><span class="dur">70 min</span></div>
+        <div class="svc"><span class="name">BIAB on Natural Nail</span><span class="price">£48</span><span class="desc"></span><span class="dur">60 min</span></div>
+        <div class="svc"><span class="name">BIAB Extension</span><span class="price">£58</span><span class="desc"></span><span class="dur">75 min</span></div>
+        <div class="svc"><span class="name">BIAB Infill</span><span class="price">£40</span><span class="desc"></span><span class="dur">50 min</span></div>
+        <div class="svc"><span class="name">Full Set Gel Extensions</span><span class="price">£55</span><span class="desc"></span><span class="dur">60 min</span></div>
+        <div class="svc"><span class="name">Full Set with Polish (normal colour)</span><span class="price">£40</span><span class="desc"></span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Acrylic Gel Infill</span><span class="price">£45</span><span class="desc"></span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Acrylic Infill with Polish</span><span class="price">£35</span><span class="desc"></span><span class="dur">45 min</span></div>
       </div>
-      <div class="panel" data-p="art">
-        <div class="svc"><span class="name">Simple Art</span><span class="price">from £5</span><span class="desc">French tips, dots, lines or chrome on selected nails.</span><span class="dur">+10 min</span></div>
-        <div class="svc"><span class="name">Detailed Art</span><span class="price">from £15</span><span class="desc">Hand-painted designs, gems and 3D detail.</span><span class="dur">+30 min</span></div>
-        <div class="svc"><span class="name">Nail Repair</span><span class="price">£5</span><span class="desc">Per nail.</span><span class="dur">10 min</span></div>
+      <div class="panel" data-p="rem">
+        <div class="svc"><span class="name">Gel Removal only</span><span class="price">£12</span><span class="desc"></span><span class="dur">20 min</span></div>
+        <div class="svc"><span class="name">BIAB Removal only</span><span class="price">£18</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Acrylic Removal only</span><span class="price">£20</span><span class="desc"></span><span class="dur">30 min</span></div>
+      </div>
+      <div class="panel" data-p="add">
+        <div class="svc-group">
+        <p class="eyebrow">Removing your old set</p>
+        <div class="svc"><span class="name">Gel Removal</span><span class="price">+£5</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">BIAB Removal</span><span class="price">+£8</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Acrylic Removal</span><span class="price">+£10</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
+        </div>
+        <div class="svc-group">
+        <p class="eyebrow">Extras</p>
+        <div class="svc"><span class="name">Manicure Add-on</span><span class="price">+£5</span><span class="desc">Add a manicure to your BIAB or acrylic set.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">French Tips</span><span class="price">+£10</span><span class="desc"></span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Chrome / Cat Eye</span><span class="price">+£10</span><span class="desc"></span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Simple Nail Art</span><span class="price">from £10</span><span class="desc"></span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Detailed Nail Art</span><span class="price">on request</span><span class="desc">Priced by design.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Nail Repair</span><span class="price">£5</span><span class="desc">Per nail.</span><span class="dur"></span></div>
+        </div>
       </div>
     </div>
   </div>
