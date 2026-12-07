@@ -27,7 +27,7 @@
           '<button class="offer-x" aria-label="Close"></button>'+
           '<div class="offer-img"><img src="assets/nails-800.jpg" alt=""></div>'+
           '<div class="offer-body">'+
-            '<img class="mark" src="assets/logo-mark.png" alt="">'+
+            '<img class="mark" src="assets/logo-mark'+(document.documentElement.dataset.theme==='dark'?'-light':'')+'.png" alt="">'+
             '<p class="eyebrow">A welcome from Sora</p>'+
             '<h2 id="offer-title">10% off your <em>first visit</em></h2>'+
             '<p>Follow us on Instagram at <span class="ig-handle">@sorasoraldn</span>, then show us at your appointment to enjoy 10% off your first visit.</p>'+
@@ -45,6 +45,25 @@
       }, delay);
     }
   }catch(e){}
+
+  // Light / dark mode
+  const root = document.documentElement;
+  const swapLogos = dark => document.querySelectorAll('img[src*="logo-mark"]').forEach(im => {
+    if (im.closest('.newsletter') || im.closest('.m-card') || im.closest('.curtain')) return;
+    im.src = im.getAttribute('src').replace(/logo-mark(-light)?\.png/, dark ? 'logo-mark-light.png' : 'logo-mark.png');
+  });
+  const applyTheme = (dark, animate) => {
+    if (animate) { root.classList.add('theme-anim'); setTimeout(() => root.classList.remove('theme-anim'), 700); }
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    swapLogos(dark);
+    document.querySelectorAll('.theme-btn').forEach(b => b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'));
+  };
+  applyTheme(root.dataset.theme === 'dark', false);
+  document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    applyTheme(dark, true);
+    try { localStorage.setItem('soraTheme', dark ? 'dark' : 'light'); } catch (e) {}
+  }));
 
   // Gallery lightbox
   const lb = document.querySelector('.lightbox');
@@ -116,8 +135,12 @@
     el.style.setProperty('--rd',Math.min(i*0.14,0.56)+'s'); groups.set(parent,i+1);
   });
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    // Elements hidden with clip-path never report as visible, so watch their parent instead
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){(en.target._rv||[en.target]).forEach(function(el){el.classList.add('in')});io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){
+      if(el.matches('.story-visual')){var p=el.parentElement;(p._rv=p._rv||[]).push(el);io.observe(p)}
+      else io.observe(el);
+    });
   } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
 
   // Soft fade between pages
