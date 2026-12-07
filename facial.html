@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script>try{if(localStorage.getItem("soraTheme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{var d=document.documentElement,l=localStorage.getItem("soraLang");if(localStorage.getItem("soraTheme")==="dark")d.dataset.theme="dark";if(l&&l!=="en"){d.classList.add("i18n-wait");d.dataset.lang=l}}catch(e){}</script>
 </head>
 <body>
 
@@ -74,5 +74,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
