@@ -31,8 +31,13 @@
     document.getElementById('thanks').textContent='Thank you — you’re on the list.';
   };
 
-  // Mobile menu closes on tap
-  document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.links').classList.remove('open')})});
+  // Mobile menu (full-screen)
+  var menuBtn=document.querySelector('.menu-btn'), links=document.querySelector('.links');
+  function setMenu(open){ if(!links) return; links.classList.toggle('open',open); document.body.classList.toggle('menu-open',open);
+    if(menuBtn){menuBtn.setAttribute('aria-expanded',open?'true':'false');menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');} }
+  if(menuBtn) menuBtn.addEventListener('click',function(){ setMenu(!links.classList.contains('open')); });
+  document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setMenu(false); });
 
   // Header shadow / shrink on scroll
   var header=document.querySelector('header');

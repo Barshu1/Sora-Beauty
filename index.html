@@ -16,7 +16,7 @@
 
 <header>
   <nav class="wrap">
-    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     <div class="links">
       <a href="nails.html">Nails</a>
       <a href="hair.html">Hair</a>
@@ -31,7 +31,7 @@
 </header>
 
 <section class="hero lux">
-  <div class="hero-media"><img src="assets/hero.jpg" alt="Inside the Sora studio: styling chairs, softly lit mirrors and a curved lounge sofa" fetchpriority="high"></div>
+  <div class="hero-media"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 2000w" sizes="100vw" alt="Inside the Sora studio: styling chairs, softly lit mirrors and a curved lounge sofa" fetchpriority="high"></div>
   <div class="hero-shade"></div>
   <div class="kanji">そら</div>
   <div class="hero-inner">
@@ -50,17 +50,17 @@
   <div class="wrap">
     <a href="nails.html" class="pillar main reveal">
       <span class="badge">Our speciality</span>
-      <div class="thumb"><img src="assets/nails.jpg" alt="The nail area" loading="lazy"></div>      <h3>Nails</h3>
+      <div class="thumb"><img src="assets/nails.jpg" srcset="assets/nails-800.jpg 800w, assets/nails.jpg 1400w" sizes="(max-width: 960px) 92vw, 40vw" alt="The nail area" loading="lazy"></div>      <h3>Nails</h3>
       <p>Manicures, pedicures, gel, BIAB, acrylic, extensions and nail art — finished with care and precision.</p>
       <span class="more">View nail menu →</span>
     </a>
     <a href="hair.html" class="pillar reveal">
-      <div class="thumb"><img src="assets/hair.jpg" alt="The hair styling area" loading="lazy"></div>      <h3>Hair</h3>
+      <div class="thumb"><img src="assets/hair.jpg" srcset="assets/hair-800.jpg 800w, assets/hair.jpg 1400w" sizes="(max-width: 960px) 92vw, 40vw" alt="The hair styling area" loading="lazy"></div>      <h3>Hair</h3>
       <p>Cuts, blow-dries, colour and treatments for healthy, easy hair.</p>
       <span class="more">View hair menu →</span>
     </a>
     <a href="facial.html" class="pillar reveal">
-      <div class="thumb"><img src="assets/facial.jpg" alt="The facial treatment room" loading="lazy" style="object-position:50% 65%"></div>      <h3>Facial</h3>
+      <div class="thumb"><img src="assets/facial.jpg" srcset="assets/facial-800.jpg 800w, assets/facial.jpg 1280w" sizes="(max-width: 960px) 92vw, 40vw" alt="The facial treatment room" loading="lazy" style="object-position:50% 65%"></div>      <h3>Facial</h3>
       <p>Restoring facials tailored to your skin, from deep cleanse to glow.</p>
       <span class="more">View facial menu →</span>
     </a>
