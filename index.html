@@ -85,6 +85,7 @@
   .menu-intro p{color:var(--body);margin-bottom:28px;max-width:380px}
   .visual{aspect-ratio:4/3;margin-bottom:30px;position:relative;overflow:hidden;display:grid;place-items:center}
   .visual.photo img{width:100%;height:100%;object-fit:cover}
+  .visual.wide{aspect-ratio:16/9;margin-top:-14px}
   .visual svg{width:42%;stroke:var(--brand);opacity:.55}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
   .tabs button{background:none;border:1px solid var(--line);padding:9px 18px;border-radius:40px;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--muted);transition:.25s}
@@ -309,9 +310,8 @@
 <section class="menu-section alt" id="hair">
   <div class="wrap menu-layout">
     <div class="menu-intro reveal">
-      <div class="visual" style="background:linear-gradient(160deg,#ddd2c3,#efe9e0)">
-        <svg viewBox="0 0 120 90" fill="none" stroke-width="1.2"><path d="M20 70c20-10 30-40 40-60M40 80c16-14 26-44 30-70M60 84c12-16 20-46 20-74M80 82c8-18 14-44 12-70"/></svg>
-      </div>
+      <div class="visual photo"><img src="assets/hair.jpg" alt="The hair styling area at Sora: tan styling chairs in front of softly lit, curved mirrors" loading="lazy"></div>
+      <div class="visual photo wide"><img style="object-position:50% 72%" src="assets/hair-wash.jpg" alt="The calm wash area with two basins and warm lit shelves" loading="lazy"></div>
       <p class="eyebrow">Hair</p>
       <h2>Hair</h2>
       <p>Thoughtful cuts and colour that suit your hair, your face and your everyday — easy to live with, lovely to wear.</p>
