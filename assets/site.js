@@ -46,6 +46,39 @@
     }
   }catch(e){}
 
+  // Gallery lightbox
+  const lb = document.querySelector('.lightbox');
+  const gItems = [...document.querySelectorAll('.g-open')];
+  if (lb && gItems.length) {
+    const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+    let cur = 0, lastFocus = null, touchX = null;
+    const show = i => {
+      cur = (i + gItems.length) % gItems.length;
+      const b = gItems[cur], im = b.querySelector('img');
+      lbImg.src = b.dataset.full; lbImg.alt = im.alt;
+      lbCap.textContent = b.parentElement.querySelector('figcaption').textContent;
+    };
+    const open = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.classList.add('lb-open'); lb.querySelector('.lb-x').focus(); };
+    const close = () => { lb.hidden = true; document.body.classList.remove('lb-open'); lbImg.src = ''; if (lastFocus) lastFocus.focus(); };
+    gItems.forEach((b, i) => b.addEventListener('click', () => open(i)));
+    lb.querySelector('.lb-x').addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+    document.addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    });
+  }
+
   // Service menu tabs
   document.querySelectorAll('.tabs').forEach(function(tabs){
     var scope=tabs.parentElement;
