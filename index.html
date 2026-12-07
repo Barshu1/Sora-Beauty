@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sora Beauty — Skincare as light as the sky</title>
+<meta name="description" content="Sora Beauty: gentle, considered skincare inspired by the open sky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#cfe0ee; --sky-deep:#8fb1cc; --blush:#f3dcd6; --cream:#faf7f3;
+    --ink:#2a3440; --muted:#6b7684; --line:#e4e0da;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+  .btn{display:inline-block;padding:14px 30px;border:1px solid var(--ink);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;transition:.3s;cursor:pointer;background:transparent;font-family:var(--sans);color:var(--ink)}
+  .btn:hover{background:var(--ink);color:var(--cream)}
+  .btn.solid{background:var(--ink);color:var(--cream)}
+  .btn.solid:hover{background:transparent;color:var(--ink)}
+
+  /* Announcement + nav */
+  .announce{background:var(--ink);color:var(--cream);text-align:center;font-size:.75rem;letter-spacing:.12em;padding:9px 16px}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,247,243,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:var(--serif);font-size:1.7rem;letter-spacing:.32em;text-transform:uppercase}
+  .logo span{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.5em;color:var(--muted);margin-top:-4px;text-align:center}
+  .links{display:flex;gap:34px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+  .links a{position:relative}
+  .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:.3s}
+  .links a:hover::after{width:100%}
+  .icons{display:flex;gap:20px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .menu-btn{display:none;background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+
+  /* Hero */
+  .hero{position:relative;min-height:88vh;display:grid;place-items:center;overflow:hidden;
+    background:linear-gradient(180deg,#b9d1e5 0%,#d7e5f0 38%,#f1e3df 78%,var(--cream) 100%)}
+  .cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(6px);animation:drift linear infinite}
+  .c1{width:520px;height:180px;top:14%;left:-10%;animation-duration:70s}
+  .c2{width:380px;height:140px;top:30%;left:60%;animation-duration:90s;opacity:.8}
+  .c3{width:620px;height:220px;top:58%;left:20%;animation-duration:110s;opacity:.7}
+  @keyframes drift{from{transform:translateX(-8vw)}to{transform:translateX(18vw)}}
+  .hero-inner{position:relative;text-align:center;padding:80px 20px;max-width:780px}
+  .hero h1{font-size:clamp(3rem,7vw,5.6rem);margin:18px 0 22px}
+  .hero h1 em{font-style:italic;color:#5d7f9c}
+  .hero p{font-size:1.08rem;color:#4b5663;max-width:520px;margin:0 auto 38px}
+  .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .kanji{position:absolute;right:6%;bottom:8%;font-family:serif;font-size:9rem;color:rgba(255,255,255,.55);writing-mode:vertical-rl;user-select:none}
+
+  section{padding:110px 0}
+  .center{text-align:center}
+  .section-head{margin-bottom:60px}
+  .section-head h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-top:12px}
+
+  /* Values strip */
+  .values{padding:46px 0;border-bottom:1px solid var(--line)}
+  .values .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .values div{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .values b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:4px}
+
+  /* Products */
+  .filters{display:flex;gap:10px;justify-content:center;margin-bottom:46px;flex-wrap:wrap}
+  .filters button{background:none;border:1px solid var(--line);padding:9px 20px;border-radius:40px;font-family:var(--sans);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--muted);transition:.25s}
+  .filters button.active,.filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .card{cursor:pointer}
+  .card .img{aspect-ratio:4/5;position:relative;display:grid;place-items:center;overflow:hidden;margin-bottom:18px;transition:.4s}
+  .card:hover .img{transform:translateY(-4px)}
+  .bottle{width:34%;height:58%;border-radius:14px 14px 10px 10px;position:relative;box-shadow:0 18px 30px rgba(42,52,64,.12)}
+  .bottle::before{content:"";position:absolute;top:-16%;left:30%;width:40%;height:16%;background:var(--ink);border-radius:4px 4px 0 0}
+  .bottle::after{content:"SORA";position:absolute;top:42%;left:0;right:0;text-align:center;font-family:var(--serif);letter-spacing:.3em;font-size:.72rem;color:rgba(42,52,64,.7)}
+  .jar{width:52%;height:30%;border-radius:10px;position:relative;box-shadow:0 18px 30px rgba(42,52,64,.12)}
+  .jar::before{content:"";position:absolute;top:-22%;left:-3%;width:106%;height:26%;background:#e9e4dd;border-radius:8px}
+  .jar::after{content:"SORA";position:absolute;top:38%;left:0;right:0;text-align:center;font-family:var(--serif);letter-spacing:.3em;font-size:.72rem;color:rgba(42,52,64,.7)}
+  .tag{position:absolute;top:14px;left:14px;background:var(--cream);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px}
+  .card h3{font-size:1.35rem}
+  .card .meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:4px}
+  .card .add{margin-top:14px;width:100%;opacity:0;transform:translateY(6px);transition:.3s}
+  .card:hover .add{opacity:1;transform:none}
+
+  /* Story */
+  .story{background:#fff}
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .story-visual{aspect-ratio:4/5;background:linear-gradient(160deg,#c3d8ea,#f3dcd6);position:relative;overflow:hidden}
+  .story-visual .sun{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6ef,#f7d9cc 70%,transparent 71%);top:22%;left:27%}
+  .story-visual .horizon{position:absolute;bottom:0;left:0;right:0;height:34%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.75))}
+  .story h2{font-size:clamp(2.2rem,4vw,3.3rem);margin:14px 0 26px}
+  .story p{color:#4b5663;margin-bottom:18px;max-width:480px}
+  .story .sig{font-family:var(--serif);font-style:italic;font-size:1.5rem;margin:28px 0}
+
+  /* Ritual */
+  .ritual{background:linear-gradient(180deg,var(--cream),#eef3f8)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:40px 28px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0}
+  .step .n{font-family:var(--serif);font-size:3rem;color:var(--sky-deep);line-height:1}
+  .step h3{font-size:1.6rem;margin:16px 0 10px}
+  .step p{font-size:.92rem;color:var(--muted)}
+
+  /* Ingredients */
+  .ingredients .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .ing{padding:44px 34px;background:#fff;border:1px solid var(--line);transition:.3s}
+  .ing:hover{border-color:var(--sky-deep)}
+  .ing .dot{width:54px;height:54px;border-radius:50%;margin-bottom:24px}
+  .ing h3{font-size:1.7rem;margin-bottom:6px}
+  .ing .jp{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .ing p{font-size:.93rem;color:#4b5663}
+
+  /* Newsletter */
+  .newsletter{background:var(--ink);color:var(--cream);text-align:center}
+  .newsletter h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:12px 0 16px}
+  .newsletter p{color:#b8c2cd;margin-bottom:36px}
+  .newsletter .eyebrow{color:#9fb0c1}
+  .newsletter form{display:flex;max-width:480px;margin:0 auto;border-bottom:1px solid #6d7b8a}
+  .newsletter input{flex:1;background:none;border:0;padding:14px 4px;color:var(--cream);font-family:var(--sans);font-size:.95rem;outline:none}
+  .newsletter input::placeholder{color:#8794a2}
+  .newsletter button{background:none;border:0;color:var(--cream);letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;cursor:pointer;font-family:var(--sans)}
+  .thanks{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--sky);min-height:1.5em}
+
+  footer{padding:70px 0 34px;font-size:.88rem;color:var(--muted)}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+  .foot h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:16px}
+  .foot li{list-style:none;margin-bottom:9px}
+  .foot a:hover{color:var(--ink)}
+  .legal{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;font-size:.78rem}
+
+  /* Cart toast */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--cream);padding:14px 26px;font-size:.85rem;letter-spacing:.06em;transition:.4s;z-index:99}
+  .toast.show{transform:translate(-50%,0)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step:nth-child(2){border-right:0}
+    .step{border-bottom:1px solid var(--line)}
+    .story .wrap{grid-template-columns:1fr;gap:50px}
+    .ingredients .wrap{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .values .wrap{grid-template-columns:repeat(2,1fr);gap:30px}
+    .kanji{display:none}
+  }
+  @media (max-width:760px){
+    .links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--cream);padding:24px 28px;gap:20px;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+    .icons .acct{display:none}
+    .card .add{opacity:1;transform:none}
+  }
+  @media (max-width:520px){
+    .grid,.steps{grid-template-columns:1fr}
+    .step{border-right:0}
+    .legal{flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Complimentary shipping on orders over £50 &nbsp;·&nbsp; Free sample with every order</div>
+
+<header>
+  <nav class="wrap">
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="#shop">Shop</a>
+      <a href="#ritual">Ritual</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#story">Our Story</a>
+    </div>
+    <a href="#" class="logo">Sora<span>beauty</span></a>
+    <div class="icons">
+      <a href="#" class="acct">Account</a>
+      <a href="#" id="bag">Bag (<span id="count">0</span>)</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="kanji">空</div>
+  <div class="hero-inner">
+    <p class="eyebrow">Sora · 空 · the sky</p>
+    <h1>Skin as light as <em>open sky</em></h1>
+    <p>Gentle, considered skincare made with fewer, better ingredients — for a complexion that feels weightless, calm and clear.</p>
+    <div class="ctas">
+      <a href="#shop" class="btn solid">Shop the collection</a>
+      <a href="#ritual" class="btn">Discover the ritual</a>
+    </div>
+  </div>
+</section>
+
+<div class="values">
+  <div class="wrap">
+    <div><b>Clean</b>Thoughtful formulas</div>
+    <div><b>Cruelty-free</b>Never tested on animals</div>
+    <div><b>Gentle</b>For sensitive skin</div>
+    <div><b>Refillable</b>Less packaging</div>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">The Collection</p>
+      <h2>Essentials for every sky</h2>
+    </div>
+    <div class="filters">
+      <button class="active" data-f="all">All</button>
+      <button data-f="cleanse">Cleanse</button>
+      <button data-f="treat">Treat</button>
+      <button data-f="hydrate">Hydrate</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-visual reveal"><div class="sun"></div><div class="horizon"></div></div>
+    <div class="reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2>Beauty that breathes</h2>
+      <p>Sora means “sky” in Japanese — a reminder of space, light and calm. We believe skincare should feel the same: uncomplicated, soothing, and quietly effective.</p>
+      <p>Every Sora formula starts with a short list of purposeful ingredients, balanced to respect your skin’s natural barrier rather than overwhelm it. No noise, no clutter — just what your skin needs.</p>
+      <p class="sig">— The Sora team</p>
+      <a href="#ingredients" class="btn">Our ingredients</a>
+    </div>
+  </div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">The Sora Ritual</p>
+      <h2>Four steps to clear skies</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="n">01</div><h3>Cleanse</h3><p>Melt away the day with a soft, low-foam cleanser that never leaves skin tight.</p></div>
+      <div class="step"><div class="n">02</div><h3>Prepare</h3><p>A light essence restores balance and readies skin to drink in what follows.</p></div>
+      <div class="step"><div class="n">03</div><h3>Treat</h3><p>Targeted serums for glow, clarity and calm — chosen for what your skin asks for.</p></div>
+      <div class="step"><div class="n">04</div><h3>Protect</h3><p>Seal in moisture by night; shield with SPF by day. Weightless, always.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ingredients" id="ingredients">
+  <div class="section-head center reveal">
+    <p class="eyebrow">Key Ingredients</p>
+    <h2>Rooted in ritual</h2>
+  </div>
+  <div class="wrap">
+    <div class="ing reveal"><div class="dot" style="background:radial-gradient(circle at 35% 35%,#fff,#efe8dc)"></div><h3>Rice Ferment</h3><p class="jp">Kome</p><p>A traditional brightener that softens texture and leaves skin luminous and smooth.</p></div>
+    <div class="ing reveal"><div class="dot" style="background:radial-gradient(circle at 35% 35%,#e8f2df,#a9c79a)"></div><h3>Green Tea</h3><p class="jp">Ryokucha</p><p>Rich in antioxidants that help calm redness and defend against daily stressors.</p></div>
+    <div class="ing reveal"><div class="dot" style="background:radial-gradient(circle at 35% 35%,#fde9ee,#eab3c0)"></div><h3>Cherry Blossom</h3><p class="jp">Sakura</p><p>A delicate extract that soothes, hydrates and gives skin a soft, healthy glow.</p></div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="wrap">
+    <p class="eyebrow">Join the Sora circle</p>
+    <h2>A little light in your inbox</h2>
+    <p>New launches, skincare notes and 10% off your first order.</p>
+    <form id="nl">
+      <input type="email" placeholder="Your email address" required aria-label="Email address">
+      <button type="submit">Subscribe →</button>
+    </form>
+    <div class="thanks" id="thanks"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="text-align:left;margin-bottom:16px">Sora</div>
+        <p style="max-width:280px">Gentle, considered skincare inspired by the open sky.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Cleanse</a></li><li><a href="#shop">Treat</a></li><li><a href="#shop">Hydrate</a></li><li><a href="#shop">Gift sets</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#story">Our story</a></li><li><a href="#ingredients">Ingredients</a></li><li><a href="#ritual">The ritual</a></li><li><a href="#">Journal</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Contact</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Sora Beauty. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const products = [
+    {name:"Cloud Cleansing Milk", cat:"cleanse", size:"150 ml", price:28, shape:"bottle", bg:"linear-gradient(160deg,#dfe9f2,#f6f1ec)", col:"#f4f7fa", tag:"Bestseller"},
+    {name:"Dawn Rice Essence", cat:"treat", size:"120 ml", price:34, shape:"bottle", bg:"linear-gradient(160deg,#f6e7df,#fbf6f1)", col:"#fbf3ea"},
+    {name:"Sakura Glow Serum", cat:"treat", size:"30 ml", price:46, shape:"bottle", bg:"linear-gradient(160deg,#f4dbe0,#faf2f0)", col:"#f8e4e8", tag:"New"},
+    {name:"Skyline Moisture Cream", cat:"hydrate", size:"50 ml", price:42, shape:"jar", bg:"linear-gradient(160deg,#d6e4ef,#eef3f7)", col:"#f6f9fb"},
+    {name:"Matcha Clarifying Mask", cat:"treat", size:"75 ml", price:32, shape:"jar", bg:"linear-gradient(160deg,#e2ecdc,#f5f7f1)", col:"#e9f1e2"},
+    {name:"Mist Balancing Toner", cat:"cleanse", size:"200 ml", price:26, shape:"bottle", bg:"linear-gradient(160deg,#e3edf5,#f7f5f2)", col:"#eef4f9"},
+    {name:"Twilight Night Balm", cat:"hydrate", size:"50 ml", price:48, shape:"jar", bg:"linear-gradient(160deg,#d8d6e8,#f1eff5)", col:"#ecebf4"},
+    {name:"Halo Eye Cream", cat:"hydrate", size:"15 ml", price:38, shape:"jar", bg:"linear-gradient(160deg,#f2e6d9,#faf6f0)", col:"#f8f0e6"}
+  ];
+  const grid = document.getElementById('grid');
+  function render(f){
+    grid.innerHTML = products.filter(p=>f==='all'||p.cat===f).map(p=>`
+      <div class="card">
+        <div class="img" style="background:${p.bg}">
+          ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+          <div class="${p.shape}" style="background:${p.col}"></div>
+        </div>
+        <h3>${p.name}</h3>
+        <div class="meta"><span>${p.size}</span><span>£${p.price}</span></div>
+        <button class="btn add" data-name="${p.name}">Add to bag</button>
+      </div>`).join('');
+  }
+  render('all');
+  document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); render(b.dataset.f);
+  });
+  let count=0; const toast=document.getElementById('toast');
+  grid.addEventListener('click',e=>{
+    const b=e.target.closest('.add'); if(!b) return;
+    document.getElementById('count').textContent=++count;
+    toast.textContent=`${b.dataset.name} added to your bag`;
+    toast.classList.add('show'); clearTimeout(toast.t);
+    toast.t=setTimeout(()=>toast.classList.remove('show'),2200);
+  });
+  document.getElementById('nl').onsubmit=e=>{
+    e.preventDefault(); e.target.reset();
+    document.getElementById('thanks').textContent='Welcome to the Sora circle — check your inbox.';
+  };
+  document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>document.querySelector('.links').classList.remove('open'));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
