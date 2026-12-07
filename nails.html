@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nails — Sora Beauty</title>
+<meta name="description" content="Nail menu and prices at Sora Beauty: manicures, pedicures, gel, BIAB, acrylic, extensions and nail art.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="announce">Now taking bookings &nbsp;·&nbsp; Nails, hair &amp; facials by appointment</div>
+
+<header>
+  <nav class="wrap">
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="nails.html" class="active">Nails</a>
+      <a href="hair.html">Hair</a>
+      <a href="facial.html">Facial</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit</a>
+    </div>
+    <a href="index.html" class="logo" aria-label="Sora Beauty home"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></a>
+    <a href="contact.html" class="btn small solid nav-book">Book now</a>
+  </nav>
+</header>
+
+<section class="menu-section page-top" style="border-top:0" id="nails">
+  <div class="wrap menu-layout">
+    <div class="menu-intro reveal">
+      <div class="visual photo"><img src="assets/nails.jpg" alt="The nail area at Sora: manicure chairs in front of arched shelves of polish, with pedicure seats to the side" loading="lazy"></div>
+      <p class="eyebrow">Our speciality</p>
+      <h1>Nails</h1>
+      <p>From a clean, classic manicure to sculpted extensions and detailed art, every set is shaped, prepped and finished by hand.</p>
+      <a href="#contact" class="btn solid">Book nails</a>
+    </div>
+    <div class="reveal">
+      <div class="tabs" data-for="nails">
+        <button class="active" data-t="hands">Hands</button>
+        <button data-t="feet">Feet</button>
+        <button data-t="both">Hands &amp; Feet</button>
+        <button data-t="ext">BIAB &amp; Extensions</button>
+        <button data-t="rem">Removals</button>
+        <button data-t="add">Add-ons &amp; Art</button>
+      </div>
+      <div class="panel active" data-p="hands">
+        <div class="svc"><span class="name">Polish Hands</span><span class="price">£17</span><span class="desc"></span><span class="dur">20 min</span></div>
+        <div class="svc"><span class="name">Classic Manicure</span><span class="price">£25</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Gel Polish Hands</span><span class="price">£28</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Gel Manicure</span><span class="price">£35</span><span class="desc"></span><span class="dur">45 min</span></div>
+      </div>
+      <div class="panel" data-p="feet">
+        <div class="svc"><span class="name">Polish Toes</span><span class="price">£17</span><span class="desc"></span><span class="dur">20 min</span></div>
+        <div class="svc"><span class="name">Gel Polish Toes</span><span class="price">£28</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Classic Pedicure</span><span class="price">£38</span><span class="desc"></span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Gel Pedicure</span><span class="price">£48</span><span class="desc"></span><span class="dur">50 min</span></div>
+        <div class="svc"><span class="name">SORA Spa Pedicure</span><span class="price">£60</span><span class="desc"></span><span class="dur">75 min</span></div>
+      </div>
+      <div class="panel" data-p="both">
+        <div class="svc"><span class="name">Polish Hands &amp; Toes</span><span class="price">£32</span><span class="desc"></span><span class="dur">40 min</span></div>
+        <div class="svc"><span class="name">Gel Hands &amp; Feet</span><span class="price">£53</span><span class="desc"></span><span class="dur">60 min</span></div>
+        <div class="svc"><span class="name">Gel Pedicure &amp; Gel Manicure</span><span class="price">£80</span><span class="desc"></span><span class="dur">115 min</span></div>
+      </div>
+      <div class="panel" data-p="ext">
+        <div class="svc"><span class="name">BIAB on Natural Nail</span><span class="price">£48</span><span class="desc"></span><span class="dur">60 min</span></div>
+        <div class="svc"><span class="name">BIAB Extension</span><span class="price">£58</span><span class="desc"></span><span class="dur">75 min</span></div>
+        <div class="svc"><span class="name">BIAB Infill</span><span class="price">£40</span><span class="desc"></span><span class="dur">50 min</span></div>
+        <div class="svc"><span class="name">Full Set Gel Extensions</span><span class="price">£55</span><span class="desc"></span><span class="dur">60 min</span></div>
+        <div class="svc"><span class="name">Full Set with Polish (normal colour)</span><span class="price">£40</span><span class="desc"></span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Acrylic Gel Infill</span><span class="price">£45</span><span class="desc"></span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Acrylic Infill with Polish</span><span class="price">£35</span><span class="desc"></span><span class="dur">45 min</span></div>
+      </div>
+      <div class="panel" data-p="rem">
+        <div class="svc"><span class="name">Gel Removal only</span><span class="price">£12</span><span class="desc"></span><span class="dur">20 min</span></div>
+        <div class="svc"><span class="name">BIAB Removal only</span><span class="price">£18</span><span class="desc"></span><span class="dur">30 min</span></div>
+        <div class="svc"><span class="name">Acrylic Removal only</span><span class="price">£20</span><span class="desc"></span><span class="dur">30 min</span></div>
+      </div>
+      <div class="panel" data-p="add">
+        <div class="svc-group">
+        <p class="eyebrow">Removing your old set</p>
+        <div class="svc"><span class="name">Gel Removal</span><span class="price">+£5</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">BIAB Removal</span><span class="price">+£8</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Acrylic Removal</span><span class="price">+£10</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
+        </div>
+        <div class="svc-group">
+        <p class="eyebrow">Extras</p>
+        <div class="svc"><span class="name">Manicure Add-on</span><span class="price">+£5</span><span class="desc">Add a manicure to your BIAB or acrylic set.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">French Tips</span><span class="price">+£10</span><span class="desc"></span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Chrome / Cat Eye</span><span class="price">+£10</span><span class="desc"></span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Simple Nail Art</span><span class="price">from £10</span><span class="desc"></span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Detailed Nail Art</span><span class="price">on request</span><span class="desc">Priced by design.</span><span class="dur"></span></div>
+        <div class="svc"><span class="name">Nail Repair</span><span class="price">£5</span><span class="desc">Per nail.</span><span class="dur"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="more-services">
+  <div class="wrap">
+    <h3>Explore our other services</h3>
+    <div class="ctas"><a href="hair.html" class="btn">Hair</a><a href="facial.html" class="btn">Facial</a><a href="contact.html" class="btn solid">Book now</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:18px"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></div>
+        <p style="max-width:280px">A calm studio for nails, hair and facials.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="nails.html">Nails</a></li><li><a href="hair.html">Hair</a></li><li><a href="facial.html">Facial</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#visit">Your visit</a></li><li><a href="contact.html">Opening hours</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="contact.html">Book now</a></li><li><a href="contact.html">Find us</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Sora Beauty. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

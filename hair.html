@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair — Sora Beauty</title>
+<meta name="description" content="Hair menu and prices at Sora Beauty.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="announce">Now taking bookings &nbsp;·&nbsp; Nails, hair &amp; facials by appointment</div>
+
+<header>
+  <nav class="wrap">
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="nails.html">Nails</a>
+      <a href="hair.html" class="active">Hair</a>
+      <a href="facial.html">Facial</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit</a>
+    </div>
+    <a href="index.html" class="logo" aria-label="Sora Beauty home"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></a>
+    <a href="contact.html" class="btn small solid nav-book">Book now</a>
+  </nav>
+</header>
+
+<section class="menu-section page-top" style="border-top:0" id="hair">
+  <div class="wrap menu-layout">
+    <div class="menu-intro reveal">
+      <div class="visual photo"><img src="assets/hair.jpg" alt="The hair styling area at Sora: tan styling chairs in front of softly lit, curved mirrors" loading="lazy"></div>
+      <div class="visual photo wide"><img style="object-position:50% 72%" src="assets/hair-wash.jpg" alt="The calm wash area with two basins and warm lit shelves" loading="lazy"></div>
+      <p class="eyebrow">Hair</p>
+      <h1>Hair</h1>
+      <p>Thoughtful cuts and colour that suit your hair, your face and your everyday — easy to live with, lovely to wear.</p>
+      <a href="#contact" class="btn solid">Book hair</a>
+    </div>
+    <div class="reveal">
+      <div class="svc-group">
+        <p class="eyebrow">Cut &amp; style</p>
+        <div class="svc"><span class="name">Cut &amp; Blow-dry</span><span class="price">from £45</span><span class="desc">Consultation, wash, cut and finish.</span><span class="dur">60 min</span></div>
+        <div class="svc"><span class="name">Wash &amp; Blow-dry</span><span class="price">from £30</span><span class="desc">Smooth, bouncy or textured finish.</span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Fringe Trim</span><span class="price">£10</span><span class="desc">Quick reshape between cuts.</span><span class="dur">15 min</span></div>
+      </div>
+      <div class="svc-group">
+        <p class="eyebrow">Colour &amp; treatments</p>
+        <div class="svc"><span class="name">Root Colour</span><span class="price">from £55</span><span class="desc">Root touch-up, includes blow-dry.</span><span class="dur">90 min</span></div>
+        <div class="svc"><span class="name">Highlights / Balayage</span><span class="price">from £95</span><span class="desc">Soft, blended brightness, includes toner and finish.</span><span class="dur">2.5 hrs</span></div>
+        <div class="svc"><span class="name">Gloss &amp; Toner</span><span class="price">from £35</span><span class="desc">Refresh tone and add shine.</span><span class="dur">45 min</span></div>
+        <div class="svc"><span class="name">Deep Conditioning Treatment</span><span class="price">£20</span><span class="desc">Restore softness and strength. Add to any service.</span><span class="dur">+20 min</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="more-services">
+  <div class="wrap">
+    <h3>Explore our other services</h3>
+    <div class="ctas"><a href="nails.html" class="btn">Nails</a><a href="facial.html" class="btn">Facial</a><a href="contact.html" class="btn solid">Book now</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:18px"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></div>
+        <p style="max-width:280px">A calm studio for nails, hair and facials.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="nails.html">Nails</a></li><li><a href="hair.html">Hair</a></li><li><a href="facial.html">Facial</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#visit">Your visit</a></li><li><a href="contact.html">Opening hours</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="contact.html">Book now</a></li><li><a href="contact.html">Find us</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Sora Beauty. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

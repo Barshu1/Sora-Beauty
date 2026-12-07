@@ -8,174 +8,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --brand:#604d41; --brand-deep:#584840; --sand:#e9e1d4; --taupe:#a8917f; --cream:#f5f2ea; --paper:#fbf9f5;
-    --ink:#4a3b33; --muted:#85766b; --line:#e2d9cc; --body:#6b5a4f;
-    --serif:'Cormorant Garamond', Georgia, serif;
-    --sans:'Inter', system-ui, -apple-system, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
-  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.6}
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-  .eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:400}
-  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
-  .btn{display:inline-block;padding:14px 30px;border:1px solid var(--ink);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;transition:.3s;cursor:pointer;background:transparent;font-family:var(--sans);color:var(--ink)}
-  .btn:hover{background:var(--ink);color:var(--cream)}
-  .btn.solid{background:var(--ink);color:var(--cream)}
-  .btn.solid:hover{background:transparent;color:var(--ink)}
-  .btn.small{padding:10px 20px;font-size:.7rem}
-
-  /* Announcement + nav */
-  .announce{background:var(--ink);color:var(--cream);text-align:center;font-size:.75rem;letter-spacing:.12em;padding:9px 16px}
-  header{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
-  .logo{display:flex;align-items:center;gap:12px;color:var(--brand)}
-  .logo img{height:40px;width:auto}
-  .logo .word{font-family:"Jost",var(--sans);font-weight:500;font-size:1.35rem;letter-spacing:.34em;line-height:1;text-transform:uppercase}
-  .logo .word small{display:block;font-weight:400;font-size:.5rem;letter-spacing:.62em;margin-top:6px}
-  .links{display:flex;gap:34px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
-  .links a{position:relative}
-  .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:.3s}
-  .links a:hover::after{width:100%}
-  .menu-btn{display:none;background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--ink)}
-
-  /* Hero */
-  .hero{position:relative;min-height:84vh;display:grid;place-items:center;overflow:hidden;
-    background:linear-gradient(180deg,#e4d9c9 0%,#ece4d8 42%,#f2ede4 78%,var(--cream) 100%)}
-  .cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(6px);animation:drift linear infinite}
-  .c1{width:520px;height:180px;top:14%;left:-10%;animation-duration:70s}
-  .c2{width:380px;height:140px;top:30%;left:60%;animation-duration:90s;opacity:.8}
-  .c3{width:620px;height:220px;top:58%;left:20%;animation-duration:110s;opacity:.7}
-  @keyframes drift{from{transform:translateX(-8vw)}to{transform:translateX(18vw)}}
-  .hero-inner{position:relative;text-align:center;padding:80px 20px;max-width:780px}
-  .hero h1{font-size:clamp(3rem,7vw,5.4rem);margin:18px 0 22px}
-  .hero h1 em{font-style:italic;color:var(--taupe)}
-  .hero p{font-size:1.08rem;color:var(--body);max-width:540px;margin:0 auto 38px}
-  .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .kanji{position:absolute;right:6%;bottom:8%;font-family:serif;font-size:9rem;color:rgba(96,77,65,.09);writing-mode:vertical-rl;user-select:none}
-
-  section{padding:110px 0}
-  .center{text-align:center}
-  .section-head{margin-bottom:56px}
-  .section-head h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-top:12px}
-  .section-head p{color:var(--body);max-width:560px;margin:16px auto 0}
-
-  /* Three pillars */
-  .pillars{padding:0;margin-top:-70px;position:relative;z-index:2}
-  .pillars .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
-  .pillar{background:var(--paper);border:1px solid var(--line);padding:38px 32px;transition:.35s;display:flex;flex-direction:column}
-  .pillar:hover{transform:translateY(-4px);border-color:var(--taupe)}
-  .pillar.main{background:var(--brand);color:var(--cream);border-color:var(--brand)}
-  .pillar svg{width:44px;height:44px;margin-bottom:22px;stroke:currentColor}
-  .pillar h3{font-size:2rem;margin-bottom:8px}
-  .pillar p{font-size:.92rem;opacity:.85;margin-bottom:22px;flex:1}
-  .pillar .more{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
-  .pillar .badge{align-self:flex-start;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(245,242,234,.5);padding:4px 10px;margin-bottom:18px}
-
-  /* Service menus */
-  .menu-section{border-top:1px solid var(--line)}
-  .menu-section.alt{background:var(--paper)}
-  .menu-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:start}
-  .menu-intro{position:sticky;top:110px}
-  .menu-intro h2{font-size:clamp(2.6rem,5vw,4rem);margin:12px 0 20px}
-  .menu-intro p{color:var(--body);margin-bottom:28px;max-width:380px}
-  .visual{aspect-ratio:4/3;margin-bottom:30px;position:relative;overflow:hidden;display:grid;place-items:center}
-  .visual.photo img{width:100%;height:100%;object-fit:cover}
-  .visual.wide{aspect-ratio:16/9;margin-top:-14px}
-  .visual svg{width:42%;stroke:var(--brand);opacity:.55}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
-  .tabs button{background:none;border:1px solid var(--line);padding:9px 18px;border-radius:40px;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--muted);transition:.25s}
-  .tabs button.active,.tabs button:hover{border-color:var(--ink);color:var(--ink)}
-  .svc-group h4{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:6px 0 6px}
-  .svc-group + .svc-group{margin-top:44px}
-  .svc{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
-  .svc .name{font-family:var(--serif);font-size:1.3rem;display:flex;align-items:baseline;gap:12px}
-  .svc .name::after{content:"";flex:1;border-bottom:1px dotted var(--taupe);transform:translateY(-4px);opacity:.6}
-  .svc .price{font-family:var(--serif);font-size:1.3rem;text-align:right}
-  .svc .desc{font-size:.88rem;color:var(--muted)}
-  .svc .dur{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);text-align:right}
-  .panel{display:none}.panel.active{display:block;animation:fade .4s}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-  /* Visit steps */
-  .visit{background:linear-gradient(180deg,var(--cream),var(--sand))}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-  .step{padding:40px 28px;border-right:1px solid var(--line)}
-  .step:last-child{border-right:0}
-  .step .n{font-family:var(--serif);font-size:3rem;color:var(--taupe);line-height:1}
-  .step h3{font-size:1.6rem;margin:16px 0 10px}
-  .step p{font-size:.92rem;color:var(--muted)}
-
-  /* Story */
-  .story{background:var(--paper)}
-  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-  .story-visual{aspect-ratio:4/5;background:linear-gradient(160deg,#d8c8b4,#efe6da);position:relative;overflow:hidden;display:grid;place-items:center}
-  .story-visual .sun{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fbf6ee,#ead9c6 70%,transparent 71%);top:22%;left:27%}
-  .story-visual .horizon{position:absolute;bottom:0;left:0;right:0;height:34%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.75))}
-  .story h2{font-size:clamp(2.2rem,4vw,3.3rem);margin:14px 0 26px}
-  .story p{color:var(--body);margin-bottom:18px;max-width:480px}
-  .story .sig{font-family:var(--serif);font-style:italic;font-size:1.5rem;margin:28px 0}
-
-  /* Visit / contact */
-  .contact .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .info{padding:40px 34px;background:var(--paper);border:1px solid var(--line)}
-  .info h3{font-size:1.7rem;margin-bottom:16px}
-  .info p,.info li{font-size:.93rem;color:var(--body)}
-  .info ul{list-style:none}
-  .info li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted var(--line)}
-  .info .btn{margin-top:22px}
-
-  /* Newsletter */
-  .newsletter{background:var(--brand-deep);color:var(--cream);text-align:center}
-  .newsletter h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:12px 0 16px}
-  .newsletter p{color:#d6cabd;margin-bottom:36px}
-  .newsletter .eyebrow{color:#c2b3a4}
-  .newsletter form{display:flex;max-width:480px;margin:0 auto;border-bottom:1px solid #8a776a}
-  .newsletter input{flex:1;background:none;border:0;padding:14px 4px;color:var(--cream);font-family:var(--sans);font-size:.95rem;outline:none}
-  .newsletter input::placeholder{color:#a8978a}
-  .newsletter button{background:none;border:0;color:var(--cream);letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;cursor:pointer;font-family:var(--sans)}
-  .thanks{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#e9dccb;min-height:1.5em}
-
-  footer{padding:70px 0 34px;font-size:.88rem;color:var(--muted)}
-  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
-  .foot h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:16px}
-  .foot li{list-style:none;margin-bottom:9px}
-  .foot a:hover{color:var(--ink)}
-  .legal{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;font-size:.78rem}
-
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  @media (max-width:960px){
-    .pillars .wrap{grid-template-columns:1fr}
-    .menu-layout{grid-template-columns:1fr;gap:40px}
-    .menu-intro{position:static}
-    .steps{grid-template-columns:repeat(2,1fr)}
-    .step:nth-child(2){border-right:0}
-    .step{border-bottom:1px solid var(--line)}
-    .story .wrap{grid-template-columns:1fr;gap:50px}
-    .contact .wrap{grid-template-columns:1fr}
-    .foot{grid-template-columns:1fr 1fr}
-    .kanji{display:none}
-  }
-  @media (max-width:820px){
-    .links{display:none;position:absolute;top:72px;left:-28px;right:-28px;flex-direction:column;background:var(--cream);padding:24px 28px;gap:20px;border-bottom:1px solid var(--line)}
-    .links.open{display:flex}
-    .menu-btn{display:block}
-    .logo img{height:32px}.logo .word{font-size:1.1rem}
-  }
-  @media (max-width:520px){
-    .steps{grid-template-columns:1fr}
-    .step{border-right:0}
-    .legal{flex-direction:column;gap:8px}
-    .nav-book{padding:8px 12px;font-size:.62rem;letter-spacing:.12em}
-    .logo .word small{display:none}
-  }
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
@@ -185,14 +18,14 @@
   <nav class="wrap">
     <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
     <div class="links">
-      <a href="#nails">Nails</a>
-      <a href="#hair">Hair</a>
-      <a href="#facial">Facial</a>
-      <a href="#story">About</a>
-      <a href="#contact">Visit</a>
+      <a href="nails.html">Nails</a>
+      <a href="hair.html">Hair</a>
+      <a href="facial.html">Facial</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit</a>
     </div>
-    <a href="#" class="logo" aria-label="Sora Beauty home"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></a>
-    <a href="#contact" class="btn small solid nav-book">Book now</a>
+    <a href="index.html" class="logo" aria-label="Sora Beauty home"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></a>
+    <a href="contact.html" class="btn small solid nav-book">Book now</a>
   </nav>
 </header>
 
@@ -205,212 +38,49 @@
     <p>A quiet studio for beautifully finished nails, effortless hair and restoring facials. Take a breath — we’ll take care of the rest.</p>
     <div class="ctas">
       <a href="#contact" class="btn solid">Book an appointment</a>
-      <a href="#nails" class="btn">View services</a>
+      <a href="#services" class="btn">View services</a>
     </div>
   </div>
 </section>
 
-<section class="pillars">
+<section class="pillars" id="services">
   <div class="wrap">
     <a href="#nails" class="pillar main reveal">
       <span class="badge">Our speciality</span>
-      <svg viewBox="0 0 48 48" fill="none" stroke-width="1.4"><path d="M17 44V20c0-6 3-12 7-12s7 6 7 12v24"/><path d="M19 20c0-4 2-8 5-8s5 4 5 8"/><path d="M14 44h20"/></svg>
-      <h3>Nails</h3>
+      <div class="thumb"><img src="assets/nails.jpg" alt="The nail area" loading="lazy"></div>      <h3>Nails</h3>
       <p>Manicures, pedicures, gel, BIAB, acrylic, extensions and nail art — finished with care and precision.</p>
-      <span class="more">Explore nails →</span>
+      <span class="more">View nail menu →</span>
     </a>
     <a href="#hair" class="pillar reveal">
-      <svg viewBox="0 0 48 48" fill="none" stroke-width="1.4"><circle cx="14" cy="36" r="6"/><circle cx="34" cy="36" r="6"/><path d="M18 32 36 6M30 32 12 6"/></svg>
-      <h3>Hair</h3>
+      <div class="thumb"><img src="assets/hair.jpg" alt="The hair styling area" loading="lazy"></div>      <h3>Hair</h3>
       <p>Cuts, blow-dries, colour and treatments for healthy, easy hair.</p>
-      <span class="more">Explore hair →</span>
+      <span class="more">View hair menu →</span>
     </a>
     <a href="#facial" class="pillar reveal">
-      <svg viewBox="0 0 48 48" fill="none" stroke-width="1.4"><path d="M24 6c-9 0-15 7-15 17s6 19 15 19 15-9 15-19S33 6 24 6Z"/><path d="M17 22h3M28 22h3M20 32c2 2 6 2 8 0"/></svg>
-      <h3>Facial</h3>
+      <div class="thumb"><img src="assets/facial.jpg" alt="The facial treatment room" loading="lazy" style="object-position:50% 65%"></div>      <h3>Facial</h3>
       <p>Restoring facials tailored to your skin, from deep cleanse to glow.</p>
-      <span class="more">Explore facials →</span>
+      <span class="more">View facial menu →</span>
     </a>
   </div>
 </section>
 
-<!-- NAILS -->
-<section class="menu-section" id="nails" style="border-top:0">
-  <div class="wrap menu-layout">
-    <div class="menu-intro reveal">
-      <div class="visual photo"><img src="assets/nails.jpg" alt="The nail area at Sora: manicure chairs in front of arched shelves of polish, with pedicure seats to the side" loading="lazy"></div>
-      <p class="eyebrow">Our speciality</p>
-      <h2>Nails</h2>
-      <p>From a clean, classic manicure to sculpted extensions and detailed art, every set is shaped, prepped and finished by hand.</p>
-      <a href="#contact" class="btn solid">Book nails</a>
-    </div>
-    <div class="reveal">
-      <div class="tabs" data-for="nails">
-        <button class="active" data-t="hands">Hands</button>
-        <button data-t="feet">Feet</button>
-        <button data-t="both">Hands &amp; Feet</button>
-        <button data-t="ext">BIAB &amp; Extensions</button>
-        <button data-t="rem">Removals</button>
-        <button data-t="add">Add-ons &amp; Art</button>
-      </div>
-      <div class="panel active" data-p="hands">
-        <div class="svc"><span class="name">Polish Hands</span><span class="price">£17</span><span class="desc"></span><span class="dur">20 min</span></div>
-        <div class="svc"><span class="name">Classic Manicure</span><span class="price">£25</span><span class="desc"></span><span class="dur">30 min</span></div>
-        <div class="svc"><span class="name">Gel Polish Hands</span><span class="price">£28</span><span class="desc"></span><span class="dur">30 min</span></div>
-        <div class="svc"><span class="name">Gel Manicure</span><span class="price">£35</span><span class="desc"></span><span class="dur">45 min</span></div>
-      </div>
-      <div class="panel" data-p="feet">
-        <div class="svc"><span class="name">Polish Toes</span><span class="price">£17</span><span class="desc"></span><span class="dur">20 min</span></div>
-        <div class="svc"><span class="name">Gel Polish Toes</span><span class="price">£28</span><span class="desc"></span><span class="dur">30 min</span></div>
-        <div class="svc"><span class="name">Classic Pedicure</span><span class="price">£38</span><span class="desc"></span><span class="dur">45 min</span></div>
-        <div class="svc"><span class="name">Gel Pedicure</span><span class="price">£48</span><span class="desc"></span><span class="dur">50 min</span></div>
-        <div class="svc"><span class="name">SORA Spa Pedicure</span><span class="price">£60</span><span class="desc"></span><span class="dur">75 min</span></div>
-      </div>
-      <div class="panel" data-p="both">
-        <div class="svc"><span class="name">Polish Hands &amp; Toes</span><span class="price">£32</span><span class="desc"></span><span class="dur">40 min</span></div>
-        <div class="svc"><span class="name">Gel Hands &amp; Feet</span><span class="price">£53</span><span class="desc"></span><span class="dur">60 min</span></div>
-        <div class="svc"><span class="name">Gel Pedicure &amp; Gel Manicure</span><span class="price">£80</span><span class="desc"></span><span class="dur">115 min</span></div>
-      </div>
-      <div class="panel" data-p="ext">
-        <div class="svc"><span class="name">BIAB on Natural Nail</span><span class="price">£48</span><span class="desc"></span><span class="dur">60 min</span></div>
-        <div class="svc"><span class="name">BIAB Extension</span><span class="price">£58</span><span class="desc"></span><span class="dur">75 min</span></div>
-        <div class="svc"><span class="name">BIAB Infill</span><span class="price">£40</span><span class="desc"></span><span class="dur">50 min</span></div>
-        <div class="svc"><span class="name">Full Set Gel Extensions</span><span class="price">£55</span><span class="desc"></span><span class="dur">60 min</span></div>
-        <div class="svc"><span class="name">Full Set with Polish (normal colour)</span><span class="price">£40</span><span class="desc"></span><span class="dur">45 min</span></div>
-        <div class="svc"><span class="name">Acrylic Gel Infill</span><span class="price">£45</span><span class="desc"></span><span class="dur">45 min</span></div>
-        <div class="svc"><span class="name">Acrylic Infill with Polish</span><span class="price">£35</span><span class="desc"></span><span class="dur">45 min</span></div>
-      </div>
-      <div class="panel" data-p="rem">
-        <div class="svc"><span class="name">Gel Removal only</span><span class="price">£12</span><span class="desc"></span><span class="dur">20 min</span></div>
-        <div class="svc"><span class="name">BIAB Removal only</span><span class="price">£18</span><span class="desc"></span><span class="dur">30 min</span></div>
-        <div class="svc"><span class="name">Acrylic Removal only</span><span class="price">£20</span><span class="desc"></span><span class="dur">30 min</span></div>
-      </div>
-      <div class="panel" data-p="add">
-        <div class="svc-group">
-        <p class="eyebrow">Removing your old set</p>
-        <div class="svc"><span class="name">Gel Removal</span><span class="price">+£5</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
-        <div class="svc"><span class="name">BIAB Removal</span><span class="price">+£8</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
-        <div class="svc"><span class="name">Acrylic Removal</span><span class="price">+£10</span><span class="desc">When you’re booked in for a new set.</span><span class="dur"></span></div>
-        </div>
-        <div class="svc-group">
-        <p class="eyebrow">Extras</p>
-        <div class="svc"><span class="name">Manicure Add-on</span><span class="price">+£5</span><span class="desc">Add a manicure to your BIAB or acrylic set.</span><span class="dur"></span></div>
-        <div class="svc"><span class="name">French Tips</span><span class="price">+£10</span><span class="desc"></span><span class="dur"></span></div>
-        <div class="svc"><span class="name">Chrome / Cat Eye</span><span class="price">+£10</span><span class="desc"></span><span class="dur"></span></div>
-        <div class="svc"><span class="name">Simple Nail Art</span><span class="price">from £10</span><span class="desc"></span><span class="dur"></span></div>
-        <div class="svc"><span class="name">Detailed Nail Art</span><span class="price">on request</span><span class="desc">Priced by design.</span><span class="dur"></span></div>
-        <div class="svc"><span class="name">Nail Repair</span><span class="price">£5</span><span class="desc">Per nail.</span><span class="dur"></span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HAIR -->
-<section class="menu-section alt" id="hair">
-  <div class="wrap menu-layout">
-    <div class="menu-intro reveal">
-      <div class="visual photo"><img src="assets/hair.jpg" alt="The hair styling area at Sora: tan styling chairs in front of softly lit, curved mirrors" loading="lazy"></div>
-      <div class="visual photo wide"><img style="object-position:50% 72%" src="assets/hair-wash.jpg" alt="The calm wash area with two basins and warm lit shelves" loading="lazy"></div>
-      <p class="eyebrow">Hair</p>
-      <h2>Hair</h2>
-      <p>Thoughtful cuts and colour that suit your hair, your face and your everyday — easy to live with, lovely to wear.</p>
-      <a href="#contact" class="btn solid">Book hair</a>
-    </div>
-    <div class="reveal">
-      <div class="svc-group">
-        <p class="eyebrow">Cut &amp; style</p>
-        <div class="svc"><span class="name">Cut &amp; Blow-dry</span><span class="price">from £45</span><span class="desc">Consultation, wash, cut and finish.</span><span class="dur">60 min</span></div>
-        <div class="svc"><span class="name">Wash &amp; Blow-dry</span><span class="price">from £30</span><span class="desc">Smooth, bouncy or textured finish.</span><span class="dur">45 min</span></div>
-        <div class="svc"><span class="name">Fringe Trim</span><span class="price">£10</span><span class="desc">Quick reshape between cuts.</span><span class="dur">15 min</span></div>
-      </div>
-      <div class="svc-group">
-        <p class="eyebrow">Colour &amp; treatments</p>
-        <div class="svc"><span class="name">Root Colour</span><span class="price">from £55</span><span class="desc">Root touch-up, includes blow-dry.</span><span class="dur">90 min</span></div>
-        <div class="svc"><span class="name">Highlights / Balayage</span><span class="price">from £95</span><span class="desc">Soft, blended brightness, includes toner and finish.</span><span class="dur">2.5 hrs</span></div>
-        <div class="svc"><span class="name">Gloss &amp; Toner</span><span class="price">from £35</span><span class="desc">Refresh tone and add shine.</span><span class="dur">45 min</span></div>
-        <div class="svc"><span class="name">Deep Conditioning Treatment</span><span class="price">£20</span><span class="desc">Restore softness and strength. Add to any service.</span><span class="dur">+20 min</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FACIAL -->
-<section class="menu-section" id="facial">
-  <div class="wrap menu-layout">
-    <div class="menu-intro reveal">
-      <div class="visual photo"><img style="object-position:50% 60%" src="assets/facial.jpg" alt="The facial treatment room at Sora: a draped treatment bed beneath warm lit shelves of skincare" loading="lazy"></div>
-      <p class="eyebrow">Facial</p>
-      <h2>Facial</h2>
-      <p>Unhurried treatments that cleanse, calm and restore — each one tailored to what your skin needs on the day.</p>
-      <a href="#contact" class="btn solid">Book a facial</a>
-    </div>
-    <div class="reveal">
-      <div class="svc"><span class="name">Express Glow Facial</span><span class="price">£40</span><span class="desc">Cleanse, exfoliate, mask and moisturise. Perfect for a lunch break.</span><span class="dur">30 min</span></div>
-      <div class="svc"><span class="name">Sora Signature Facial</span><span class="price">£65</span><span class="desc">Our full ritual: double cleanse, steam, extractions, mask and facial massage.</span><span class="dur">60 min</span></div>
-      <div class="svc"><span class="name">Deep Cleansing Facial</span><span class="price">£70</span><span class="desc">Focused on congestion and clarity, with extractions.</span><span class="dur">60 min</span></div>
-      <div class="svc"><span class="name">Hydrating Facial</span><span class="price">£70</span><span class="desc">Replenishes dry or tired skin for a soft, dewy finish.</span><span class="dur">60 min</span></div>
-      <div class="svc"><span class="name">Eye &amp; Brow Add-on</span><span class="price">£15</span><span class="desc">Brow tidy and cooling eye treatment.</span><span class="dur">+15 min</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="visit" id="visit">
+<section class="intro-strip">
   <div class="wrap">
-    <div class="section-head center reveal">
-      <p class="eyebrow">Your visit</p>
-      <h2>Four steps to clear skies</h2>
-    </div>
-    <div class="steps reveal">
-      <div class="step"><div class="n">01</div><h3>Book</h3><p>Choose your service and a time that suits you.</p></div>
-      <div class="step"><div class="n">02</div><h3>Arrive</h3><p>Settle in with a warm drink in a calm, unhurried space.</p></div>
-      <div class="step"><div class="n">03</div><h3>Unwind</h3><p>We talk through what you’d like, then you can simply relax.</p></div>
-      <div class="step"><div class="n">04</div><h3>Leave glowing</h3><p>Walk out feeling lighter — and looking it too.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="story" id="story">
-  <div class="wrap">
-    <div class="story-visual reveal"><div class="sun"></div><div class="horizon"></div><img src="assets/logo-mark.png" alt="" style="position:relative;width:24%;opacity:.55"></div>
     <div class="reveal">
       <p class="eyebrow">About Sora</p>
       <h2>Beauty that breathes</h2>
-      <p>Sora (そら) means “sky” in Japanese — a reminder of space, light and calm. We built our studio around that feeling: a quiet place to pause, be looked after, and leave feeling lighter.</p>
-      <p>Nails are at the heart of what we do, alongside hair and facials delivered with the same attention to detail. No rush, no noise — just thoughtful care.</p>
-      <p class="sig">— The Sora team</p>
-      <a href="#contact" class="btn">Book a visit</a>
+      <p>Sora (そら) means “sky” in Japanese — a reminder of space, light and calm. Our studio is a quiet place to pause, be looked after, and leave feeling lighter.</p>
+      <a href="about.html" class="btn">Our story</a>
     </div>
+    <div class="jp reveal">そら</div>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="section-head center reveal">
-    <p class="eyebrow">Visit us</p>
-    <h2>Book your appointment</h2>
-    <p>Book online, call or send us a message — we’ll find a time that works for you.</p>
-  </div>
+<section class="cta-band">
   <div class="wrap">
-    <div class="info reveal">
-      <h3>Book</h3>
-      <p>Choose your service and time online, or get in touch and we’ll book you in.</p>
-      <a href="#" class="btn solid">Book online</a>
-      <p style="margin-top:22px">Phone: 020 0000 0000<br>Email: hello@sorabeauty.example</p>
-    </div>
-    <div class="info reveal">
-      <h3>Opening hours</h3>
-      <ul>
-        <li><span>Monday</span><span>Closed</span></li>
-        <li><span>Tuesday – Friday</span><span>10:00 – 19:00</span></li>
-        <li><span>Saturday</span><span>09:00 – 18:00</span></li>
-        <li><span>Sunday</span><span>10:00 – 16:00</span></li>
-      </ul>
-    </div>
-    <div class="info reveal">
-      <h3>Find us</h3>
-      <p>Sora Beauty<br>Street address<br>Town, Postcode</p>
-      <a href="#" class="btn">Get directions</a>
-    </div>
+    <p class="eyebrow">Ready when you are</p>
+    <h2>Book your appointment</h2>
+    <div class="ctas"><a href="contact.html" class="btn solid">Book now</a><a href="contact.html" class="btn">Opening hours &amp; location</a></div>
   </div>
 </section>
 
@@ -435,30 +105,14 @@
         <div class="logo" style="margin-bottom:18px"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></div>
         <p style="max-width:280px">A calm studio for nails, hair and facials.</p>
       </div>
-      <div><h4>Services</h4><ul><li><a href="#nails">Nails</a></li><li><a href="#hair">Hair</a></li><li><a href="#facial">Facial</a></li></ul></div>
-      <div><h4>Studio</h4><ul><li><a href="#story">About</a></li><li><a href="#visit">Your visit</a></li><li><a href="#contact">Opening hours</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="#contact">Book now</a></li><li><a href="#contact">Find us</a></li><li><a href="#">Instagram</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="nails.html">Nails</a></li><li><a href="hair.html">Hair</a></li><li><a href="facial.html">Facial</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#visit">Your visit</a></li><li><a href="contact.html">Opening hours</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="contact.html">Book now</a></li><li><a href="contact.html">Find us</a></li><li><a href="#">Instagram</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Sora Beauty. All rights reserved.</span><span>Privacy · Terms</span></div>
   </div>
 </footer>
 
-<script>
-  document.querySelectorAll('.tabs').forEach(tabs=>{
-    const scope=tabs.parentElement;
-    tabs.addEventListener('click',e=>{
-      const b=e.target.closest('button'); if(!b) return;
-      tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
-      scope.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.dataset.p===b.dataset.t));
-    });
-  });
-  document.getElementById('nl').onsubmit=e=>{
-    e.preventDefault(); e.target.reset();
-    document.getElementById('thanks').textContent='Thank you — you’re on the list.';
-  };
-  document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>document.querySelector('.links').classList.remove('open'));
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

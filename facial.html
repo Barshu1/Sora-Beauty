@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facial — Sora Beauty</title>
+<meta name="description" content="Facial menu and prices at Sora Beauty.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="announce">Now taking bookings &nbsp;·&nbsp; Nails, hair &amp; facials by appointment</div>
+
+<header>
+  <nav class="wrap">
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="nails.html">Nails</a>
+      <a href="hair.html">Hair</a>
+      <a href="facial.html" class="active">Facial</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit</a>
+    </div>
+    <a href="index.html" class="logo" aria-label="Sora Beauty home"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></a>
+    <a href="contact.html" class="btn small solid nav-book">Book now</a>
+  </nav>
+</header>
+
+<section class="menu-section page-top" style="border-top:0" id="facial">
+  <div class="wrap menu-layout">
+    <div class="menu-intro reveal">
+      <div class="visual photo"><img style="object-position:50% 60%" src="assets/facial.jpg" alt="The facial treatment room at Sora: a draped treatment bed beneath warm lit shelves of skincare" loading="lazy"></div>
+      <p class="eyebrow">Facial</p>
+      <h1>Facial</h1>
+      <p>Unhurried treatments that cleanse, calm and restore — each one tailored to what your skin needs on the day.</p>
+      <a href="#contact" class="btn solid">Book a facial</a>
+    </div>
+    <div class="reveal">
+      <div class="svc"><span class="name">Express Glow Facial</span><span class="price">£40</span><span class="desc">Cleanse, exfoliate, mask and moisturise. Perfect for a lunch break.</span><span class="dur">30 min</span></div>
+      <div class="svc"><span class="name">Sora Signature Facial</span><span class="price">£65</span><span class="desc">Our full ritual: double cleanse, steam, extractions, mask and facial massage.</span><span class="dur">60 min</span></div>
+      <div class="svc"><span class="name">Deep Cleansing Facial</span><span class="price">£70</span><span class="desc">Focused on congestion and clarity, with extractions.</span><span class="dur">60 min</span></div>
+      <div class="svc"><span class="name">Hydrating Facial</span><span class="price">£70</span><span class="desc">Replenishes dry or tired skin for a soft, dewy finish.</span><span class="dur">60 min</span></div>
+      <div class="svc"><span class="name">Eye &amp; Brow Add-on</span><span class="price">£15</span><span class="desc">Brow tidy and cooling eye treatment.</span><span class="dur">+15 min</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="more-services">
+  <div class="wrap">
+    <h3>Explore our other services</h3>
+    <div class="ctas"><a href="nails.html" class="btn">Nails</a><a href="hair.html" class="btn">Hair</a><a href="contact.html" class="btn solid">Book now</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:18px"><img src="assets/logo-mark.png" alt=""><span class="word">Sora<small>Beauty</small></span></div>
+        <p style="max-width:280px">A calm studio for nails, hair and facials.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="nails.html">Nails</a></li><li><a href="hair.html">Hair</a></li><li><a href="facial.html">Facial</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#visit">Your visit</a></li><li><a href="contact.html">Opening hours</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="contact.html">Book now</a></li><li><a href="contact.html">Find us</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Sora Beauty. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
