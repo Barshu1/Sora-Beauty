@@ -14,6 +14,38 @@
     }
   }catch(e){}
 
+
+  // First-visit offer: 10% off for following on Instagram (shown once per browser)
+  try{
+    if(!localStorage.getItem('soraOffer')){
+      var delay = document.querySelector('.curtain') ? 4200 : 2200;
+      setTimeout(function(){
+        if(document.body.classList.contains('menu-open')) return;
+        localStorage.setItem('soraOffer','1');
+        var o=document.createElement('div'); o.className='offer'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-labelledby','offer-title');
+        o.innerHTML='<div class="offer-box">'+
+          '<button class="offer-x" aria-label="Close"></button>'+
+          '<div class="offer-img"><img src="assets/nails-800.jpg" alt=""></div>'+
+          '<div class="offer-body">'+
+            '<img class="mark" src="assets/logo-mark.png" alt="">'+
+            '<p class="eyebrow">A welcome from Sora</p>'+
+            '<h2 id="offer-title">10% off your <em>first visit</em></h2>'+
+            '<p>Follow us on Instagram at <span class="ig-handle">@sorasoraldn</span>, then show us at your appointment to enjoy 10% off your first visit.</p>'+
+            '<a class="btn solid" href="https://www.instagram.com/sorasoraldn/" target="_blank" rel="noopener">Follow on Instagram</a>'+
+            '<button class="offer-no">No thanks</button>'+
+            '<p class="offer-terms">New customers only. One per person. Show your follow before payment.</p>'+
+          '</div></div>';
+        document.body.appendChild(o);
+        var last=document.activeElement;
+        function close(){ o.classList.remove('show'); document.body.classList.remove('offer-open'); setTimeout(function(){o.remove()},600); if(last&&last.focus) last.focus(); }
+        o.addEventListener('click',function(e){ if(e.target===o||e.target.closest('.offer-x')||e.target.closest('.offer-no')) close(); });
+        o.querySelector('.btn').addEventListener('click',function(){ setTimeout(close,300); });
+        document.addEventListener('keydown',function k(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',k);} });
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('show'); document.body.classList.add('offer-open'); o.querySelector('.btn').focus({preventScroll:true}); }); });
+      }, delay);
+    }
+  }catch(e){}
+
   // Service menu tabs
   document.querySelectorAll('.tabs').forEach(function(tabs){
     var scope=tabs.parentElement;
