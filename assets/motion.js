@@ -75,10 +75,109 @@
         scrollTrigger: { trigger: steps[0].parentNode, start: 'top 80%', once: true } });
     }
 
+
+    // ---- Headings rise from behind a mask as they arrive ----
+    gsap.utils.toArray('h1, h2').forEach(function(h){
+      if (h.closest('.hero, .offer, .lightbox, .m-card')) return;
+      gsap.fromTo(h, { clipPath: 'inset(0 0 100% 0)', y: 36 },
+        { clipPath: 'inset(0 0 -20% 0)', y: 0, duration: 1.3, ease: 'power4.out',
+          scrollTrigger: { trigger: h, start: 'top 90%', once: true },
+          onComplete: function(){ gsap.set(h, { clearProps: 'clipPath,transform' }); } });
+    });
+
+    // ---- Price menus: rows ripple in on first view and every time a tab is switched ----
+    var rippleRows = function(panel){
+      var rows = panel.querySelectorAll('.svc, .svc-group > .eyebrow');
+      gsap.fromTo(rows, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.055, overwrite: true });
+    };
+    gsap.utils.toArray('.panel.active').forEach(function(panel){
+      gsap.set(panel.querySelectorAll('.svc, .svc-group > .eyebrow'), { opacity: 0 });
+      ScrollTrigger.create({ trigger: panel, start: 'top 85%', once: true, onEnter: function(){ rippleRows(panel); } });
+    });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('.tabs button'); if (!b) return;
+      var scope = b.closest('.menu-section') || document;
+      var panel = scope.querySelector('.panel[data-p="' + b.dataset.t + '"]');
+      if (panel) rippleRows(panel);
+    });
+
+    // ---- Membership perks slide in one by one ----
+    gsap.utils.toArray('.perks').forEach(function(list){
+      gsap.from(list.children, { x: -30, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12,
+        scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
+    });
+
+    // ---- Footer columns settle in ----
+    gsap.utils.toArray('.foot').forEach(function(f){
+      gsap.from(f.children, { y: 30, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.1,
+        scrollTrigger: { trigger: f, start: 'top 95%', once: true } });
+    });
+
     // Recalculate after fonts and images settle, and when the language changes layout
     window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
 
     return function(){ root.classList.remove('has-gsap'); };
+  });
+
+  // ---- Mouse-only touches (desktop / laptop with a precise pointer) ----
+  mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', function(){
+    root.classList.add('has-pointer-fx');
+
+    // Custom cursor: a slim gold ring that trails the pointer and grows over anything clickable
+    var ring = document.createElement('div'); ring.className = 'cursor-ring'; ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<span></span>';
+    var dot = document.createElement('div'); dot.className = 'cursor-dot'; dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring); document.body.appendChild(dot);
+    gsap.set([ring, dot], { xPercent: -50, yPercent: -50, opacity: 0 });
+    var rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
+    var dx = gsap.quickTo(dot, 'x', { duration: 0.08 }), dy = gsap.quickTo(dot, 'y', { duration: 0.08 });
+    var label = ring.querySelector('span');
+    var onMove = function(e){
+      rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY);
+      gsap.to([ring, dot], { opacity: 1, duration: 0.3, overwrite: 'auto' });
+      var t = e.target.closest ? e.target : null;
+      var view = t && t.closest('.g-open');
+      var hot = t && t.closest('a, button, input, .tabs button, label');
+      ring.classList.toggle('is-view', !!view);
+      ring.classList.toggle('is-hot', !!hot && !view);
+      label.textContent = view ? (root.dataset.lang === 'zh' ? '查看' : root.dataset.lang === 'ja' ? '見る' : 'View') : '';
+    };
+    var onLeave = function(){ gsap.to([ring, dot], { opacity: 0, duration: 0.3 }); };
+    window.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseleave', onLeave);
+
+    // Magnetic buttons: they lean gently towards the pointer
+    var mags = gsap.utils.toArray('.btn');
+    var magOff = [];
+    mags.forEach(function(el){
+      var mx = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }), my = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
+      var move = function(e){ var r = el.getBoundingClientRect(); mx(gsap.utils.clamp(-10, 10, (e.clientX - r.left - r.width / 2) * 0.12)); my(gsap.utils.clamp(-6, 6, (e.clientY - r.top - r.height / 2) * 0.2)); };
+      var out = function(){ mx(0); my(0); };
+      el.addEventListener('mousemove', move); el.addEventListener('mouseleave', out);
+      magOff.push(function(){ el.removeEventListener('mousemove', move); el.removeEventListener('mouseleave', out); gsap.set(el, { clearProps: 'transform' }); });
+    });
+
+    // Service cards on the Home page tilt in 3D under the pointer
+    gsap.utils.toArray('.pillar').forEach(function(card){
+      var rX = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' }), rY = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3' });
+      card.addEventListener('mouseenter', function(){ card.classList.add('gs-tilt'); gsap.set(card, { transformPerspective: 900 }); gsap.to(card, { y: -10, duration: 0.6, ease: 'power3.out' }); });
+      card.addEventListener('mousemove', function(e){ var r = card.getBoundingClientRect(); rY(((e.clientX - r.left) / r.width - 0.5) * 9); rX(-((e.clientY - r.top) / r.height - 0.5) * 7); });
+      card.addEventListener('mouseleave', function(){ rX(0); rY(0); gsap.to(card, { y: 0, duration: 0.7, ease: 'power3.out' }); });
+    });
+
+    // Home hero: photo and the vertical そら shift slightly with the mouse for depth
+    var hero = document.querySelector('.hero.lux');
+    if (hero) {
+      var hx = gsap.quickTo('.hero-media', 'x', { duration: 1.2, ease: 'power3' });
+      var kx = gsap.quickTo('.hero.lux .kanji', 'x', { duration: 1.2, ease: 'power3' });
+      hero.addEventListener('mousemove', function(e){ var p = e.clientX / window.innerWidth - 0.5; hx(p * -24); kx(p * 40); });
+    }
+
+    return function(){
+      root.classList.remove('has-pointer-fx');
+      window.removeEventListener('mousemove', onMove); document.removeEventListener('mouseleave', onLeave);
+      ring.remove(); dot.remove(); magOff.forEach(function(f){ f(); });
+    };
   });
 })();

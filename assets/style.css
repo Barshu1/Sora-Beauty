@@ -569,3 +569,15 @@ html[data-theme="dark"] .book-fab:hover{background:var(--gold)}
 .scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 html.has-gsap .marquee .track{animation:none}
 html.has-gsap .m-card{will-change:transform}
+
+/* Custom cursor + pointer effects (desktop) */
+.cursor-ring,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;border-radius:50%}
+.cursor-dot{width:5px;height:5px;background:var(--gold)}
+.cursor-ring{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),background .4s,border-color .4s}
+.cursor-ring.is-hot{width:58px;height:58px;background:rgba(184,155,110,.12)}
+.cursor-ring.is-view{width:84px;height:84px;background:rgba(23,18,15,.55);border-color:rgba(233,225,212,.6);backdrop-filter:blur(2px)}
+.cursor-ring span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#f5f2ea}
+html.has-pointer-fx .g-open{cursor:none}
+html.has-pointer-fx .pillar.gs-tilt,html.has-pointer-fx .pillar.gs-tilt:hover{transition:border-color .6s,box-shadow .6s,opacity 1.2s var(--ease),filter 1.2s var(--ease);transform-style:preserve-3d}
+html.has-pointer-fx .pillar:hover{transform:none}
+body.lb-open .cursor-ring,body.lb-open .cursor-dot{opacity:0!important}
