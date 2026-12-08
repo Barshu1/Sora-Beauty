@@ -581,3 +581,11 @@ html.has-pointer-fx .g-open{cursor:none}
 html.has-pointer-fx .pillar.gs-tilt,html.has-pointer-fx .pillar.gs-tilt:hover{transition:border-color .6s,box-shadow .6s,opacity 1.2s var(--ease),filter 1.2s var(--ease);transform-style:preserve-3d}
 html.has-pointer-fx .pillar:hover{transform:none}
 body.lb-open .cursor-ring,body.lb-open .cursor-dot{opacity:0!important}
+
+/* Interactive black card */
+.m-tilt{width:100%;max-width:440px;display:grid;place-items:center;transform-style:preserve-3d;will-change:transform}
+.card-stage.is-interactive{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.card-stage.is-interactive:active{cursor:grabbing}
+.card-stage.is-interactive:hover .m-card{animation-play-state:running}
+.m-glare{--gx:50%;--gy:50%;position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,236,205,.28),rgba(214,190,148,.08) 35%,transparent 62%)}

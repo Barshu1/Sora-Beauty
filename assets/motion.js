@@ -180,4 +180,68 @@
       ring.remove(); dot.remove(); magOff.forEach(function(f){ f(); });
     };
   });
+
+  // ---- Membership black card: follows the cursor on hover; on phones it follows your finger
+  //      and wobbles back into place when you let go (tap it for a little jiggle) ----
+  mm.add('(prefers-reduced-motion: no-preference)', function(){
+    var cleanups = [];
+    gsap.utils.toArray('.card-stage').forEach(function(stage){
+      var card = stage.querySelector('.m-card'); if (!card) return;
+      var tilt = document.createElement('div'); tilt.className = 'm-tilt';
+      card.parentNode.insertBefore(tilt, card); tilt.appendChild(card);
+      var glare = document.createElement('div'); glare.className = 'm-glare'; card.appendChild(glare);
+      stage.classList.add('is-interactive');
+
+      var active = false, startX = 0, startY = 0, moved = 0;
+      var aim = function(e){
+        var r = tilt.getBoundingClientRect();
+        var px = gsap.utils.clamp(-0.5, 0.5, (e.clientX - r.left) / r.width - 0.5);
+        var py = gsap.utils.clamp(-0.5, 0.5, (e.clientY - r.top) / r.height - 0.5);
+        gsap.to(tilt, { rotationY: px * 34, rotationX: -py * 26, scale: 1.04, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(glare, { opacity: 1, '--gx': (px + 0.5) * 100 + '%', '--gy': (py + 0.5) * 100 + '%', duration: 0.4, overwrite: 'auto' });
+      };
+      var settle = function(){
+        active = false;
+        gsap.to(tilt, { rotationY: 0, rotationX: 0, scale: 1, duration: 1.6, ease: 'elastic.out(1, 0.3)', overwrite: 'auto' });
+        gsap.to(glare, { opacity: 0, duration: 0.6, overwrite: 'auto' });
+      };
+      var jiggle = function(){
+        (gsap.killTweensOf(tilt), gsap.timeline())
+          .to(tilt, { rotationZ: -6, rotationY: 14, scale: 1.05, duration: 0.12, ease: 'power2.out' })
+          .to(tilt, { rotationZ: 0, rotationY: 0, scale: 1, duration: 1.4, ease: 'elastic.out(1.1, 0.25)' });
+      };
+
+      var onMove = function(e){
+        if (e.pointerType === 'mouse' || active) {
+          if (e.pointerType !== 'mouse') moved = Math.max(moved, Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY));
+          aim(e);
+        }
+      };
+      var onDown = function(e){
+        if (e.pointerType === 'mouse') return;
+        active = true; moved = 0; startX = e.clientX; startY = e.clientY;
+        aim(e);
+      };
+      var onUp = function(e){
+        if (e.pointerType === 'mouse') return;
+        if (active && moved < 8) { active = false; gsap.to(glare, { opacity: 0, duration: 0.6 }); jiggle(); }
+        else settle();
+      };
+      var onLeave = function(e){ if (e.pointerType === 'mouse') settle(); };
+
+      stage.addEventListener('pointermove', onMove);
+      stage.addEventListener('pointerdown', onDown);
+      stage.addEventListener('pointerup', onUp);
+      stage.addEventListener('pointercancel', settle);
+      stage.addEventListener('pointerleave', onLeave);
+      stage.addEventListener('click', function(e){ if (e.detail && e.pointerType === 'mouse') jiggle(); });
+
+      cleanups.push(function(){
+        stage.classList.remove('is-interactive');
+        gsap.killTweensOf([tilt, glare]);
+        glare.remove(); tilt.parentNode.insertBefore(card, tilt); tilt.remove();
+      });
+    });
+    return function(){ cleanups.forEach(function(f){ f(); }); };
+  });
 })();
