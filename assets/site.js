@@ -56,6 +56,7 @@
     if (animate) { root.classList.add('theme-anim'); setTimeout(() => root.classList.remove('theme-anim'), 700); }
     if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
     swapLogos(dark);
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = dark ? '#17120f' : '#f5f2ea';
     document.querySelectorAll('.theme-btn').forEach(b => b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'));
   };
   applyTheme(root.dataset.theme === 'dark', false);
@@ -190,6 +191,58 @@
       else io.observe(el);
     });
   } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+  // ---- App: works offline once installed, and a "Get the app" button that installs it ----
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+  }
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) root.classList.add('is-app');
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', function(){ installEvt = null; document.querySelectorAll('.app-link').forEach(function(a){ a.closest('li') ? a.closest('li').remove() : a.remove(); }); });
+
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var shareIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16"/></svg>';
+  var openSheet = function(){
+    var steps = isIOS
+      ? '<li><span>Tap the <b>Share</b> button in Safari</span>' + shareIcon + '</li><li><span>Choose <b>Add to Home Screen</b></span></li><li><span>Tap <b>Add</b></span></li>'
+      : isAndroid
+        ? '<li><span>Open your browser menu <b>⋮</b></span></li><li><span>Choose <b>Install app</b> or <b>Add to Home screen</b></span></li>'
+        : '<li><span>Open this site on your phone</span></li><li><span>Add it to your home screen from the browser’s Share or ⋮ menu</span></li>';
+    var o = document.createElement('div'); o.className = 'app-sheet'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'app-sheet-title');
+    o.innerHTML = '<div class="app-box"><button class="app-x" aria-label="Close"></button>' +
+      '<img class="app-icon" src="assets/app/icon-192.png" alt="" width="72" height="72">' +
+      '<h3 id="app-sheet-title">Get the Sora Studio app</h3>' +
+      '<p>Keep us on your home screen to see the menu, prices and opening hours in one tap.</p>' +
+      '<ol>' + steps + '</ol></div>';
+    document.body.appendChild(o);
+    requestAnimationFrame(function(){ o.classList.add('show'); });
+    var close = function(){ o.classList.remove('show'); setTimeout(function(){ o.remove(); }, 400); document.removeEventListener('keydown', esc); };
+    var esc = function(e){ if (e.key === 'Escape') close(); };
+    o.addEventListener('click', function(e){ if (e.target === o || e.target.closest('.app-x')) close(); });
+    document.addEventListener('keydown', esc);
+    o.querySelector('.app-x').focus();
+  };
+  var getApp = function(e){
+    e.preventDefault();
+    var lk = document.querySelector('.links'); if (lk && lk.classList.contains('open')) { var mb = document.querySelector('.menu-btn'); if (mb) mb.click(); }
+    if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(function(){ installEvt = null; }); }
+    else openSheet();
+  };
+  if (!standalone) {
+    var appIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
+    var mobLinks = document.querySelector('.links');
+    if (mobLinks) { var ma = document.createElement('a'); ma.href = '#app'; ma.className = 'app-link app-link-menu'; ma.innerHTML = appIcon + '<span>Get the app</span>'; mobLinks.appendChild(ma); ma.addEventListener('click', getApp); }
+    document.querySelectorAll('.foot h4').forEach(function(h){
+      if (h.textContent.trim() !== 'Contact') return;
+      var ul = h.parentNode.querySelector('ul'); if (!ul) return;
+      var li = document.createElement('li'); li.innerHTML = '<a href="#app" class="app-link">Get the app</a>'; ul.appendChild(li);
+      li.firstChild.addEventListener('click', getApp);
+    });
+  }
 
   // Soft fade between pages
   document.addEventListener('click',function(e){

@@ -223,5 +223,15 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "2.5 hrs": "2.5時間",
 "Now taking bookings": "ご予約受付中",
 "Complimentary coffee, tea, drinks &amp; snacks with every visit": "ご来店のたびにコーヒー・お茶・ドリンク・軽食を無料でご用意",
-"Studio news": "スタジオからのお知らせ"
+"Studio news": "スタジオからのお知らせ",
+"Get the app": "アプリを入手",
+"Get the Sora Studio app": "Sora Studio アプリを入手",
+"Keep us on your home screen to see the menu, prices and opening hours in one tap.": "ホーム画面に追加すると、メニュー・料金・営業時間をワンタップでご覧いただけます。",
+"Tap the <b>Share</b> button in Safari": "Safari の<b>共有</b>ボタンをタップ",
+"Choose <b>Add to Home Screen</b>": "<b>ホーム画面に追加</b>を選択",
+"Tap <b>Add</b>": "<b>追加</b>をタップ",
+"Open your browser menu <b>⋮</b>": "ブラウザのメニュー <b>⋮</b> を開く",
+"Choose <b>Install app</b> or <b>Add to Home screen</b>": "<b>アプリをインストール</b>または<b>ホーム画面に追加</b>を選択",
+"Open this site on your phone": "スマートフォンでこのサイトを開く",
+"Add it to your home screen from the browser’s Share or ⋮ menu": "ブラウザの共有または ⋮ メニューからホーム画面に追加"
 };

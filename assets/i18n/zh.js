@@ -223,5 +223,15 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "2.5 hrs": "2.5 小时",
 "Now taking bookings": "现已开放预约",
 "Complimentary coffee, tea, drinks &amp; snacks with every visit": "每次到店均免费提供咖啡、茶、饮品与小点心",
-"Studio news": "工作室动态"
+"Studio news": "工作室动态",
+"Get the app": "获取 App",
+"Get the Sora Studio app": "获取 Sora Studio App",
+"Keep us on your home screen to see the menu, prices and opening hours in one tap.": "将我们添加到主屏幕，一键查看服务项目、价格与营业时间。",
+"Tap the <b>Share</b> button in Safari": "在 Safari 中点按<b>共享</b>按钮",
+"Choose <b>Add to Home Screen</b>": "选择<b>添加到主屏幕</b>",
+"Tap <b>Add</b>": "点按<b>添加</b>",
+"Open your browser menu <b>⋮</b>": "打开浏览器菜单 <b>⋮</b>",
+"Choose <b>Install app</b> or <b>Add to Home screen</b>": "选择<b>安装应用</b>或<b>添加到主屏幕</b>",
+"Open this site on your phone": "在手机上打开本网站",
+"Add it to your home screen from the browser’s Share or ⋮ menu": "通过浏览器的共享或 ⋮ 菜单将其添加到主屏幕"
 };
