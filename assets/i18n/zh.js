@@ -215,5 +215,8 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "115 min": "115 分钟",
 "+15 min": "+15 分钟",
 "+20 min": "+20 分钟",
-"2.5 hrs": "2.5 小时"
+"2.5 hrs": "2.5 小时",
+"Now taking bookings": "现已开放预约",
+"Complimentary coffee, tea, drinks &amp; snacks with every visit": "每次到店均免费提供咖啡、茶、饮品与小点心",
+"Studio news": "工作室动态"
 };

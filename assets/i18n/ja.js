@@ -215,5 +215,8 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "115 min": "115分",
 "+15 min": "+15分",
 "+20 min": "+20分",
-"2.5 hrs": "2.5時間"
+"2.5 hrs": "2.5時間",
+"Now taking bookings": "ご予約受付中",
+"Complimentary coffee, tea, drinks &amp; snacks with every visit": "ご来店のたびにコーヒー・お茶・ドリンク・軽食を無料でご用意",
+"Studio news": "スタジオからのお知らせ"
 };
