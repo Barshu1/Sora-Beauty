@@ -124,29 +124,6 @@
   mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', function(){
     root.classList.add('has-pointer-fx');
 
-    // Custom cursor: a slim gold ring that trails the pointer and grows over anything clickable
-    var ring = document.createElement('div'); ring.className = 'cursor-ring'; ring.setAttribute('aria-hidden', 'true');
-    ring.innerHTML = '<span></span>';
-    var dot = document.createElement('div'); dot.className = 'cursor-dot'; dot.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring); document.body.appendChild(dot);
-    gsap.set([ring, dot], { xPercent: -50, yPercent: -50, opacity: 0 });
-    var rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
-    var dx = gsap.quickTo(dot, 'x', { duration: 0.08 }), dy = gsap.quickTo(dot, 'y', { duration: 0.08 });
-    var label = ring.querySelector('span');
-    var onMove = function(e){
-      rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY);
-      gsap.to([ring, dot], { opacity: 1, duration: 0.3, overwrite: 'auto' });
-      var t = e.target.closest ? e.target : null;
-      var view = t && t.closest('.g-open');
-      var hot = t && t.closest('a, button, input, .tabs button, label');
-      ring.classList.toggle('is-view', !!view);
-      ring.classList.toggle('is-hot', !!hot && !view);
-      label.textContent = view ? (root.dataset.lang === 'zh' ? '查看' : root.dataset.lang === 'ja' ? '見る' : 'View') : '';
-    };
-    var onLeave = function(){ gsap.to([ring, dot], { opacity: 0, duration: 0.3 }); };
-    window.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseleave', onLeave);
-
     // Magnetic buttons: they lean gently towards the pointer
     var mags = gsap.utils.toArray('.btn');
     var magOff = [];
@@ -176,8 +153,7 @@
 
     return function(){
       root.classList.remove('has-pointer-fx');
-      window.removeEventListener('mousemove', onMove); document.removeEventListener('mouseleave', onLeave);
-      ring.remove(); dot.remove(); magOff.forEach(function(f){ f(); });
+      magOff.forEach(function(f){ f(); });
     };
   });
 
