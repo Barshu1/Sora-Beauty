@@ -85,6 +85,34 @@
     window.addEventListener('resize', placeEye);
   }
 
+  // ---- Booking ----
+  // Paste your PoS / online booking link between the quotes when it's ready, e.g.
+  // var BOOKING_URL = 'https://www.fresha.com/book-now/sora-beauty';
+  // Every "Book" button on the site, and the floating Book now button, will then open it.
+  // While it is empty, Book buttons go to the Visit page as before.
+  var BOOKING_URL = '';
+
+  var bookLink = function(a){
+    if (BOOKING_URL) { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; }
+    else if (a.getAttribute('href') === '#') { a.href = 'https://www.instagram.com/sorasoraldn/'; a.target = '_blank'; a.rel = 'noopener'; }
+  };
+  document.querySelectorAll('a[data-book]').forEach(bookLink);
+
+  // Floating "Book now" button
+  var onContact = /contact(\.html)?$/.test(location.pathname);
+  if (BOOKING_URL || !onContact) {
+    var fab = document.createElement('a');
+    fab.className = 'book-fab';
+    fab.href = 'contact.html';
+    fab.setAttribute('data-book', '');
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Book now</span>';
+    bookLink(fab);
+    document.body.appendChild(fab);
+    var showFab = function(){ fab.classList.toggle('show', window.scrollY > window.innerHeight * 0.45); };
+    showFab();
+    window.addEventListener('scroll', showFab, { passive: true });
+  }
+
   // Gallery lightbox
   const lb = document.querySelector('.lightbox');
   const gItems = [...document.querySelectorAll('.g-open')];

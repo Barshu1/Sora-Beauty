@@ -540,3 +540,15 @@ html[data-lang="zh"] h1,html[data-lang="ja"] h1,html[data-lang="zh"] h2,html[dat
 .hero.lux .eyebrow,.g-head .eyebrow,.cta-band .eyebrow,.newsletter .eyebrow,.offer-body .eyebrow,.section-head.center .eyebrow{padding-left:.34em}
 html[data-lang="zh"] :is(.hero.lux,.g-head,.cta-band,.newsletter,.offer-body,.section-head.center) .eyebrow,
 html[data-lang="ja"] :is(.hero.lux,.g-head,.cta-band,.newsletter,.offer-body,.section-head.center) .eyebrow{padding-left:.2em}
+
+/* ---------- Floating Book now button ---------- */
+.book-fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 18px;border-radius:30px;background:var(--ink);color:var(--cream);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 18px 40px -16px rgba(40,28,20,.6);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s,background .3s}
+.book-fab.show{opacity:1;visibility:visible;transform:none}
+.book-fab:hover{background:var(--brand)}
+.book-fab svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.book-fab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.menu-open .book-fab,body.offer-open .book-fab,body.lb-open .book-fab{opacity:0;visibility:hidden}
+html[data-theme="dark"] .book-fab{box-shadow:0 18px 40px -16px rgba(0,0,0,.9)}
+html[data-theme="dark"] .book-fab:hover{background:var(--gold)}
+@media (max-width:600px){.book-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:13px 20px 13px 16px}}
+@media (prefers-reduced-motion:reduce){.book-fab{transition:none}}
