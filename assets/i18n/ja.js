@@ -233,5 +233,14 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Open your browser menu <b>⋮</b>": "ブラウザのメニュー <b>⋮</b> を開く",
 "Choose <b>Install app</b> or <b>Add to Home screen</b>": "<b>アプリをインストール</b>または<b>ホーム画面に追加</b>を選択",
 "Open this site on your phone": "スマートフォンでこのサイトを開く",
-"Add it to your home screen from the browser’s Share or ⋮ menu": "ブラウザの共有または ⋮ メニューからホーム画面に追加"
+"Add it to your home screen from the browser’s Share or ⋮ menu": "ブラウザの共有または ⋮ メニューからホーム画面に追加",
+"Legal": "法的情報",
+"Privacy policy": "プライバシーポリシー",
+"Terms &amp; conditions": "利用規約",
+"This page is available in English only.": "このページは英語のみでご覧いただけます。",
+"Privacy": "プライバシー",
+"Terms": "利用規約",
+"Privacy policy — Sora Studio": "プライバシーポリシー — Sora Studio",
+"Terms & conditions — Sora Studio": "利用規約 — Sora Studio",
+"<a href=\"privacy.html\">Privacy</a> · <a href=\"terms.html\">Terms</a>": "<a href=\"privacy.html\">プライバシー</a> · <a href=\"terms.html\">利用規約</a>"
 };

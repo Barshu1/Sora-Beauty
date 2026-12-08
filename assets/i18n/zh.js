@@ -233,5 +233,14 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Open your browser menu <b>⋮</b>": "打开浏览器菜单 <b>⋮</b>",
 "Choose <b>Install app</b> or <b>Add to Home screen</b>": "选择<b>安装应用</b>或<b>添加到主屏幕</b>",
 "Open this site on your phone": "在手机上打开本网站",
-"Add it to your home screen from the browser’s Share or ⋮ menu": "通过浏览器的共享或 ⋮ 菜单将其添加到主屏幕"
+"Add it to your home screen from the browser’s Share or ⋮ menu": "通过浏览器的共享或 ⋮ 菜单将其添加到主屏幕",
+"Legal": "法律信息",
+"Privacy policy": "隐私政策",
+"Terms &amp; conditions": "条款与条件",
+"This page is available in English only.": "本页面仅提供英文版本。",
+"Privacy": "隐私",
+"Terms": "条款",
+"Privacy policy — Sora Studio": "隐私政策 — Sora Studio",
+"Terms & conditions — Sora Studio": "条款与条件 — Sora Studio",
+"<a href=\"privacy.html\">Privacy</a> · <a href=\"terms.html\">Terms</a>": "<a href=\"privacy.html\">隐私政策</a> · <a href=\"terms.html\">条款</a>"
 };
