@@ -65,6 +65,26 @@
     try { localStorage.setItem('soraTheme', dark ? 'dark' : 'light'); } catch (e) {}
   }));
 
+  // Hero: keep "Sora · そら · the sky" vertically centred between the top bar and the headline
+  var heroEl = document.querySelector('.hero.lux'), heroEye = heroEl && heroEl.querySelector('.eyebrow'), heroH1 = heroEl && heroEl.querySelector('h1');
+  if (heroEye && heroH1) {
+    heroEye.style.position = 'relative';
+    var placeEye = function(){
+      heroEye.style.top = '0px';
+      var top = heroEl.getBoundingClientRect().top;
+      var fs = parseFloat(getComputedStyle(heroH1).fontSize), lh = parseFloat(getComputedStyle(heroH1).lineHeight) || fs * 1.1;
+      var h1Top = heroH1.getBoundingClientRect().top + (lh - fs) / 2 + fs * 0.1; // top of the tallest letters
+      var e = heroEye.getBoundingClientRect();
+      var eyeTop = e.top - (parseFloat(getComputedStyle(heroEye).transform.split(',')[5]) || 0);
+      var target = (top + h1Top) / 2 - e.height / 2;
+      heroEye.style.top = Math.min(0, target - eyeTop) + 'px';
+    };
+    placeEye();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeEye);
+    if ('ResizeObserver' in window) new ResizeObserver(placeEye).observe(heroH1);
+    window.addEventListener('resize', placeEye);
+  }
+
   // Gallery lightbox
   const lb = document.querySelector('.lightbox');
   const gItems = [...document.querySelectorAll('.g-open')];
