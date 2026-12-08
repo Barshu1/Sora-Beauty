@@ -87,7 +87,7 @@
 
   // ---- Booking ----
   // Paste your PoS / online booking link between the quotes when it's ready, e.g.
-  // var BOOKING_URL = 'https://www.fresha.com/book-now/sora-beauty';
+  // var BOOKING_URL = 'https://www.fresha.com/book-now/sora-studio';
   // Every "Book" button on the site, and the floating Book now button, will then open it.
   // While it is empty, Book buttons go to the Visit page as before.
   var BOOKING_URL = '';
