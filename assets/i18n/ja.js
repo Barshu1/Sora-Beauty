@@ -48,7 +48,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Opening hours": "営業時間",
 "Contact": "お問い合わせ",
 "Find us": "アクセス",
-"© 2026 Sora Studio. All rights reserved.": "© 2026 Sora Studio. All rights reserved.",
+"© 2026 Sora Beauty. All rights reserved.": "© 2026 Sora Beauty. All rights reserved.",
 "Privacy · Terms": "プライバシー · 利用規約",
 "Open menu": "メニューを開く",
 "Close menu": "メニューを閉じる",

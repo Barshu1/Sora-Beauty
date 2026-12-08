@@ -48,7 +48,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Opening hours": "营业时间",
 "Contact": "联系我们",
 "Find us": "交通位置",
-"© 2026 Sora Studio. All rights reserved.": "© 2026 Sora Studio。保留所有权利。",
+"© 2026 Sora Beauty. All rights reserved.": "© 2026 Sora Beauty。保留所有权利。",
 "Privacy · Terms": "隐私 · 条款",
 "Open menu": "打开菜单",
 "Close menu": "关闭菜单",
