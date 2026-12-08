@@ -192,6 +192,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Phone: 020 0000 0000<br>Email: hello@sorabeauty.example<br>Instagram: <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>": "电话：020 0000 0000<br>邮箱：hello@sorabeauty.example<br>Instagram：<a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>",
 "Monday": "周一",
 "Closed": "休息",
+"Tuesday – Saturday": "周二至周六",
 "Tuesday – Friday": "周二至周五",
 "Saturday": "周六",
 "Sunday": "周日",
