@@ -535,3 +535,8 @@ html[data-lang="zh"] .links,html[data-lang="ja"] .links{letter-spacing:.1em}
   html[data-lang="zh"] .links a,html[data-lang="ja"] .links a{font-size:1.75rem;line-height:1.35}
 }
 html[data-lang="zh"] h1,html[data-lang="ja"] h1,html[data-lang="zh"] h2,html[data-lang="ja"] h2{font-variant-numeric:lining-nums}
+
+/* Centred small headings: balance the trailing letter-spacing so the text sits truly centred */
+.hero.lux .eyebrow,.g-head .eyebrow,.cta-band .eyebrow,.newsletter .eyebrow,.offer-body .eyebrow,.section-head.center .eyebrow{padding-left:.34em}
+html[data-lang="zh"] :is(.hero.lux,.g-head,.cta-band,.newsletter,.offer-body,.section-head.center) .eyebrow,
+html[data-lang="ja"] :is(.hero.lux,.g-head,.cta-band,.newsletter,.offer-body,.section-head.center) .eyebrow{padding-left:.2em}
