@@ -2,9 +2,47 @@
 (function () {
   'use strict';
   var root = document.getElementById('root');
-  var S = { user: null, view: 'visits', clockSkew: 0, visits: [], finished: [], timer: null, services: [], staff: [], cat: 'Nails', q: '', ticket: null, salesDate: null, reportFrom: null, reportTo: null };
+  var S = { user: null, view: 'visits', clockSkew: 0, visits: [], finished: [], timer: null, services: [], staff: [], cat: 'Nails', q: '', ticket: null, salesDate: null, reportFrom: null, reportTo: null, lang: 'en', langPicked: false };
   var METHODS = [['card', 'Card'], ['cash', 'Cash'], ['transfer', 'Transfer'], ['voucher', 'Voucher'], ['other', 'Other']];
   var METHOD_NAME = { card: 'Card', cash: 'Cash', transfer: 'Bank transfer', voucher: 'Gift voucher', other: 'Other' };
+
+  // ---------- language ----------
+  // Text is written in English in this file and looked up in staff/i18n.js for the other languages.
+  var LANGS = [['en', 'English'], ['zh', '中文'], ['vi', 'Tiếng Việt']];
+  var LOCALE = { en: 'en-GB', zh: 'zh-CN', vi: 'vi-VN' };
+  var DICT = window.SORA_STAFF_I18N || {};
+  try { var saved = localStorage.getItem('soraStaffLang'); if (DICT[saved] || saved === 'en') S.lang = saved; } catch (e) {}
+  function T(s, v) {
+    var d = DICT[S.lang], out = (d && d[s]) || s;
+    if (v) out = out.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; });
+    return out;
+  }
+  function plural(n, one, many, v) { v = v || {}; v.n = n; return T(n === 1 ? one : many, v); }
+  function methodName(m) { return T(METHOD_NAME[m] || m); }
+  function applyLang() {
+    document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : S.lang;
+    try { localStorage.setItem('soraStaffLang', S.lang); } catch (e) {}
+  }
+  function setLang(code) {
+    if (code === S.lang) return;
+    S.lang = code; applyLang();
+    if (S.user) {
+      S.user.lang = code;
+      api('PATCH', '/api/me', { lang: code }).catch(function () {});
+    } else S.langPicked = true;
+    var em = document.getElementById('em'), keep = em && em.value;
+    render();
+    if (keep && document.getElementById('em')) document.getElementById('em').value = keep;
+  }
+  function langButtons() {
+    return '<div class="langs" role="group" aria-label="Language">' + LANGS.map(function (l) {
+      return '<button type="button" data-lang="' + l[0] + '" class="' + (S.lang === l[0] ? 'on' : '') + '" lang="' + l[0] + '">' + l[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lang]');
+    if (b) { e.preventDefault(); setLang(b.dataset.lang); }
+  });
 
   // ---------- helpers ----------
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -17,8 +55,9 @@
   function initials(n) { return String(n || '?').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(); }
   function londonToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()); }
   function addDays(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
-  function niceDate(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+  function niceDate(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString(LOCALE[S.lang] || 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
   function isOwner() { return S.user && S.user.role === 'owner'; }
+  function priceText(s) { return s.variable ? (s.price_pence ? T('from {price}', { price: moneyShort(s.price_pence) }) : T('price on request')) : moneyShort(s.price_pence); }
 
   function api(method, path, body) {
     return fetch(path, {
@@ -29,10 +68,10 @@
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.status === 401 && path !== '/api/login' && path !== '/api/me') {
           // Signed out (session ended or account deactivated): go back to sign-in and stop here
-          S.user = null; S.ticket = null; render(); toast('Please sign in again.', true);
+          S.user = null; S.ticket = null; render(); toast(T('Please sign in again.'), true);
           return new Promise(function () {});
         }
-        if (!r.ok) { var e = new Error(j.error || 'Something went wrong.'); e.status = r.status; throw e; }
+        if (!r.ok) { var e = new Error(T(j.error || 'Something went wrong.')); e.status = r.status; throw e; }
         return j;
       });
     });
@@ -56,75 +95,85 @@
     var f = m.querySelector('input, select, textarea, button.solid'); if (f) f.focus();
     return close;
   }
-  function busy(btn, on) { if (!btn) return; btn.disabled = on; if (on) { btn.dataset.t = btn.innerHTML; btn.innerHTML = 'Please wait…'; } else if (btn.dataset.t) btn.innerHTML = btn.dataset.t; }
+  function busy(btn, on) { if (!btn) return; btn.disabled = on; if (on) { btn.dataset.t = btn.innerHTML; btn.innerHTML = T('Please wait…'); } else if (btn.dataset.t) btn.innerHTML = btn.dataset.t; }
 
   // ---------- start ----------
   function start() {
+    applyLang();
     api('GET', '/api/me').then(function (j) {
-      S.user = j.user; S.needsSetup = j.needsSetup; render();
+      S.user = j.user; S.needsSetup = j.needsSetup;
+      if (S.user && S.user.lang && S.user.lang !== S.lang) { S.lang = S.user.lang; applyLang(); }
+      render();
     }).catch(function (e) {
-      root.innerHTML = authFrame('<h1>Not quite ready</h1><p>' + esc(e.status === 503 ? e.message + ' Once the database is connected in Vercel, this page will work.' : 'We couldn’t reach the staff system. Check your connection and try again.') + '</p><button class="btn solid" onclick="location.reload()">Try again</button>');
+      root.innerHTML = authFrame('<h1>' + T('Not quite ready') + '</h1><p>' + esc(e.status === 503 ? e.message + ' ' + T('Once the database is connected in Vercel, this page will work.') : T('We couldn’t reach the staff system. Check your connection and try again.')) + '</p><button class="btn solid" onclick="location.reload()">' + T('Try again') + '</button>');
     });
   }
   function authFrame(inner) {
-    return '<div class="auth"><div class="auth-box"><div class="mark"><img src="/assets/logo-mark.png" alt=""><div><b>SORA</b><small>Studio · Staff</small></div></div>' + inner + '</div></div>';
+    return '<div class="auth"><div class="auth-box"><div class="mark"><img src="/assets/logo-mark.png" alt=""><div><b>SORA</b><small>' + T('Studio · Staff') + '</small></div></div>' + inner + langButtons() + '</div></div>';
   }
   function render() {
     if (!S.user) return S.needsSetup ? renderSetup() : renderLogin();
     if (S.user.mustChangePassword) return renderChangePw(true);
     renderApp();
   }
+  // After signing in, use the person's own language (or save the one they just picked on the sign-in screen)
+  function signedIn(user) {
+    S.user = user;
+    if (S.langPicked && user.lang !== S.lang) { user.lang = S.lang; api('PATCH', '/api/me', { lang: S.lang }).catch(function () {}); }
+    else if (user.lang && user.lang !== S.lang) { S.lang = user.lang; applyLang(); }
+    S.langPicked = false;
+  }
 
   // ---------- sign in / setup / password ----------
   function renderLogin() {
     root.innerHTML = authFrame(
-      '<h1>Staff sign in</h1><p>Sign in to record sales and see the day’s takings.</p>' +
-      '<form id="f"><div class="field"><label class="f" for="em">Email</label><input class="input" id="em" type="email" autocomplete="username" required></div>' +
-      '<div class="field"><label class="f" for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="current-password" required></div>' +
-      '<div class="err" id="err"></div><button class="btn solid big" type="submit">Sign in</button></form>' +
-      '<p class="muted" style="margin:18px 0 0;font-size:.82rem">Forgotten your password? Ask the owner to reset it.</p>');
+      '<h1>' + T('Staff sign in') + '</h1><p>' + T('Sign in to record sales and see the day’s takings.') + '</p>' +
+      '<form id="f"><div class="field"><label class="f" for="em">' + T('Email') + '</label><input class="input" id="em" type="email" autocomplete="username" required></div>' +
+      '<div class="field"><label class="f" for="pw">' + T('Password') + '</label><input class="input" id="pw" type="password" autocomplete="current-password" required></div>' +
+      '<div class="err" id="err"></div><button class="btn solid big" type="submit">' + T('Sign in') + '</button></form>' +
+      '<p class="muted" style="margin:18px 0 0;font-size:.82rem">' + T('Forgotten your password? Ask the owner to reset it.') + '</p>');
     $('#em').focus();
     $('#f').addEventListener('submit', function (e) {
       e.preventDefault(); var b = $('button[type=submit]'); busy(b, true); $('#err').textContent = '';
       api('POST', '/api/login', { email: $('#em').value, password: $('#pw').value })
-        .then(function (j) { S.user = j.user; S.view = 'visits'; render(); })
+        .then(function (j) { signedIn(j.user); S.view = 'visits'; render(); })
         .catch(function (er) { busy(b, false); $('#err').textContent = er.message; $('#pw').select(); });
     });
   }
   function renderSetup() {
     root.innerHTML = authFrame(
-      '<h1>Set up the till</h1><p>Create the owner account. You’ll need the one-time setup code.</p>' +
-      '<form id="f"><div class="field"><label class="f" for="cd">Setup code</label><input class="input" id="cd" autocomplete="off" required></div>' +
-      '<div class="field"><label class="f" for="nm">Your name</label><input class="input" id="nm" autocomplete="name" required></div>' +
-      '<div class="field"><label class="f" for="em">Email</label><input class="input" id="em" type="email" autocomplete="username" required></div>' +
-      '<div class="field"><label class="f" for="pw">Password (10+ characters)</label><input class="input" id="pw" type="password" autocomplete="new-password" minlength="10" required></div>' +
-      '<div class="err" id="err"></div><button class="btn solid big" type="submit">Create owner account</button></form>');
+      '<h1>' + T('Set up the till') + '</h1><p>' + T('Create the owner account. You’ll need the one-time setup code.') + '</p>' +
+      '<form id="f"><div class="field"><label class="f" for="cd">' + T('Setup code') + '</label><input class="input" id="cd" autocomplete="off" required></div>' +
+      '<div class="field"><label class="f" for="nm">' + T('Your name') + '</label><input class="input" id="nm" autocomplete="name" required></div>' +
+      '<div class="field"><label class="f" for="em">' + T('Email') + '</label><input class="input" id="em" type="email" autocomplete="username" required></div>' +
+      '<div class="field"><label class="f" for="pw">' + T('Password (10+ characters)') + '</label><input class="input" id="pw" type="password" autocomplete="new-password" minlength="10" required></div>' +
+      '<div class="err" id="err"></div><button class="btn solid big" type="submit">' + T('Create owner account') + '</button></form>');
     $('#cd').focus();
     $('#f').addEventListener('submit', function (e) {
       e.preventDefault(); var b = $('button[type=submit]'); busy(b, true); $('#err').textContent = '';
       api('POST', '/api/setup', { code: $('#cd').value, name: $('#nm').value, email: $('#em').value, password: $('#pw').value })
-        .then(function (j) { S.user = j.user; S.needsSetup = false; toast('Welcome, ' + j.user.name); render(); })
+        .then(function (j) { signedIn(j.user); S.needsSetup = false; toast(T('Welcome, {name}', { name: j.user.name })); render(); })
         .catch(function (er) { busy(b, false); $('#err').textContent = er.message; });
     });
   }
   function pwForm(forced) {
     return '<form id="pwf">' +
-      '<div class="field"><label class="f" for="cp">' + (forced ? 'Temporary password' : 'Current password') + '</label><input class="input" id="cp" type="password" autocomplete="current-password" required></div>' +
-      '<div class="field"><label class="f" for="np">New password (10+ characters)</label><input class="input" id="np" type="password" autocomplete="new-password" minlength="10" required></div>' +
-      '<div class="field"><label class="f" for="np2">New password again</label><input class="input" id="np2" type="password" autocomplete="new-password" minlength="10" required></div>' +
+      '<div class="field"><label class="f" for="cp">' + (forced ? T('Temporary password') : T('Current password')) + '</label><input class="input" id="cp" type="password" autocomplete="current-password" required></div>' +
+      '<div class="field"><label class="f" for="np">' + T('New password (10+ characters)') + '</label><input class="input" id="np" type="password" autocomplete="new-password" minlength="10" required></div>' +
+      '<div class="field"><label class="f" for="np2">' + T('New password again') + '</label><input class="input" id="np2" type="password" autocomplete="new-password" minlength="10" required></div>' +
       '<div class="err" id="perr"></div></form>';
   }
   function submitPw(scope, done) {
     var np = $('#np', scope).value;
-    if (np !== $('#np2', scope).value) { $('#perr', scope).textContent = 'The new passwords don’t match.'; return; }
+    if (np !== $('#np2', scope).value) { $('#perr', scope).textContent = T('The new passwords don’t match.'); return; }
     var b = scope.querySelector('[data-save]'); busy(b, true);
     api('PATCH', '/api/me', { currentPassword: $('#cp', scope).value, newPassword: np })
-      .then(function (j) { S.user = j.user; toast('Password changed'); done(); })
+      .then(function (j) { S.user = j.user; toast(T('Password changed')); done(); })
       .catch(function (er) { busy(b, false); $('#perr', scope).textContent = er.message; });
   }
   function renderChangePw() {
-    root.innerHTML = authFrame('<h1>Choose your password</h1><p>Hi ' + esc(S.user.name) + '. Please replace your temporary password with one only you know.</p>' + pwForm(true) +
-      '<button class="btn solid big" data-save>Save password</button><p style="margin:14px 0 0"><button class="btn ghost small" id="so">Sign out</button></p>');
+    root.innerHTML = authFrame('<h1>' + T('Choose your password') + '</h1><p>' + T('Hi {name}. Please replace your temporary password with one only you know.', { name: esc(S.user.name) }) + '</p>' + pwForm(true) +
+      '<button class="btn solid big" data-save>' + T('Save password') + '</button><p style="margin:14px 0 0"><button class="btn ghost small" id="so">' + T('Sign out') + '</button></p>');
     $('#cp').focus();
     var go = function (e) { if (e) e.preventDefault(); submitPw(root, render); };
     $('[data-save]').addEventListener('click', go); $('#pwf').addEventListener('submit', go);
@@ -134,8 +183,8 @@
 
   // ---------- app frame ----------
   function tabs() {
-    var t = [['visits', 'In studio<span class="count hidden"></span>'], ['till', 'New sale'], ['sales', 'Sales']];
-    if (isOwner()) t.push(['reports', 'Reports'], ['team', 'Team'], ['services', 'Services']);
+    var t = [['visits', T('In studio') + '<span class="count hidden"></span>'], ['till', T('New sale')], ['sales', T('Sales')]];
+    if (isOwner()) t.push(['reports', T('Reports')], ['team', T('Team')], ['services', T('Services')]);
     return t;
   }
   function renderApp() {
@@ -144,17 +193,20 @@
     if (!tabs().some(function (t) { return t[0] === S.view; })) S.view = 'visits';
     root.innerHTML =
       '<div class="top"><div class="top-in">' +
-      '<a class="brand" href="/staff/"><img src="/assets/logo-mark.png" alt=""><span><b>SORA</b><small>Staff</small></span></a>' +
+      '<a class="brand" href="/staff/"><img src="/assets/logo-mark.png" alt=""><span><b>SORA</b><small>' + T('Staff') + '</small></span></a>' +
       '<nav class="nav">' + tabs().map(function (t) { return '<button data-v="' + t[0] + '" class="' + (S.view === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</nav>' +
       '<div class="who"><button id="whoBtn" aria-haspopup="true"><span class="avatar">' + esc(initials(S.user.name)) + '</span><span class="nm">' + esc(S.user.name) + '</span></button>' +
-      '<div class="who-menu hidden" id="whoMenu"><div class="role">' + esc(S.user.email) + '<br>' + (isOwner() ? 'Owner' : 'Staff') + '</div>' +
-      '<button id="chpw">Change password</button><button id="out">Sign out</button></div></div>' +
+      '<div class="who-menu hidden" id="whoMenu"><div class="role">' + esc(S.user.email) + '<br>' + (isOwner() ? T('Owner') : T('Staff')) + '</div>' +
+      '<div class="lang-h">' + T('Language') + '</div>' + langButtons() +
+      '<button id="chpw">' + T('Change password') + '</button><button id="out">' + T('Sign out') + '</button></div></div>' +
       '</div></div><main id="main"></main>';
     $$('.nav button').forEach(function (b) { b.addEventListener('click', function () { S.view = b.dataset.v; renderApp(); }); });
     $('#whoBtn').addEventListener('click', function (e) { e.stopPropagation(); $('#whoMenu').classList.toggle('hidden'); });
+    $('#whoMenu').addEventListener('click', function (e) { if (!e.target.closest('[data-lang]')) e.stopPropagation(); });
     $('#out').addEventListener('click', signOut);
     $('#chpw').addEventListener('click', function () {
-      modal('<h2>Change password</h2>' + pwForm(false) + '<div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn solid" data-save>Save</button></div>', function (m, close) {
+      $('#whoMenu').classList.add('hidden');
+      modal('<h2>' + T('Change password') + '</h2>' + pwForm(false) + '<div class="acts"><button class="btn ghost" data-close>' + T('Cancel') + '</button><button class="btn solid" data-save>' + T('Save') + '</button></div>', function (m, close) {
         var go = function (e) { if (e) e.preventDefault(); submitPw(m, close); };
         m.querySelector('[data-save]').addEventListener('click', go); m.querySelector('#pwf').addEventListener('submit', go);
       });
@@ -163,7 +215,7 @@
     if (S.view !== 'visits') loadVisits().catch(function () {}); // keeps the count on the tab up to date
   }
   function main(html) { var m = document.getElementById('main') || document.createElement('div'); m.innerHTML = html; return m; }
-  function loading() { main('<p class="muted">Loading…</p>'); }
+  function loading() { main('<p class="muted">' + T('Loading…') + '</p>'); }
   function failed(e) { main('<div class="notice">' + esc(e.message) + '</div>'); }
 
   function loadBasics() {
@@ -202,34 +254,34 @@
     var t = S.ticket;
     var m = main(
       '<div class="till"><section>' +
-      '<div class="page-h"><h1>' + (t.visitId ? 'Check out · ' + esc(t.client || 'client') : 'New sale') + '</h1></div>' +
-      '<div class="cats">' + cats.map(function (c) { return '<button data-cat="' + esc(c) + '" class="' + (c === S.cat && !S.q ? 'on' : '') + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
-      '<input class="input search" id="q" type="search" placeholder="Search services…" value="' + esc(S.q) + '">' +
+      '<div class="page-h"><h1>' + (t.visitId ? T('Check out · {name}', { name: esc(t.client || T('Client')) }) : T('New sale')) + '</h1></div>' +
+      '<div class="cats">' + cats.map(function (c) { return '<button data-cat="' + esc(c) + '" class="' + (c === S.cat && !S.q ? 'on' : '') + '">' + esc(T(c)) + '</button>'; }).join('') + '</div>' +
+      '<input class="input search" id="q" type="search" placeholder="' + T('Search services…') + '" value="' + esc(S.q) + '">' +
       '<div id="svcList"></div>' +
-      '<p style="margin-top:18px"><button class="btn ghost small" id="custom">+ Custom item</button></p>' +
+      '<p style="margin-top:18px"><button class="btn ghost small" id="custom">' + T('+ Custom item') + '</button></p>' +
       '</section>' +
-      '<aside class="card ticket" aria-label="Current sale">' +
-      (t.visitId ? '<div class="vbanner"><div><b>' + esc(t.client || 'Client') + '</b><span>Checked in at ' + esc(t.visitArrived || '') + '</span></div><button class="btn ghost small" id="vback">Save &amp; back</button></div>' : '') +
-      '<h2>' + (t.visitId ? 'Bill' : 'Current sale') + '</h2>' +
+      '<aside class="card ticket" aria-label="' + T('Current sale') + '">' +
+      (t.visitId ? '<div class="vbanner"><div><b>' + esc(t.client || T('Client')) + '</b><span>' + T('Checked in at {time}', { time: esc(t.visitArrived || '') }) + '</span></div><button class="btn ghost small" id="vback">' + T('Save &amp; back') + '</button></div>' : '') +
+      '<h2>' + (t.visitId ? T('Bill') : T('Current sale')) + '</h2>' +
       '<ul class="lines" id="lines"></ul>' +
-      '<div class="row"><div class="field"><label class="f" for="cl">Client name</label><input class="input" id="cl" value="' + esc(t.client) + '" placeholder="Optional" autocomplete="off"></div>' +
-      '<div class="field"><label class="f" for="by">Done by</label><select class="input" id="by">' + S.staff.map(function (u) { return '<option value="' + u.id + '"' + (u.id === t.staffId ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></div></div>' +
-      '<div class="field"><label class="f">Discount</label><div class="seg three" id="disc">' +
-      [['none', 'None'], ['firstvisit', '10% first visit'], ['percent', '% off'], ['amount', '£ off']].map(function (d) { return '<button data-d="' + d[0] + '" class="' + (t.discount === d[0] ? 'on' : '') + '">' + d[1] + '</button>'; }).join('') +
-      '</div><div class="row' + (t.discount === 'percent' || t.discount === 'amount' ? '' : ' hidden') + '" id="discRow" style="margin-top:8px"><input class="input" id="dv" inputmode="decimal" placeholder="' + (t.discount === 'percent' ? 'e.g. 15 (%)' : 'e.g. 5.00 (£)') + '" value="' + esc(t.discountValue) + '"><input class="input" id="dn" placeholder="Reason (optional)" value="' + esc(t.discountNote) + '"></div></div>' +
-      '<div class="field"><label class="f">Tip</label><div class="seg three" id="tip">' +
-      [['none', 'No tip'], ['10', '10%'], ['15', '15%'], ['custom', 'Other']].map(function (d) { return '<button data-t="' + d[0] + '" class="' + (t.tipMode === d[0] ? 'on' : '') + '">' + d[1] + '</button>'; }).join('') +
-      '</div><input class="input' + (t.tipMode === 'custom' ? '' : ' hidden') + '" id="tv" inputmode="decimal" placeholder="Tip £" style="margin-top:8px" value="' + esc(t.tip || '') + '"></div>' +
-      '<div class="field"><label class="f">Paid by</label><div class="seg" id="pay">' + METHODS.map(function (p) { return '<button data-m="' + p[0] + '" class="' + (t.method === p[0] ? 'on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div></div>' +
-      '<details class="more"' + (t.note || t.date !== londonToday() ? ' open' : '') + '><summary>Date &amp; note</summary><div class="row" style="margin-top:8px">' +
-      '<div class="field"><label class="f" for="dt">Date</label><input class="input" type="date" id="dt" value="' + t.date + '" max="' + londonToday() + '" min="' + addDays(londonToday(), isOwner() ? -366 : -2) + '"></div></div>' +
-      '<div class="field"><label class="f" for="nt">Note</label><textarea class="input" id="nt" placeholder="Optional">' + esc(t.note) + '</textarea></div></details>' +
+      '<div class="row"><div class="field"><label class="f" for="cl">' + T('Client name') + '</label><input class="input" id="cl" value="' + esc(t.client) + '" placeholder="' + T('Optional') + '" autocomplete="off"></div>' +
+      '<div class="field"><label class="f" for="by">' + T('Done by') + '</label><select class="input" id="by">' + S.staff.map(function (u) { return '<option value="' + u.id + '"' + (u.id === t.staffId ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="field"><label class="f">' + T('Discount') + '</label><div class="seg three" id="disc">' +
+      [['none', 'None'], ['firstvisit', '10% first visit'], ['percent', '% off'], ['amount', '£ off']].map(function (d) { return '<button data-d="' + d[0] + '" class="' + (t.discount === d[0] ? 'on' : '') + '">' + T(d[1]) + '</button>'; }).join('') +
+      '</div><div class="row' + (t.discount === 'percent' || t.discount === 'amount' ? '' : ' hidden') + '" id="discRow" style="margin-top:8px"><input class="input" id="dv" inputmode="decimal" placeholder="' + (t.discount === 'percent' ? T('e.g. 15 (%)') : T('e.g. 5.00 (£)')) + '" value="' + esc(t.discountValue) + '"><input class="input" id="dn" placeholder="' + T('Reason (optional)') + '" value="' + esc(t.discountNote) + '"></div></div>' +
+      '<div class="field"><label class="f">' + T('Tip') + '</label><div class="seg three" id="tip">' +
+      [['none', 'No tip'], ['10', '10%'], ['15', '15%'], ['custom', 'Other']].map(function (d) { return '<button data-t="' + d[0] + '" class="' + (t.tipMode === d[0] ? 'on' : '') + '">' + T(d[1]) + '</button>'; }).join('') +
+      '</div><input class="input' + (t.tipMode === 'custom' ? '' : ' hidden') + '" id="tv" inputmode="decimal" placeholder="' + T('Tip £') + '" style="margin-top:8px" value="' + esc(t.tip || '') + '"></div>' +
+      '<div class="field"><label class="f">' + T('Paid by') + '</label><div class="seg" id="pay">' + METHODS.map(function (p) { return '<button data-m="' + p[0] + '" class="' + (t.method === p[0] ? 'on' : '') + '">' + T(p[1]) + '</button>'; }).join('') + '</div></div>' +
+      '<details class="more"' + (t.note || t.date !== londonToday() ? ' open' : '') + '><summary>' + T('Date &amp; note') + '</summary><div class="row" style="margin-top:8px">' +
+      '<div class="field"><label class="f" for="dt">' + T('Date') + '</label><input class="input" type="date" id="dt" value="' + t.date + '" max="' + londonToday() + '" min="' + addDays(londonToday(), isOwner() ? -366 : -2) + '"></div></div>' +
+      '<div class="field"><label class="f" for="nt">' + T('Note') + '</label><textarea class="input" id="nt" placeholder="' + T('Optional') + '">' + esc(t.note) + '</textarea></div></details>' +
       '<div class="tfoot"><div class="sum" id="sum"></div>' +
       '<div class="err" id="err"></div>' +
-      '<button class="btn solid big" id="rec">Record sale</button>' +
-      '<p style="text-align:center;margin:10px 0 0"><button class="btn ghost small" id="clr">' + (t.visitId ? 'Cancel checkout' : 'Clear') + '</button></p></div>' +
+      '<button class="btn solid big" id="rec">' + T('Record sale') + '</button>' +
+      '<p style="text-align:center;margin:10px 0 0"><button class="btn ghost small" id="clr">' + (t.visitId ? T('Cancel checkout') : T('Clear')) + '</button></p></div>' +
       '</aside></div>' +
-      '<button class="ticket-bar hidden" id="tbar"><span id="tbarN"></span><b id="tbarT"></b><span class="go">View sale ›</span></button>');
+      '<button class="ticket-bar hidden" id="tbar"><span id="tbarN"></span><b id="tbarT"></b><span class="go">' + T('View sale ›') + '</span></button>');
 
     drawServices(); drawLines(); drawSum();
     // Phones: a bar with the running total that jumps to the sale; hidden while the sale is on screen
@@ -246,7 +298,7 @@
     $$('#disc button').forEach(function (b) { b.addEventListener('click', function () {
       t.discount = b.dataset.d; $$('#disc button').forEach(function (x) { x.classList.toggle('on', x === b); });
       $('#discRow').classList.toggle('hidden', !(t.discount === 'percent' || t.discount === 'amount'));
-      $('#dv').placeholder = t.discount === 'percent' ? 'e.g. 15 (%)' : 'e.g. 5.00 (£)';
+      $('#dv').placeholder = t.discount === 'percent' ? T('e.g. 15 (%)') : T('e.g. 5.00 (£)');
       if (!$('#discRow').classList.contains('hidden')) $('#dv').focus();
       drawSum();
     }); });
@@ -262,24 +314,24 @@
     $('#dt').addEventListener('change', function (e) { t.date = e.target.value; });
     $('#nt').addEventListener('input', function (e) { t.note = e.target.value; });
     $('#clr').addEventListener('click', function () {
-      if (t.visitId) { if (confirm('Leave checkout? ' + (t.client || 'The client') + ' stays on the In studio list; changes made here are not saved.')) { S.ticket = null; S.view = 'visits'; renderApp(); } return; }
-      if (!t.items.length || confirm('Clear this sale?')) { S.ticket = newTicket(); drawTill(); }
+      if (t.visitId) { if (confirm(T('Leave checkout? {name} stays on the In studio list; changes made here are not saved.', { name: t.client || T('Client') }))) { S.ticket = null; S.view = 'visits'; renderApp(); } return; }
+      if (!t.items.length || confirm(T('Clear this sale?'))) { S.ticket = newTicket(); drawTill(); }
     });
     if (t.visitId) $('#vback').addEventListener('click', saveVisitAndBack);
     $('#rec').addEventListener('click', record);
   }
   function drawServices() {
     var q = S.q.trim().toLowerCase();
-    var list = S.services.filter(function (s) { return q ? (s.name + ' ' + s.grp + ' ' + s.category).toLowerCase().indexOf(q) >= 0 : s.category === S.cat; });
+    var list = S.services.filter(function (s) { return q ? (s.name + ' ' + s.grp + ' ' + s.category + ' ' + T(s.grp) + ' ' + T(s.category)).toLowerCase().indexOf(q) >= 0 : s.category === S.cat; });
     var groups = [], by = {};
-    list.forEach(function (s) { var g = q ? s.category + ' · ' + s.grp : s.grp; if (!by[g]) { by[g] = []; groups.push(g); } by[g].push(s); });
+    list.forEach(function (s) { var g = q ? T(s.category) + ' · ' + T(s.grp) : T(s.grp); if (!by[g]) { by[g] = []; groups.push(g); } by[g].push(s); });
     var inTicket = {}; S.ticket.items.forEach(function (i) { if (i.serviceId) inTicket[i.serviceId] = 1; });
     $('#svcList').innerHTML = list.length ? groups.map(function (g) {
       return '<div class="grp-t">' + esc(g) + '</div><div class="svc-grid">' + by[g].map(function (s) {
         return '<button class="svc-btn' + (inTicket[s.id] ? ' added' : '') + '" data-id="' + s.id + '"><span class="n">' + esc(s.name) + '</span><span class="p">' +
-          (s.variable ? (s.price_pence ? 'from ' + moneyShort(s.price_pence) : 'price on request') : moneyShort(s.price_pence)) + (s.duration ? ' · ' + esc(s.duration) : '') + '</span></button>';
+          priceText(s) + (s.duration ? ' · ' + esc(s.duration) : '') + '</span></button>';
       }).join('') + '</div>';
-    }).join('') : '<p class="muted">No services match.</p>';
+    }).join('') : '<p class="muted">' + T('No services match.') + '</p>';
     $$('.svc-btn').forEach(function (b) { b.addEventListener('click', function () { addService(Number(b.dataset.id)); }); });
   }
   function addService(id) {
@@ -291,15 +343,15 @@
     if (s.variable) { var ins = $$('.price-in'); var last = ins[ins.length - 1]; if (last) { last.focus(); last.select(); } }
   }
   function addCustom() {
-    modal('<h2>Custom item</h2><p class="muted" style="margin:0 0 14px">For anything not on the menu.</p>' +
-      '<form id="cf"><div class="field"><label class="f" for="cn">Name</label><input class="input" id="cn" required maxlength="120"></div>' +
-      '<div class="field"><label class="f" for="cpz">Price £</label><input class="input" id="cpz" inputmode="decimal" required></div><div class="err" id="cerr"></div></form>' +
-      '<div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn solid" data-save>Add</button></div>', function (m, close) {
+    modal('<h2>' + T('Custom item') + '</h2><p class="muted" style="margin:0 0 14px">' + T('For anything not on the menu.') + '</p>' +
+      '<form id="cf"><div class="field"><label class="f" for="cn">' + T('Name') + '</label><input class="input" id="cn" required maxlength="120"></div>' +
+      '<div class="field"><label class="f" for="cpz">' + T('Price £') + '</label><input class="input" id="cpz" inputmode="decimal" required></div><div class="err" id="cerr"></div></form>' +
+      '<div class="acts"><button class="btn ghost" data-close>' + T('Cancel') + '</button><button class="btn solid" data-save>' + T('Add') + '</button></div>', function (m, close) {
       var go = function (e) {
         if (e) e.preventDefault();
         var n = m.querySelector('#cn').value.trim(), p = toPence(m.querySelector('#cpz').value);
-        if (!n) { m.querySelector('#cerr').textContent = 'Give it a name.'; return; }
-        if (p === null) { m.querySelector('#cerr').textContent = 'Enter a price, e.g. 12.50'; return; }
+        if (!n) { m.querySelector('#cerr').textContent = T('Give it a name.'); return; }
+        if (p === null) { m.querySelector('#cerr').textContent = T('Enter a price, e.g. 12.50'); return; }
         S.ticket.items.push({ key: Math.random().toString(36).slice(2), serviceId: null, name: n, category: 'Other', price: p, list: 0, variable: true, qty: 1 });
         close(); drawLines(); drawSum();
       };
@@ -308,14 +360,14 @@
   }
   function drawLines() {
     var t = S.ticket, ul = $('#lines');
-    if (!t.items.length) { ul.innerHTML = '<li class="empty" style="display:block">Tap a service to add it.</li>'; return; }
+    if (!t.items.length) { ul.innerHTML = '<li class="empty" style="display:block">' + T('Tap a service to add it.') + '</li>'; return; }
     ul.innerHTML = t.items.map(function (i) {
       var changed = i.serviceId && i.price !== i.list;
-      return '<li data-k="' + i.key + '"><div><div class="ln">' + esc(i.name) + '</div><div class="lc">' + esc(i.category) + (changed ? ' · menu price ' + moneyShort(i.list) : '') + '</div></div>' +
+      return '<li data-k="' + i.key + '"><div><div class="ln">' + esc(i.name) + '</div><div class="lc">' + esc(T(i.category)) + (changed ? ' · ' + T('menu price {price}', { price: moneyShort(i.list) }) : '') + '</div></div>' +
         '<div class="amt">' + money((i.price || 0) * i.qty) + '</div>' +
-        '<div class="ctl"><span class="qty"><button data-a="-" aria-label="One less">−</button><span>' + i.qty + '</span><button data-a="+" aria-label="One more">+</button></span>' +
-        '<label class="muted" style="font-size:.8rem">£ <input class="input price-in" inputmode="decimal" value="' + penceToInput(i.price || 0) + '" aria-label="Price each for ' + esc(i.name) + '"></label>' +
-        '<button class="x" data-a="x">Remove</button></div></li>';
+        '<div class="ctl"><span class="qty"><button data-a="-" aria-label="' + T('One less') + '">−</button><span>' + i.qty + '</span><button data-a="+" aria-label="' + T('One more') + '">+</button></span>' +
+        '<label class="muted" style="font-size:.8rem">£ <input class="input price-in" inputmode="decimal" value="' + penceToInput(i.price || 0) + '" aria-label="' + T('Price each for {name}', { name: esc(i.name) }) + '"></label>' +
+        '<button class="x" data-a="x">' + T('Remove') + '</button></div></li>';
     }).join('');
     $$('#lines li[data-k]').forEach(function (li) {
       var it = t.items.find(function (i) { return i.key === li.dataset.k; });
@@ -330,26 +382,26 @@
   function drawSum() {
     if (!S.ticket || !document.getElementById('sum')) return; // till no longer on screen
     var x = totals(), t = S.ticket;
-    $('#sum').innerHTML = '<div><span>Subtotal</span><span>' + money(x.sub) + '</span></div>' +
-      (x.disc ? '<div class="neg"><span>Discount</span><span>−' + money(x.disc) + '</span></div>' : '') +
-      (x.tip ? '<div><span>Tip</span><span>' + money(x.tip) + '</span></div>' : '') +
-      '<div class="tot"><span>Total</span><span>' + money(x.total) + '</span></div>';
+    $('#sum').innerHTML = '<div><span>' + T('Subtotal') + '</span><span>' + money(x.sub) + '</span></div>' +
+      (x.disc ? '<div class="neg"><span>' + T('Discount') + '</span><span>−' + money(x.disc) + '</span></div>' : '') +
+      (x.tip ? '<div><span>' + T('Tip') + '</span><span>' + money(x.tip) + '</span></div>' : '') +
+      '<div class="tot"><span>' + T('Total') + '</span><span>' + money(x.total) + '</span></div>';
     var bar = $('#tbar');
     if (bar) {
       var n = t.items.reduce(function (a, i) { return a + i.qty; }, 0);
       bar.classList.toggle('hidden', (!n && !t.visitId) || !!S.ticketVisible);
-      $('#tbarN').textContent = (t.visitId ? (t.client || 'Client') + ' · ' : '') + n + (n === 1 ? ' item' : ' items');
-      bar.querySelector('.go').textContent = t.visitId ? 'Bill ›' : 'View sale ›';
+      $('#tbarN').textContent = (t.visitId ? (t.client || T('Client')) + ' · ' : '') + plural(n, '1 item', '{n} items');
+      bar.querySelector('.go').textContent = t.visitId ? T('Bill ›') : T('View sale ›');
       $('#tbarT').textContent = money(x.total);
     }
     var b = $('#rec');
     b.disabled = !t.items.length || !t.method;
-    b.textContent = !t.items.length ? 'Add a service' : !t.method ? 'Choose how they paid' : 'Record ' + money(x.total) + ' · ' + METHOD_NAME[t.method];
+    b.textContent = !t.items.length ? T('Add a service') : !t.method ? T('Choose how they paid') : T('Record {total} · {method}', { total: money(x.total), method: methodName(t.method) });
   }
   function record() {
     var t = S.ticket, x = totals(), b = $('#rec');
     $('#err').textContent = '';
-    if ((t.discount === 'percent' || t.discount === 'amount') && !x.disc) { $('#err').textContent = 'Enter the discount amount, or choose None.'; return; }
+    if ((t.discount === 'percent' || t.discount === 'amount') && !x.disc) { $('#err').textContent = T('Enter the discount amount, or choose None.'); return; }
     var body = {
       date: t.date, staffId: t.staffId, clientName: t.client, visitId: t.visitId || null, note: t.note, payment_method: t.method, tip_pence: x.tip,
       items: t.items.map(function (i) { return i.serviceId ? { serviceId: i.serviceId, price_pence: i.price, qty: i.qty } : { name: i.name, price_pence: i.price, qty: i.qty }; }),
@@ -358,15 +410,15 @@
     };
     busy(b, true);
     api('POST', '/api/sales', body).then(function (j) {
-      if (t.visitId) { toast((t.client || 'Client') + ' checked out · ' + money(j.sale.total_pence)); S.ticket = null; S.view = 'visits'; renderApp(); return; }
-      toast('Sale recorded · ' + money(j.sale.total_pence));
+      if (t.visitId) { toast(T('{name} checked out · {total}', { name: t.client || T('Client'), total: money(j.sale.total_pence) })); S.ticket = null; S.view = 'visits'; renderApp(); return; }
+      toast(T('Sale recorded · {total}', { total: money(j.sale.total_pence) }));
       S.ticket = newTicket(); drawTill();
     }).catch(function (e) { busy(b, false); drawSum(); $('#err').textContent = e.message; });
   }
 
   // ---------- In studio (check in / check out) ----------
   function minsSince(iso) { return Math.max(0, Math.round((Date.now() - S.clockSkew - new Date(iso).getTime()) / 60000)); }
-  function waitText(iso) { var m = minsSince(iso); return m < 1 ? 'just now' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+  function waitText(iso) { var m = minsSince(iso); return m < 1 ? T('just now') : m < 60 ? T('{m} min', { m: m }) : T('{h} h {m} min', { h: Math.floor(m / 60), m: m % 60 }); }
   function plannedText(list) {
     return (list || []).map(function (i) { return (i.qty > 1 ? i.qty + ' × ' : '') + i.name; }).join(', ');
   }
@@ -401,23 +453,23 @@
     var open = S.visits || [], fin = S.finished || [];
     var done = fin.filter(function (v) { return v.status === 'done'; });
     var m = main(
-      '<div class="page-h"><div><h1>In studio</h1><p class="muted" style="margin:6px 0 0">' +
-      (open.length ? open.length + (open.length === 1 ? ' client' : ' clients') + ' here now' : 'No one checked in right now') + '</p></div>' +
-      '<button class="btn solid" id="checkin">+ Check in client</button></div>' +
+      '<div class="page-h"><div><h1>' + T('In studio') + '</h1><p class="muted" style="margin:6px 0 0">' +
+      (open.length ? plural(open.length, '1 client here now', '{n} clients here now') : T('No one checked in right now')) + '</p></div>' +
+      '<button class="btn solid" id="checkin">' + T('+ Check in client') + '</button></div>' +
       (open.length ? '<div class="visits">' + open.map(function (v) {
         var pt = plannedTotal(v.services), old = v.visit_date !== londonToday();
         return '<article class="visit" data-id="' + v.id + '">' +
-          '<div class="v-top"><h3>' + esc(v.client_name) + '</h3><span class="v-wait" title="Arrived ' + esc(v.arrived) + '">' + (old ? 'since ' + esc(niceDate(v.visit_date)) : waitText(v.created_at)) + '</span></div>' +
-          '<div class="v-meta">Arrived ' + esc(v.arrived) + ' · ' + (v.staff_name ? 'with ' + esc(v.staff_name) : '<span class="muted">anyone free</span>') + '</div>' +
-          (v.services.length ? '<div class="v-svc">' + esc(plannedText(v.services)) + '<span class="v-est">' + (pt.from ? 'from ' : '') + money(pt.total) + '</span></div>' : '<div class="v-svc muted">Services not chosen yet</div>') +
+          '<div class="v-top"><h3>' + esc(v.client_name) + '</h3><span class="v-wait" title="' + T('Arrived {time}', { time: esc(v.arrived) }) + '">' + (old ? T('since {date}', { date: esc(niceDate(v.visit_date)) }) : waitText(v.created_at)) + '</span></div>' +
+          '<div class="v-meta">' + T('Arrived {time}', { time: esc(v.arrived) }) + ' · ' + (v.staff_name ? T('with {name}', { name: esc(v.staff_name) }) : '<span class="muted">' + T('anyone free') + '</span>') + '</div>' +
+          (v.services.length ? '<div class="v-svc">' + esc(plannedText(v.services)) + '<span class="v-est">' + (pt.from ? T('from {price}', { price: money(pt.total) }) : money(pt.total)) + '</span></div>' : '<div class="v-svc muted">' + T('Services not chosen yet') + '</div>') +
           (v.note ? '<div class="v-note">' + esc(v.note) + '</div>' : '') +
-          '<div class="v-acts"><button class="btn solid" data-act="out">Check out</button><button class="btn ghost small" data-act="edit">Edit</button><button class="btn ghost small" data-act="rm">Remove</button></div>' +
+          '<div class="v-acts"><button class="btn solid" data-act="out">' + T('Check out') + '</button><button class="btn ghost small" data-act="edit">' + T('Edit') + '</button><button class="btn ghost small" data-act="rm">' + T('Remove') + '</button></div>' +
           '</article>';
       }).join('') + '</div>' :
-        '<div class="card empty-state"><p>When a client arrives, tap <b>Check in client</b> and enter their name.<br>When their treatment is finished, tap <b>Check out</b> to take payment.</p></div>') +
-      (done.length ? '<h2 class="sub-h">Checked out today</h2><div class="done-list">' + done.map(function (v) {
+        '<div class="card empty-state"><p>' + T('When a client arrives, tap <b>Check in client</b> and enter their name.<br>When their treatment is finished, tap <b>Check out</b> to take payment.') + '</p></div>') +
+      (done.length ? '<h2 class="sub-h">' + T('Checked out today') + '</h2><div class="done-list">' + done.map(function (v) {
         return '<div class="done-row' + (v.sale_voided ? ' void' : '') + '"><span class="t">' + esc(v.left_at || '') + '</span><span class="n">' + esc(v.client_name) + (v.staff_name ? ' <span class="muted">· ' + esc(v.staff_name) + '</span>' : '') + '</span>' +
-          '<span class="a">' + (v.sale_voided ? '<span class="pill void">Voided</span> ' : '') + (v.total_pence != null ? money(v.total_pence) : '') + '</span></div>';
+          '<span class="a">' + (v.sale_voided ? '<span class="pill void">' + T('Voided') + '</span> ' : '') + (v.total_pence != null ? money(v.total_pence) : '') + '</span></div>';
       }).join('') + '</div>' : ''));
 
     $('#checkin', m).addEventListener('click', function () { visitForm(null); });
@@ -429,27 +481,27 @@
     });
   }
   function serviceOptions() {
-    var html = '<option value="">+ Add a service…</option>', cat = null;
+    var html = '<option value="">' + T('+ Add a service…') + '</option>', cat = null;
     S.services.forEach(function (s) {
-      if (s.category !== cat) { if (cat) html += '</optgroup>'; cat = s.category; html += '<optgroup label="' + esc(cat) + '">'; }
-      html += '<option value="' + s.id + '">' + esc(s.name) + ' — ' + (s.variable ? (s.price_pence ? 'from ' + moneyShort(s.price_pence) : 'price on request') : moneyShort(s.price_pence)) + '</option>';
+      if (s.category !== cat) { if (cat) html += '</optgroup>'; cat = s.category; html += '<optgroup label="' + esc(T(cat)) + '">'; }
+      html += '<option value="' + s.id + '">' + esc(s.name) + ' — ' + priceText(s) + '</option>';
     });
     return html + (cat ? '</optgroup>' : '');
   }
   function visitForm(v) {
     var picked = v ? v.services.map(function (i) { return Object.assign({}, i); }) : [];
-    modal('<h2>' + (v ? 'Edit ' + esc(v.client_name) : 'Check in client') + '</h2>' +
-      '<form id="vf"><div class="field"><label class="f" for="vn">Client name</label><input class="input" id="vn" required maxlength="80" autocomplete="off" value="' + esc(v ? v.client_name : '') + '"></div>' +
-      '<div class="field"><label class="f" for="vs">With</label><select class="input" id="vs"><option value="">Anyone free</option>' +
+    modal('<h2>' + (v ? T('Edit {name}', { name: esc(v.client_name) }) : T('Check in client')) + '</h2>' +
+      '<form id="vf"><div class="field"><label class="f" for="vn">' + T('Client name') + '</label><input class="input" id="vn" required maxlength="80" autocomplete="off" value="' + esc(v ? v.client_name : '') + '"></div>' +
+      '<div class="field"><label class="f" for="vs">' + T('With') + '</label><select class="input" id="vs"><option value="">' + T('Anyone free') + '</option>' +
       S.staff.map(function (u) { return '<option value="' + u.id + '"' + (v && v.staff_id === u.id ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label class="f" for="vp">Services <span class="muted" style="text-transform:none;letter-spacing:0">(optional — can be added at checkout)</span></label>' +
+      '<div class="field"><label class="f" for="vp">' + T('Services') + ' <span class="muted" style="text-transform:none;letter-spacing:0">' + T('(optional — can be added at checkout)') + '</span></label>' +
       '<div class="chips" id="vchips"></div><select class="input" id="vp">' + serviceOptions() + '</select></div>' +
-      '<div class="field"><label class="f" for="vno">Note</label><input class="input" id="vno" maxlength="300" placeholder="Optional, e.g. allergies, design idea" value="' + esc(v ? v.note : '') + '"></div>' +
+      '<div class="field"><label class="f" for="vno">' + T('Note') + '</label><input class="input" id="vno" maxlength="300" placeholder="' + T('Optional, e.g. allergies, design idea') + '" value="' + esc(v ? v.note : '') + '"></div>' +
       '<div class="err" id="verr"></div></form>' +
-      '<div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn solid" data-save>' + (v ? 'Save' : 'Check in') + '</button></div>', function (mm, close) {
+      '<div class="acts"><button class="btn ghost" data-close>' + T('Cancel') + '</button><button class="btn solid" data-save>' + (v ? T('Save') : T('Check in')) + '</button></div>', function (mm, close) {
       var chips = mm.querySelector('#vchips');
       var drawChips = function () {
-        chips.innerHTML = picked.map(function (i, n) { return '<span class="chip">' + esc((i.qty > 1 ? i.qty + ' × ' : '') + i.name) + '<button type="button" data-n="' + n + '" aria-label="Remove ' + esc(i.name) + '">×</button></span>'; }).join('');
+        chips.innerHTML = picked.map(function (i, n) { return '<span class="chip">' + esc((i.qty > 1 ? i.qty + ' × ' : '') + i.name) + '<button type="button" data-n="' + n + '" aria-label="' + T('Remove {name}', { name: esc(i.name) }) + '">×</button></span>'; }).join('');
         chips.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { picked.splice(Number(b.dataset.n), 1); drawChips(); }); });
       };
       drawChips();
@@ -464,13 +516,13 @@
       var go = function (e) {
         if (e) e.preventDefault();
         var name = mm.querySelector('#vn').value.trim();
-        if (!name) { mm.querySelector('#verr').textContent = 'Enter the client’s name.'; mm.querySelector('#vn').focus(); return; }
+        if (!name) { mm.querySelector('#verr').textContent = T('Enter the client’s name.'); mm.querySelector('#vn').focus(); return; }
         var body = { clientName: name, staffId: mm.querySelector('#vs').value || null, note: mm.querySelector('#vno').value,
           services: picked.map(function (i) { var o = { qty: i.qty }; if (i.serviceId) o.serviceId = i.serviceId; else o.name = i.name; if (i.price_pence != null) o.price_pence = i.price_pence; return o; }) };
         if (v) body.id = v.id;
         var b = mm.querySelector('[data-save]'); busy(b, true);
         api(v ? 'PATCH' : 'POST', '/api/visits', body).then(function () {
-          close(); toast(v ? 'Saved' : name + ' checked in');
+          close(); toast(v ? T('Saved') : T('{name} checked in', { name: name }));
           return loadVisits().then(drawVisits);
         }).catch(function (er) { busy(b, false); mm.querySelector('#verr').textContent = er.message; });
       };
@@ -479,20 +531,20 @@
     });
   }
   function removeVisit(v) {
-    modal('<h2>Remove ' + esc(v.client_name) + '?</h2><p class="muted" style="margin:0 0 14px">Use this if they left without a treatment, or were checked in by mistake. Nothing is charged.</p>' +
-      '<div class="field"><label class="f" for="rr">Reason</label><input class="input" id="rr" maxlength="200" placeholder="Optional, e.g. checked in twice"></div><div class="err" id="rerr"></div>' +
-      '<div class="acts"><button class="btn ghost" data-close>Keep</button><button class="btn solid" data-save>Remove</button></div>', function (mm, close) {
+    modal('<h2>' + T('Remove {name}?', { name: esc(v.client_name) }) + '</h2><p class="muted" style="margin:0 0 14px">' + T('Use this if they left without a treatment, or were checked in by mistake. Nothing is charged.') + '</p>' +
+      '<div class="field"><label class="f" for="rr">' + T('Reason') + '</label><input class="input" id="rr" maxlength="200" placeholder="' + T('Optional, e.g. checked in twice') + '"></div><div class="err" id="rerr"></div>' +
+      '<div class="acts"><button class="btn ghost" data-close>' + T('Keep') + '</button><button class="btn solid" data-save>' + T('Remove') + '</button></div>', function (mm, close) {
       mm.querySelector('[data-save]').addEventListener('click', function () {
         var b = mm.querySelector('[data-save]'); busy(b, true);
         api('PATCH', '/api/visits', { id: v.id, cancel: true, reason: mm.querySelector('#rr').value })
-          .then(function () { close(); toast(v.client_name + ' removed'); return loadVisits().then(drawVisits); })
+          .then(function () { close(); toast(T('{name} removed', { name: v.client_name })); return loadVisits().then(drawVisits); })
           .catch(function (er) { busy(b, false); mm.querySelector('#rerr').textContent = er.message; });
       });
     });
   }
   function checkOut(v) {
     if (S.ticket && S.ticket.items.length && S.ticket.visitId !== v.id &&
-        !confirm('There is an unfinished sale on the till' + (S.ticket.client ? ' for ' + S.ticket.client : '') + '. Replace it with ' + v.client_name + '?')) return;
+        !confirm(T('There is an unfinished sale on the till. Replace it with {name}?', { name: v.client_name }))) return;
     var t = newTicket();
     t.visitId = v.id; t.visitArrived = v.arrived; t.client = v.client_name; t.note = v.note || '';
     if (v.staff_id && S.staff.some(function (u) { return u.id === v.staff_id; })) t.staffId = v.staff_id;
@@ -511,7 +563,7 @@
     var t = S.ticket, b = $('#vback'); busy(b, true);
     api('PATCH', '/api/visits', { id: t.visitId, clientName: t.client || 'Client', staffId: t.staffId, note: t.note,
       services: t.items.map(function (i) { var o = { qty: i.qty, price_pence: i.price }; if (i.serviceId) o.serviceId = i.serviceId; else o.name = i.name; return o; }) })
-      .then(function () { toast('Saved for ' + (t.client || 'client')); S.ticket = null; S.view = 'visits'; renderApp(); })
+      .then(function () { toast(T('Saved for {name}', { name: t.client || T('Client') })); S.ticket = null; S.view = 'visits'; renderApp(); })
       .catch(function (er) { busy(b, false); $('#err').textContent = er.message; });
   }
 
@@ -520,12 +572,12 @@
     var by = {}; s.byMethod.forEach(function (m) { by[m.method] = m.total; });
     var other = (by.transfer || 0) + (by.voucher || 0) + (by.other || 0);
     return '<div class="stats">' +
-      '<div class="stat main"><div class="k">Total taken</div><div class="v">' + money(s.total) + '</div></div>' +
-      '<div class="stat"><div class="k">Card</div><div class="v">' + money(by.card || 0) + '</div></div>' +
-      '<div class="stat"><div class="k">Cash</div><div class="v">' + money(by.cash || 0) + '</div></div>' +
-      (other ? '<div class="stat"><div class="k">Transfer / voucher / other</div><div class="v">' + money(other) + '</div></div>' : '') +
-      '<div class="stat"><div class="k">Tips</div><div class="v">' + money(s.tips) + '</div></div>' +
-      '<div class="stat"><div class="k">Sales</div><div class="v">' + s.sales + '</div></div>' +
+      '<div class="stat main"><div class="k">' + T('Total taken') + '</div><div class="v">' + money(s.total) + '</div></div>' +
+      '<div class="stat"><div class="k">' + T('Card') + '</div><div class="v">' + money(by.card || 0) + '</div></div>' +
+      '<div class="stat"><div class="k">' + T('Cash') + '</div><div class="v">' + money(by.cash || 0) + '</div></div>' +
+      (other ? '<div class="stat"><div class="k">' + T('Transfer / voucher / other') + '</div><div class="v">' + money(other) + '</div></div>' : '') +
+      '<div class="stat"><div class="k">' + T('Tips') + '</div><div class="v">' + money(s.tips) + '</div></div>' +
+      '<div class="stat"><div class="k">' + T('Sales') + '</div><div class="v">' + s.sales + '</div></div>' +
       '</div>';
   }
   function viewSales() {
@@ -535,14 +587,14 @@
     api('GET', '/api/sales?date=' + S.salesDate).then(function (j) {
       var d = S.salesDate;
       var m = main(
-        '<div class="page-h"><h1>' + (d === today ? 'Today’s sales' : d === addDays(today, -1) ? 'Yesterday’s sales' : 'Sales') + '<br><span class="muted" style="font-family:var(--sans);font-size:.9rem">' + niceDate(d) + '</span></h1>' +
-        '<div class="toolbar"><button class="btn ghost small" id="prev"' + (!isOwner() && d <= addDays(today, -1) ? ' disabled' : '') + '>‹ Day before</button>' +
+        '<div class="page-h"><h1>' + (d === today ? T('Today’s sales') : d === addDays(today, -1) ? T('Yesterday’s sales') : T('Sales')) + '<br><span class="muted" style="font-family:var(--sans);font-size:.9rem">' + niceDate(d) + '</span></h1>' +
+        '<div class="toolbar"><button class="btn ghost small" id="prev"' + (!isOwner() && d <= addDays(today, -1) ? ' disabled' : '') + '>' + T('‹ Day before') + '</button>' +
         (isOwner() ? '<input class="input" type="date" id="pick" value="' + d + '" max="' + today + '">' : '') +
-        '<button class="btn ghost small" id="next"' + (d >= today ? ' disabled' : '') + '>Next day ›</button>' +
-        (isOwner() ? '<a class="btn small" href="/api/sales?format=csv&date=' + d + '">Export</a>' : '') + '</div></div>' +
+        '<button class="btn ghost small" id="next"' + (d >= today ? ' disabled' : '') + '>' + T('Next day ›') + '</button>' +
+        (isOwner() ? '<a class="btn small" href="/api/sales?format=csv&date=' + d + '">' + T('Export') + '</a>' : '') + '</div></div>' +
         statsHTML(j.summary) +
-        (j.summary.voided.n ? '<p class="muted" style="margin:-8px 0 16px;font-size:.85rem">' + j.summary.voided.n + ' voided sale' + (j.summary.voided.n > 1 ? 's' : '') + ' (' + money(j.summary.voided.total) + ') not included.</p>' : '') +
-        (j.sales.length ? j.sales.map(saleHTML).join('') : '<div class="card empty">No sales recorded for this day yet.</div>'));
+        (j.summary.voided.n ? '<p class="muted" style="margin:-8px 0 16px;font-size:.85rem">' + plural(j.summary.voided.n, '1 voided sale ({total}) not included.', '{n} voided sales ({total}) not included.', { total: money(j.summary.voided.total) }) + '</p>' : '') +
+        (j.sales.length ? j.sales.map(saleHTML).join('') : '<div class="card empty">' + T('No sales recorded for this day yet.') + '</div>'));
       $('#prev').addEventListener('click', function () { S.salesDate = addDays(d, -1); viewSales(); });
       $('#next').addEventListener('click', function () { S.salesDate = addDays(d, 1); viewSales(); });
       if ($('#pick')) $('#pick').addEventListener('change', function (e) { if (e.target.value) { S.salesDate = e.target.value; viewSales(); } });
@@ -553,23 +605,23 @@
     var canVoid = !s.voided && (isOwner() || (s.recorded_by === S.user.id && s.sale_date === londonToday()));
     return '<div class="sale' + (s.voided ? ' void' : '') + '"><div><div class="t">' + esc(s.time) + '</div><div class="who2">#' + s.id + '</div></div>' +
       '<div><div class="its">' + s.items.map(function (i) { return esc((i.qty > 1 ? i.qty + ' × ' : '') + i.name); }).join(', ') + '</div>' +
-      '<div class="meta">' + (s.client_name ? esc(s.client_name) + ' · ' : '') + 'by ' + esc(s.staff_name || '—') +
-      (s.recorded_by_name && s.recorded_by_name !== s.staff_name ? ' · logged by ' + esc(s.recorded_by_name) : '') +
-      (s.discount_pence ? ' · ' + esc(s.discount_label) : '') + (s.tip_pence ? ' · tip ' + money(s.tip_pence) : '') + '</div>' +
+      '<div class="meta">' + (s.client_name ? esc(s.client_name) + ' · ' : '') + T('by {name}', { name: esc(s.staff_name || '—') }) +
+      (s.recorded_by_name && s.recorded_by_name !== s.staff_name ? ' · ' + T('logged by {name}', { name: esc(s.recorded_by_name) }) : '') +
+      (s.discount_pence ? ' · ' + esc(s.discount_label) : '') + (s.tip_pence ? ' · ' + T('tip {amount}', { amount: money(s.tip_pence) }) : '') + '</div>' +
       (s.note ? '<div class="meta">“' + esc(s.note) + '”</div>' : '') +
-      (s.voided ? '<div class="meta" style="color:var(--bad)">Voided by ' + esc(s.voided_by_name || '') + ': ' + esc(s.void_reason) + '</div>' : '') + '</div>' +
-      '<div class="r"><div class="tt">' + money(s.total_pence) + '</div><span class="pill' + (s.voided ? ' void' : '') + '">' + (s.voided ? 'Voided' : METHOD_NAME[s.payment_method]) + '</span>' +
-      (canVoid ? '<div style="margin-top:8px"><button class="btn danger small" data-void="' + s.id + '">Void</button></div>' : '') + '</div></div>';
+      (s.voided ? '<div class="meta" style="color:var(--bad)">' + T('Voided by {name}: {reason}', { name: esc(s.voided_by_name || ''), reason: esc(s.void_reason) }) + '</div>' : '') + '</div>' +
+      '<div class="r"><div class="tt">' + money(s.total_pence) + '</div><span class="pill' + (s.voided ? ' void' : '') + '">' + (s.voided ? T('Voided') : methodName(s.payment_method)) + '</span>' +
+      (canVoid ? '<div style="margin-top:8px"><button class="btn danger small" data-void="' + s.id + '">' + T('Void') + '</button></div>' : '') + '</div></div>';
   }
   function voidSale(id) {
-    modal('<h2>Void sale #' + id + '?</h2><p class="muted" style="margin:0 0 14px">The sale stays on record, marked as voided, and is left out of the totals.</p>' +
-      '<form id="vf"><div class="field"><label class="f" for="vr">Reason</label><input class="input" id="vr" required maxlength="200" placeholder="e.g. Entered twice, refunded"></div><div class="err" id="verr"></div></form>' +
-      '<div class="acts"><button class="btn ghost" data-close>Keep sale</button><button class="btn danger" data-save>Void sale</button></div>', function (m, close) {
+    modal('<h2>' + T('Void sale #{id}?', { id: id }) + '</h2><p class="muted" style="margin:0 0 14px">' + T('The sale stays on record, marked as voided, and is left out of the totals.') + '</p>' +
+      '<form id="vf"><div class="field"><label class="f" for="vr">' + T('Reason') + '</label><input class="input" id="vr" required maxlength="200" placeholder="' + T('e.g. Entered twice, refunded') + '"></div><div class="err" id="verr"></div></form>' +
+      '<div class="acts"><button class="btn ghost" data-close>' + T('Keep sale') + '</button><button class="btn danger" data-save>' + T('Void sale') + '</button></div>', function (m, close) {
       var go = function (e) {
         if (e) e.preventDefault();
         var b = m.querySelector('[data-save]'); busy(b, true);
         api('PATCH', '/api/sales', { id: id, void: true, reason: m.querySelector('#vr').value })
-          .then(function () { close(); toast('Sale voided'); viewSales(); })
+          .then(function () { close(); toast(T('Sale voided')); viewSales(); })
           .catch(function (er) { busy(b, false); m.querySelector('#verr').textContent = er.message; });
       };
       m.querySelector('[data-save]').addEventListener('click', go); m.querySelector('#vf').addEventListener('submit', go);
@@ -588,25 +640,26 @@
     loading();
     api('GET', '/api/reports?from=' + S.reportFrom + '&to=' + S.reportTo).then(function (j) {
       var s = j.summary, max = function (arr, k) { return Math.max.apply(null, arr.map(function (r) { return r[k]; }).concat([1])); };
-      var table = function (title, head, rows) { return '<div class="card"><h3>' + title + '</h3>' + (rows.length ? '<table class="t"><thead><tr>' + head + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '<p class="muted">Nothing yet.</p>') + '</div>'; };
+      var table = function (title, head, rows) { return '<div class="card"><h3>' + title + '</h3>' + (rows.length ? '<table class="t"><thead><tr>' + head + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '<p class="muted">' + T('Nothing yet.') + '</p>') + '</div>'; };
+      var small = function (txt) { return ' <span class="muted" style="font-size:.8rem;font-family:var(--sans)">' + txt + '</span>'; };
       var mx = max(s.byService, 'revenue'), dx = max(s.byDay, 'total');
       main(
-        '<div class="page-h"><h1>Reports<br><span class="muted" style="font-family:var(--sans);font-size:.9rem">' + niceDate(j.from) + (j.to !== j.from ? ' – ' + niceDate(j.to) : '') + '</span></h1>' +
-        '<div class="toolbar">' + presets().map(function (p) { return '<button class="btn small ' + (p[1] === j.from && p[2] === j.to ? 'solid' : 'ghost') + '" data-f="' + p[1] + '" data-t="' + p[2] + '">' + p[0] + '</button>'; }).join('') + '</div></div>' +
-        '<div class="toolbar" style="margin-bottom:20px"><input class="input" type="date" id="rf" value="' + j.from + '" max="' + londonToday() + '"><span class="muted">to</span><input class="input" type="date" id="rt" value="' + j.to + '" max="' + londonToday() + '">' +
-        '<button class="btn small" id="go">Show</button><a class="btn small solid" href="/api/sales?format=csv&from=' + j.from + '&to=' + j.to + '">Export sales (spreadsheet)</a></div>' +
+        '<div class="page-h"><h1>' + T('Reports') + '<br><span class="muted" style="font-family:var(--sans);font-size:.9rem">' + niceDate(j.from) + (j.to !== j.from ? ' – ' + niceDate(j.to) : '') + '</span></h1>' +
+        '<div class="toolbar">' + presets().map(function (p) { return '<button class="btn small ' + (p[1] === j.from && p[2] === j.to ? 'solid' : 'ghost') + '" data-f="' + p[1] + '" data-t="' + p[2] + '">' + T(p[0]) + '</button>'; }).join('') + '</div></div>' +
+        '<div class="toolbar" style="margin-bottom:20px"><input class="input" type="date" id="rf" value="' + j.from + '" max="' + londonToday() + '"><span class="muted">' + T('to') + '</span><input class="input" type="date" id="rt" value="' + j.to + '" max="' + londonToday() + '">' +
+        '<button class="btn small" id="go">' + T('Show') + '</button><a class="btn small solid" href="/api/sales?format=csv&from=' + j.from + '&to=' + j.to + '">' + T('Export sales (spreadsheet)') + '</a></div>' +
         statsHTML(s) +
-        '<div class="stats" style="margin-top:-10px"><div class="stat"><div class="k">Before discounts</div><div class="v">' + money(s.subtotal) + '</div></div>' +
-        '<div class="stat"><div class="k">Discounts given</div><div class="v">' + money(s.discounts) + '</div></div>' +
-        '<div class="stat"><div class="k">Average sale</div><div class="v">' + money(s.sales ? s.total / s.sales : 0) + '</div></div>' +
-        '<div class="stat"><div class="k">Voided</div><div class="v">' + s.voided.n + '</div></div></div>' +
+        '<div class="stats" style="margin-top:-10px"><div class="stat"><div class="k">' + T('Before discounts') + '</div><div class="v">' + money(s.subtotal) + '</div></div>' +
+        '<div class="stat"><div class="k">' + T('Discounts given') + '</div><div class="v">' + money(s.discounts) + '</div></div>' +
+        '<div class="stat"><div class="k">' + T('Average sale') + '</div><div class="v">' + money(s.sales ? s.total / s.sales : 0) + '</div></div>' +
+        '<div class="stat"><div class="k">' + T('Voided') + '</div><div class="v">' + s.voided.n + '</div></div></div>' +
         '<div class="grid2">' +
-        table('By staff member', '<th>Name</th><th class="n">Sales</th><th class="n">Takings</th><th class="n">Tips</th>', s.byStaff.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td class="n">' + r.sales + '</td><td class="n">' + money(r.takings) + '</td><td class="n">' + money(r.tips) + '</td></tr>'; })) +
-        table('By payment', '<th>Method</th><th class="n">Sales</th><th class="n">Total</th>', s.byMethod.map(function (r) { return '<tr><td>' + METHOD_NAME[r.method] + '</td><td class="n">' + r.sales + '</td><td class="n">' + money(r.total) + '</td></tr>'; })) +
-        table('By category <span class="muted" style="font-size:.8rem;font-family:var(--sans)">(before discounts)</span>', '<th>Category</th><th class="n">Items</th><th class="n">Revenue</th>', s.byCategory.map(function (r) { return '<tr><td>' + esc(r.category) + '</td><td class="n">' + r.qty + '</td><td class="n">' + money(r.revenue) + '</td></tr>'; })) +
-        table('By day', '<th>Day</th><th class="n">Sales</th><th class="n">Total</th>', s.byDay.slice().reverse().map(function (r) { return '<tr><td>' + niceDate(r.date) + '<div class="bar"><i style="width:' + (r.total / dx * 100) + '%"></i></div></td><td class="n">' + r.sales + '</td><td class="n">' + money(r.total) + '</td></tr>'; })) +
+        table(T('By staff member'), '<th>' + T('Name') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Takings') + '</th><th class="n">' + T('Tips') + '</th>', s.byStaff.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td class="n">' + r.sales + '</td><td class="n">' + money(r.takings) + '</td><td class="n">' + money(r.tips) + '</td></tr>'; })) +
+        table(T('By payment'), '<th>' + T('Method') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Total') + '</th>', s.byMethod.map(function (r) { return '<tr><td>' + methodName(r.method) + '</td><td class="n">' + r.sales + '</td><td class="n">' + money(r.total) + '</td></tr>'; })) +
+        table(T('By category') + small(T('(before discounts)')), '<th>' + T('Category') + '</th><th class="n">' + T('Items') + '</th><th class="n">' + T('Revenue') + '</th>', s.byCategory.map(function (r) { return '<tr><td>' + esc(T(r.category)) + '</td><td class="n">' + r.qty + '</td><td class="n">' + money(r.revenue) + '</td></tr>'; })) +
+        table(T('By day'), '<th>' + T('Day') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Total') + '</th>', s.byDay.slice().reverse().map(function (r) { return '<tr><td>' + niceDate(r.date) + '<div class="bar"><i style="width:' + (r.total / dx * 100) + '%"></i></div></td><td class="n">' + r.sales + '</td><td class="n">' + money(r.total) + '</td></tr>'; })) +
         '</div><div style="margin-top:18px">' +
-        table('Services <span class="muted" style="font-size:.8rem;font-family:var(--sans)">(before discounts)</span>', '<th>Service</th><th class="hide-sm">Category</th><th class="n">Qty</th><th class="n">Revenue</th>', s.byService.map(function (r) { return '<tr><td>' + esc(r.name) + '<div class="bar"><i style="width:' + (r.revenue / mx * 100) + '%"></i></div></td><td class="hide-sm">' + esc(r.category) + '</td><td class="n">' + r.qty + '</td><td class="n">' + money(r.revenue) + '</td></tr>'; })) +
+        table(T('Services') + small(T('(before discounts)')), '<th>' + T('Service') + '</th><th class="hide-sm">' + T('Category') + '</th><th class="n">' + T('Qty') + '</th><th class="n">' + T('Revenue') + '</th>', s.byService.map(function (r) { return '<tr><td>' + esc(r.name) + '<div class="bar"><i style="width:' + (r.revenue / mx * 100) + '%"></i></div></td><td class="hide-sm">' + esc(T(r.category)) + '</td><td class="n">' + r.qty + '</td><td class="n">' + money(r.revenue) + '</td></tr>'; })) +
         '</div>');
       $$('[data-f]').forEach(function (b) { b.addEventListener('click', function () { S.reportFrom = b.dataset.f; S.reportTo = b.dataset.t; viewReports(); }); });
       $('#go').addEventListener('click', function () { var f = $('#rf').value, t = $('#rt').value; if (f && t) { S.reportFrom = f; S.reportTo = t < f ? f : t; viewReports(); } });
@@ -615,34 +668,34 @@
 
   // ---------- Team (owner) ----------
   function showTempPw(name, pw) {
-    modal('<h2>Temporary password</h2><p class="muted" style="margin:0">Give this to ' + esc(name) + '. They’ll be asked to choose their own password when they sign in. It won’t be shown again.</p>' +
-      '<div class="secret">' + esc(pw) + '</div><div class="acts"><button class="btn ghost" id="cp">Copy</button><button class="btn solid" data-close>Done</button></div>', function (m) {
-      m.querySelector('#cp').addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(pw).then(function () { toast('Copied'); }); });
+    modal('<h2>' + T('Temporary password') + '</h2><p class="muted" style="margin:0">' + T('Give this to {name}. They’ll be asked to choose their own password when they sign in. It won’t be shown again.', { name: esc(name) }) + '</p>' +
+      '<div class="secret">' + esc(pw) + '</div><div class="acts"><button class="btn ghost" id="cp">' + T('Copy') + '</button><button class="btn solid" data-close>' + T('Done') + '</button></div>', function (m) {
+      m.querySelector('#cp').addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(pw).then(function () { toast(T('Copied')); }); });
     });
   }
   function viewTeam() {
     loading();
     api('GET', '/api/users').then(function (j) {
       var m = main(
-        '<div class="page-h"><h1>Team</h1><button class="btn solid small" id="add">+ Add staff member</button></div>' +
-        '<div class="card"><table class="t"><thead><tr><th>Name</th><th class="hide-sm">Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>' +
+        '<div class="page-h"><h1>' + T('Team') + '</h1><button class="btn solid small" id="add">' + T('+ Add staff member') + '</button></div>' +
+        '<div class="card"><table class="t"><thead><tr><th>' + T('Name') + '</th><th class="hide-sm">' + T('Email') + '</th><th>' + T('Role') + '</th><th>' + T('Status') + '</th><th></th></tr></thead><tbody>' +
         j.users.map(function (u) {
           var self = u.id === S.user.id;
-          return '<tr data-u="' + u.id + '"' + (u.active ? '' : ' style="opacity:.55"') + '><td>' + esc(u.name) + (self ? ' <span class="muted">(you)</span>' : '') + '<div class="muted" style="font-size:.78rem">' + esc(u.email) + '</div></td>' +
-            '<td class="hide-sm">' + esc(u.email) + '</td><td>' + (u.role === 'owner' ? 'Owner' : 'Staff') + '</td>' +
-            '<td>' + (!u.active ? 'Deactivated' : u.must_change_password ? 'Invited' : 'Active') + '</td>' +
+          return '<tr data-u="' + u.id + '"' + (u.active ? '' : ' style="opacity:.55"') + '><td>' + esc(u.name) + (self ? ' <span class="muted">' + T('(you)') + '</span>' : '') + '<div class="muted" style="font-size:.78rem">' + esc(u.email) + '</div></td>' +
+            '<td class="hide-sm">' + esc(u.email) + '</td><td>' + (u.role === 'owner' ? T('Owner') : T('Staff')) + '</td>' +
+            '<td>' + (!u.active ? T('Deactivated') : u.must_change_password ? T('Invited') : T('Active')) + '</td>' +
             '<td class="n" style="white-space:nowrap">' +
-            (u.active && !self ? '<button class="btn ghost small" data-act="reset">Reset password</button> ' : '') +
-            (!self ? '<button class="btn ghost small" data-act="role">' + (u.role === 'owner' ? 'Make staff' : 'Make owner') + '</button> ' : '') +
-            (!self ? '<button class="btn small ' + (u.active ? 'danger' : 'ghost') + '" data-act="active">' + (u.active ? 'Deactivate' : 'Reactivate') + '</button>' : '') +
+            (u.active && !self ? '<button class="btn ghost small" data-act="reset">' + T('Reset password') + '</button> ' : '') +
+            (!self ? '<button class="btn ghost small" data-act="role">' + (u.role === 'owner' ? T('Make staff') : T('Make owner')) + '</button> ' : '') +
+            (!self ? '<button class="btn small ' + (u.active ? 'danger' : 'ghost') + '" data-act="active">' + (u.active ? T('Deactivate') : T('Reactivate')) + '</button>' : '') +
             '</td></tr>';
         }).join('') + '</tbody></table></div>' +
-        '<p class="muted" style="font-size:.85rem;margin-top:14px"><b>Owners</b> can see reports, manage the team and change prices. <b>Staff</b> can record sales and see today’s and yesterday’s takings. Deactivating someone signs them out straight away; their past sales are kept.</p>');
+        '<p class="muted" style="font-size:.85rem;margin-top:14px">' + T('<b>Owners</b> can see reports, manage the team and change prices. <b>Staff</b> can record sales and see today’s and yesterday’s takings. Deactivating someone signs them out straight away; their past sales are kept.') + '</p>');
       $('#add').addEventListener('click', function () {
-        modal('<h2>Add staff member</h2><form id="af"><div class="field"><label class="f" for="an">Name</label><input class="input" id="an" required maxlength="80"></div>' +
-          '<div class="field"><label class="f" for="ae">Email (used to sign in)</label><input class="input" id="ae" type="email" required></div>' +
-          '<div class="field"><label class="f" for="ar">Role</label><select class="input" id="ar"><option value="staff">Staff</option><option value="owner">Owner</option></select></div><div class="err" id="aerr"></div></form>' +
-          '<div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn solid" data-save>Add</button></div>', function (mm, close) {
+        modal('<h2>' + T('Add staff member') + '</h2><form id="af"><div class="field"><label class="f" for="an">' + T('Name') + '</label><input class="input" id="an" required maxlength="80"></div>' +
+          '<div class="field"><label class="f" for="ae">' + T('Email (used to sign in)') + '</label><input class="input" id="ae" type="email" required></div>' +
+          '<div class="field"><label class="f" for="ar">' + T('Role') + '</label><select class="input" id="ar"><option value="staff">' + T('Staff') + '</option><option value="owner">' + T('Owner') + '</option></select></div><div class="err" id="aerr"></div></form>' +
+          '<div class="acts"><button class="btn ghost" data-close>' + T('Cancel') + '</button><button class="btn solid" data-save>' + T('Add') + '</button></div>', function (mm, close) {
           var go = function (e) {
             if (e) e.preventDefault(); var b = mm.querySelector('[data-save]'); busy(b, true);
             api('POST', '/api/users', { name: mm.querySelector('#an').value, email: mm.querySelector('#ae').value, role: mm.querySelector('#ar').value })
@@ -655,12 +708,12 @@
       $$('[data-act]', m).forEach(function (b) {
         b.addEventListener('click', function () {
           var id = Number(b.closest('tr').dataset.u), u = j.users.find(function (x) { return x.id === id; }), body = { id: id };
-          if (b.dataset.act === 'reset') { if (!confirm('Reset ' + u.name + '’s password? They’ll be signed out and given a temporary password.')) return; body.resetPassword = true; }
+          if (b.dataset.act === 'reset') { if (!confirm(T('Reset {name}’s password? They’ll be signed out and given a temporary password.', { name: u.name }))) return; body.resetPassword = true; }
           if (b.dataset.act === 'role') body.role = u.role === 'owner' ? 'staff' : 'owner';
-          if (b.dataset.act === 'active') { if (u.active && !confirm('Deactivate ' + u.name + '? They won’t be able to sign in.')) return; body.active = !u.active; }
+          if (b.dataset.act === 'active') { if (u.active && !confirm(T('Deactivate {name}? They won’t be able to sign in.', { name: u.name }))) return; body.active = !u.active; }
           busy(b, true);
           api('PATCH', '/api/users', body).then(function (r) {
-            viewTeam(); if (r.tempPassword) showTempPw(u.name, r.tempPassword); else toast('Saved');
+            viewTeam(); if (r.tempPassword) showTempPw(u.name, r.tempPassword); else toast(T('Saved'));
           }).catch(function (er) { busy(b, false); toast(er.message, true); });
         });
       });
@@ -673,16 +726,16 @@
     api('GET', '/api/services?all=1').then(function (j) {
       var cats = []; j.services.forEach(function (s) { if (cats.indexOf(s.category) < 0) cats.push(s.category); });
       var m = main(
-        '<div class="page-h"><h1>Services &amp; prices</h1><button class="btn solid small" id="add">+ Add service</button></div>' +
-        '<p class="muted" style="margin:-8px 0 18px;font-size:.88rem">These are the services and prices used at the till. “From” prices can be changed per sale. Hidden services stay in past sales and reports. Changes here don’t change the public website’s menu.</p>' +
+        '<div class="page-h"><h1>' + T('Services &amp; prices') + '</h1><button class="btn solid small" id="add">' + T('+ Add service') + '</button></div>' +
+        '<p class="muted" style="margin:-8px 0 18px;font-size:.88rem">' + T('These are the services and prices used at the till. “From” prices can be changed per sale. Hidden services stay in past sales and reports. Changes here don’t change the public website’s menu.') + '</p>' +
         cats.map(function (c) {
-          return '<div class="card" style="margin-bottom:16px"><h3>' + esc(c) + '</h3><table class="t svc-edit"><thead><tr><th>Service</th><th class="hide-sm">Group</th><th class="n">Price £</th><th>“From” price</th><th>Show at till</th></tr></thead><tbody>' +
+          return '<div class="card" style="margin-bottom:16px"><h3>' + esc(T(c)) + '</h3><table class="t svc-edit"><thead><tr><th>' + T('Service') + '</th><th class="hide-sm">' + T('Group') + '</th><th class="n">' + T('Price £') + '</th><th>' + T('“From” price') + '</th><th>' + T('Show at till') + '</th></tr></thead><tbody>' +
             j.services.filter(function (s) { return s.category === c; }).map(function (s) {
               return '<tr data-s="' + s.id + '" class="' + (s.active ? '' : 'off') + '"><td><input class="input" data-k="name" value="' + esc(s.name) + '" maxlength="120"></td>' +
                 '<td class="hide-sm"><input class="input" data-k="grp" value="' + esc(s.grp) + '" maxlength="60"></td>' +
                 '<td class="n"><input class="input" data-k="price" inputmode="decimal" style="width:100px;text-align:right" value="' + penceToInput(s.price_pence) + '"></td>' +
-                '<td><label class="chk"><input type="checkbox" data-k="variable"' + (s.variable ? ' checked' : '') + '> From</label></td>' +
-                '<td><label class="chk"><input type="checkbox" data-k="active"' + (s.active ? ' checked' : '') + '> Show</label></td></tr>';
+                '<td><label class="chk"><input type="checkbox" data-k="variable"' + (s.variable ? ' checked' : '') + '> ' + T('From') + '</label></td>' +
+                '<td><label class="chk"><input type="checkbox" data-k="active"' + (s.active ? ' checked' : '') + '> ' + T('Show') + '</label></td></tr>';
             }).join('') + '</tbody></table></div>';
         }).join(''));
       $$('tr[data-s]', m).forEach(function (tr) {
@@ -690,32 +743,32 @@
         $$('[data-k]', tr).forEach(function (inp) {
           inp.addEventListener('change', function () {
             var k = inp.dataset.k, body = { id: id };
-            if (k === 'price') { var p = toPence(inp.value); if (p === null) { toast('Enter a price like 25.00', true); return; } body.price_pence = p; }
+            if (k === 'price') { var p = toPence(inp.value); if (p === null) { toast(T('Enter a price like 25.00'), true); return; } body.price_pence = p; }
             else if (k === 'variable' || k === 'active') body[k] = inp.checked;
             else body[k] = inp.value;
             api('PATCH', '/api/services', body).then(function (r) {
               if (k === 'price') inp.value = penceToInput(r.service.price_pence);
               if (k === 'active') tr.classList.toggle('off', !r.service.active);
-              toast('Saved: ' + r.service.name);
+              toast(T('Saved: {name}', { name: r.service.name }));
             }).catch(function (er) { toast(er.message, true); });
           });
         });
       });
       $('#add').addEventListener('click', function () {
-        modal('<h2>Add service</h2><form id="sf"><div class="row"><div class="field"><label class="f" for="sc">Category</label><select class="input" id="sc">' +
-          ['Nails', 'Hair', 'Facial', 'Other'].map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select></div>' +
-          '<div class="field"><label class="f" for="sg">Group</label><input class="input" id="sg" placeholder="e.g. Hands" maxlength="60"></div></div>' +
-          '<div class="field"><label class="f" for="sn">Name</label><input class="input" id="sn" required maxlength="120"></div>' +
-          '<div class="row"><div class="field"><label class="f" for="sp">Price £</label><input class="input" id="sp" inputmode="decimal" required></div>' +
-          '<div class="field"><label class="f" for="sd">Duration</label><input class="input" id="sd" placeholder="e.g. 45 min" maxlength="30"></div></div>' +
-          '<label class="chk"><input type="checkbox" id="sv"> This is a “from” price</label><div class="err" id="serr"></div></form>' +
-          '<div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn solid" data-save>Add</button></div>', function (mm, close) {
+        modal('<h2>' + T('Add service') + '</h2><form id="sf"><div class="row"><div class="field"><label class="f" for="sc">' + T('Category') + '</label><select class="input" id="sc">' +
+          ['Nails', 'Hair', 'Facial', 'Other'].map(function (c) { return '<option value="' + c + '">' + T(c) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label class="f" for="sg">' + T('Group') + '</label><input class="input" id="sg" placeholder="' + T('e.g. Hands') + '" maxlength="60"></div></div>' +
+          '<div class="field"><label class="f" for="sn">' + T('Name') + '</label><input class="input" id="sn" required maxlength="120"></div>' +
+          '<div class="row"><div class="field"><label class="f" for="sp">' + T('Price £') + '</label><input class="input" id="sp" inputmode="decimal" required></div>' +
+          '<div class="field"><label class="f" for="sd">' + T('Duration') + '</label><input class="input" id="sd" placeholder="' + T('e.g. 45 min') + '" maxlength="30"></div></div>' +
+          '<label class="chk"><input type="checkbox" id="sv"> ' + T('This is a “from” price') + '</label><div class="err" id="serr"></div></form>' +
+          '<div class="acts"><button class="btn ghost" data-close>' + T('Cancel') + '</button><button class="btn solid" data-save>' + T('Add') + '</button></div>', function (mm, close) {
           var go = function (e) {
             if (e) e.preventDefault();
             var p = toPence(mm.querySelector('#sp').value);
-            if (p === null) { mm.querySelector('#serr').textContent = 'Enter a price like 25.00'; return; }
+            if (p === null) { mm.querySelector('#serr').textContent = T('Enter a price like 25.00'); return; }
             api('POST', '/api/services', { category: mm.querySelector('#sc').value, grp: mm.querySelector('#sg').value, name: mm.querySelector('#sn').value, price_pence: p, duration: mm.querySelector('#sd').value, variable: mm.querySelector('#sv').checked })
-              .then(function (r) { close(); toast('Added ' + r.service.name); viewServices(); })
+              .then(function (r) { close(); toast(T('Added {name}', { name: r.service.name })); viewServices(); })
               .catch(function (er) { mm.querySelector('#serr').textContent = er.message; });
           };
           mm.querySelector('[data-save]').addEventListener('click', go); mm.querySelector('#sf').addEventListener('submit', go);

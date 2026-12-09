@@ -1,5 +1,6 @@
 // GET /api/me              -> the signed-in staff member (or null)
 // PATCH /api/me { currentPassword, newPassword } -> change your own password
+// PATCH /api/me { lang: 'en'|'zh'|'vi' }           -> choose the language the staff app is shown in
 import { q } from './_lib/db.js';
 import { handler, readBody, HttpError } from './_lib/http.js';
 import { currentUser, requireUser, publicUser, verifyPassword, hashPassword, checkNewPassword, setSession } from './_lib/auth.js';
@@ -13,6 +14,11 @@ export default handler({
   async PATCH(req, res) {
     const u = await requireUser(req);
     const b = await readBody(req);
+    if (b.lang !== undefined && b.newPassword === undefined) {
+      if (!['en', 'zh', 'vi'].includes(b.lang)) throw new HttpError(400, 'Unknown language.');
+      const r = await q('UPDATE staff_users SET lang = $1 WHERE id = $2 RETURNING *', [b.lang, u.id]);
+      return { user: publicUser(r.rows[0]) };
+    }
     const { rows } = await q('SELECT password_hash FROM staff_users WHERE id = $1', [u.id]);
     if (!verifyPassword(String(b.currentPassword || ''), rows[0].password_hash)) throw new HttpError(400, 'Your current password is not right.');
     checkNewPassword(b.newPassword);

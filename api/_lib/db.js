@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS staff_users (
   created_at    timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS staff_users_email ON staff_users (lower(email));
+ALTER TABLE staff_users ADD COLUMN IF NOT EXISTS lang text NOT NULL DEFAULT 'en';
 
 CREATE TABLE IF NOT EXISTS services (
   id          serial PRIMARY KEY,

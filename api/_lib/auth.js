@@ -72,7 +72,7 @@ function readToken(req) {
 export async function currentUser(req) {
   const t = readToken(req);
   if (!t) return null;
-  const { rows } = await q('SELECT id, name, email, role, active, session_ver, must_change_password FROM staff_users WHERE id = $1', [t.u]);
+  const { rows } = await q('SELECT id, name, email, role, active, session_ver, must_change_password, lang FROM staff_users WHERE id = $1', [t.u]);
   const u = rows[0];
   if (!u || !u.active || u.session_ver !== t.v) return null;
   return u;
@@ -83,7 +83,7 @@ export async function requireUser(req, role) {
   if (role === 'owner' && u.role !== 'owner') throw new HttpError(403, 'Only the owner can do that.');
   return u;
 }
-export const publicUser = u => ({ id: u.id, name: u.name, email: u.email, role: u.role, mustChangePassword: u.must_change_password });
+export const publicUser = u => ({ id: u.id, name: u.name, email: u.email, role: u.role, mustChangePassword: u.must_change_password, lang: u.lang || 'en' });
 
 // ---- Lock-out: 5 wrong passwords per email, or 20 per network address, in 15 minutes ----
 export function clientIp(req) {

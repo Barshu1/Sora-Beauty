@@ -210,3 +210,17 @@ table.t .n{text-align:right;padding-right:0}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--sand);border-radius:999px;padding:5px 6px 5px 12px;font-size:.85rem;color:var(--ink)}
 .chip button{border:0;background:var(--paper);width:22px;height:22px;border-radius:50%;cursor:pointer;color:var(--ink);line-height:1}
 @media (max-width:640px){.visits{grid-template-columns:1fr}.v-top h3{font-size:1.55rem}}
+
+/* Language switch */
+.langs{display:flex;gap:4px;padding:3px;background:var(--sand);border-radius:999px}
+.langs button{flex:1;border:0;background:none;border-radius:999px;padding:7px 10px;font-size:.8rem;color:var(--body);cursor:pointer;white-space:nowrap}
+.langs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(40,28,20,.12)}
+.auth-box .langs{margin-top:22px}
+.who-menu{min-width:250px}
+.who-menu .lang-h{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:8px 12px 6px}
+.who-menu .langs{margin:0 6px 6px}
+.who-menu .langs button{display:block;width:auto;text-align:center;padding:7px 8px}
+.who-menu .langs button:hover{background:var(--cream)}
+.who-menu .langs button.on:hover{background:var(--paper)}
+/* Chinese reads better without wide letter-spacing */
+html[lang^="zh"] .nav button,html[lang^="zh"] .btn,html[lang^="zh"] .f,html[lang^="zh"] .grp-t,html[lang^="zh"] .v-wait,html[lang^="zh"] .pill,html[lang^="zh"] .stat .k{letter-spacing:.06em}
