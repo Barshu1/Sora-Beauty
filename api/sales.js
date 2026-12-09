@@ -2,7 +2,8 @@
 // GET   /api/sales?from=YYYY-MM-DD&to=YYYY-MM-DD[&format=csv]  -> sales with their items, plus totals
 //        (staff can see today and yesterday; the owner can see any dates)
 // POST  /api/sales { date?, staffId?, clientName, items: [{ serviceId?, name?, price_pence, qty }],
-//                    discount: { type: 'none'|'firstvisit'|'percent'|'amount', value }, tip_pence, payment_method, note }
+//                    discount: { type: 'none'|'firstvisit'|'percent'|'amount', value }, tip_pence, payment_method, note,
+//                    visitId? }   <- checking out a client who was checked in on arrival
 // PATCH /api/sales { id, void: true, reason }  -> void a sale (owner; or the staff member who recorded it, on the same day)
 import { q, tx } from './_lib/db.js';
 import { handler, readBody, query, str, pence, isoDate, londonToday, addDays, HttpError } from './_lib/http.js';
@@ -134,8 +135,17 @@ export default handler({
     const tip = b.tip_pence ? pence(b.tip_pence, 'Tip') : 0;
     if (!METHODS.includes(b.payment_method)) throw new HttpError(400, 'Choose how the client paid.');
     const total = subtotal - discount + tip;
+    const visitId = b.visitId != null ? Number(b.visitId) : null;
+    if (visitId != null && !Number.isInteger(visitId)) throw new HttpError(400, 'That client is not valid.');
 
     const sale = await tx(async run => {
+      if (visitId != null) {
+        // Lock the visit so two devices can't check out the same client
+        const { rows: v } = await run('SELECT status FROM visits WHERE id = $1 FOR UPDATE', [visitId]);
+        if (!v[0]) throw new HttpError(404, 'That client is no longer on the list. Please refresh.');
+        if (v[0].status === 'done') throw new HttpError(409, 'This client has already been checked out.');
+        if (v[0].status !== 'open') throw new HttpError(409, 'This client was removed from the list.');
+      }
       const { rows } = await run(
         `INSERT INTO sales (sale_date, staff_id, recorded_by, client_name, subtotal_pence, discount_pence, discount_label, tip_pence, total_pence, payment_method, note)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id, total_pence`,
@@ -143,6 +153,9 @@ export default handler({
       for (const i of items) {
         await run('INSERT INTO sale_items (sale_id, service_id, name, category, list_price_pence, unit_price_pence, qty) VALUES ($1,$2,$3,$4,$5,$6,$7)',
           [rows[0].id, i.service_id, i.name, i.category, i.list, i.price, i.qty]);
+      }
+      if (visitId != null) {
+        await run(`UPDATE visits SET status = 'done', closed_at = now(), closed_by = $1, sale_id = $2 WHERE id = $3`, [me.id, rows[0].id, visitId]);
       }
       return rows[0];
     });

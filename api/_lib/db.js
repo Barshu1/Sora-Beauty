@@ -113,6 +113,25 @@ CREATE TABLE IF NOT EXISTS sale_items (
 );
 CREATE INDEX IF NOT EXISTS sale_items_sale ON sale_items (sale_id);
 
+-- Clients checked in at the studio, waiting to be checked out (paid)
+CREATE TABLE IF NOT EXISTS visits (
+  id            serial PRIMARY KEY,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  visit_date    date NOT NULL,
+  client_name   text NOT NULL,
+  staff_id      integer REFERENCES staff_users(id),
+  services      jsonb NOT NULL DEFAULT '[]',
+  note          text NOT NULL DEFAULT '',
+  status        text NOT NULL DEFAULT 'open' CHECK (status IN ('open','done','cancelled')),
+  checked_in_by integer NOT NULL REFERENCES staff_users(id),
+  closed_at     timestamptz,
+  closed_by     integer REFERENCES staff_users(id),
+  sale_id       integer REFERENCES sales(id),
+  cancel_reason text NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS visits_open ON visits (status, created_at);
+CREATE INDEX IF NOT EXISTS visits_date ON visits (visit_date);
+
 CREATE TABLE IF NOT EXISTS login_attempts (
   id  serial PRIMARY KEY,
   k   text NOT NULL,
