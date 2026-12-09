@@ -242,5 +242,6 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Terms": "条款",
 "Privacy policy — Sora Studio": "隐私政策 — Sora Studio",
 "Terms & conditions — Sora Studio": "条款与条件 — Sora Studio",
-"<a href=\"privacy.html\">Privacy</a> · <a href=\"terms.html\">Terms</a>": "<a href=\"privacy.html\">隐私政策</a> · <a href=\"terms.html\">条款</a>"
+"<a href=\"privacy.html\">Privacy</a> · <a href=\"terms.html\">Terms</a>": "<a href=\"privacy.html\">隐私政策</a> · <a href=\"terms.html\">条款</a>",
+"Staff login": "员工登录"
 };
