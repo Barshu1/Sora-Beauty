@@ -26,6 +26,8 @@ function getPool() {
       connectionString,
       max: 3,
       idleTimeoutMillis: 10000,
+      connectionTimeoutMillis: 10000, // give up rather than hang if the database can't be reached
+      query_timeout: 25000,
       ssl: local ? false : { rejectUnauthorized: true }
     });
   }
@@ -141,27 +143,45 @@ CREATE TABLE IF NOT EXISTS login_attempts (
 CREATE INDEX IF NOT EXISTS login_attempts_k ON login_attempts (k, at);
 `;
 
+// Is the database already up to date? (Update this check when the schema above changes.)
+const UP_TO_DATE = `
+  SELECT to_regclass('public.visits') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'staff_users' AND column_name = 'lang')
+     AND EXISTS (SELECT 1 FROM services) AS ok`;
+
 function init() {
   if (!ready) {
     ready = (async () => {
       const client = await getPool().connect();
       try {
-        // Only one instance creates tables / seeds at a time
-        await client.query('SELECT pg_advisory_lock(727001)');
-        await client.query(SCHEMA);
-        const { rows } = await client.query('SELECT count(*)::int AS n FROM services');
-        if (rows[0].n === 0) {
-          let sort = 0;
-          for (const s of SEED_SERVICES) {
-            await client.query(
-              'INSERT INTO services (category, grp, name, price_pence, variable, duration, sort) VALUES ($1,$2,$3,$4,$5,$6,$7)',
-              [s.category, s.grp, s.name, s.price, s.variable, s.duration, sort += 10]
-            );
+        const { rows: chk } = await client.query(UP_TO_DATE).catch(() => ({ rows: [{ ok: false }] }));
+        if (!chk[0].ok) {
+          // Create / update tables and add the starting services, one server at a time.
+          // A transaction-level lock is used because it is safe with Neon's connection pooling,
+          // and lock_timeout stops this from ever waiting forever.
+          await client.query('BEGIN');
+          try {
+            await client.query("SET LOCAL lock_timeout = '15s'");
+            await client.query('SELECT pg_advisory_xact_lock(727002)');
+            await client.query(SCHEMA);
+            const { rows } = await client.query('SELECT count(*)::int AS n FROM services');
+            if (rows[0].n === 0) {
+              let sort = 0;
+              for (const s of SEED_SERVICES) {
+                await client.query(
+                  'INSERT INTO services (category, grp, name, price_pence, variable, duration, sort) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+                  [s.category, s.grp, s.name, s.price, s.variable, s.duration, sort += 10]
+                );
+              }
+            }
+            await client.query('COMMIT');
+          } catch (e) {
+            await client.query('ROLLBACK').catch(() => {});
+            throw e;
           }
         }
         await client.query("DELETE FROM login_attempts WHERE at < now() - interval '1 day'");
       } finally {
-        await client.query('SELECT pg_advisory_unlock(727001)').catch(() => {});
         client.release();
       }
     })().catch(e => { ready = null; throw e; });
