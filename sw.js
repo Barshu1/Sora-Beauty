@@ -2,7 +2,7 @@
    Pages: network first (so changes show straight away), falling back to the saved copy offline.
    Images, styles, scripts and fonts: served from the saved copy and refreshed in the background.
    Bump VERSION to clear old saved copies. */
-var VERSION = 'sora-v1';
+var VERSION = 'sora-v2';
 var CORE = [
   '/', '/nails', '/hair', '/facial', '/about', '/contact',
   '/assets/style.css', '/assets/site.js', '/assets/i18n.js', '/assets/motion.js',
@@ -33,6 +33,7 @@ self.addEventListener('fetch', function(e){
   var sameOrigin = url.origin === self.location.origin;
   var isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !isFont) return;   // maps, Instagram etc. go straight to the network
+  if (sameOrigin && /^\/(api|staff)(\/|$)/.test(url.pathname)) return;   // staff till and its data are never saved offline
 
   if (req.mode === 'navigate') {
     var key = cleanPath(url);

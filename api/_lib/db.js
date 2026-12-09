@@ -1,0 +1,147 @@
+// Database connection, schema and starting data for the staff sales system.
+// Works with any Postgres; on Vercel it uses the database connected in Storage
+// (which provides DATABASE_URL or POSTGRES_URL).
+import pg from 'pg';
+import { SEED_SERVICES } from './seed.js';
+
+// Return dates and numbers as plain values
+pg.types.setTypeParser(1082, v => v);               // date -> 'YYYY-MM-DD'
+pg.types.setTypeParser(20, v => parseInt(v, 10));   // bigint (counts, sums) -> number
+
+let pool;
+let ready;
+
+export function dbConfigured() {
+  return !!(process.env.DATABASE_URL || process.env.POSTGRES_URL);
+}
+
+function getPool() {
+  if (!pool) {
+    const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url) || url.includes('host=/');
+    pool = new pg.Pool({
+      connectionString: url,
+      max: 3,
+      idleTimeoutMillis: 10000,
+      ssl: local ? false : { rejectUnauthorized: false }
+    });
+  }
+  return pool;
+}
+
+export async function q(text, params) {
+  await init();
+  return getPool().query(text, params);
+}
+
+// Run several statements as one all-or-nothing transaction
+export async function tx(fn) {
+  await init();
+  const client = await getPool().connect();
+  try {
+    await client.query('BEGIN');
+    const out = await fn((text, params) => client.query(text, params));
+    await client.query('COMMIT');
+    return out;
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw e;
+  } finally {
+    client.release();
+  }
+}
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS staff_users (
+  id            serial PRIMARY KEY,
+  name          text NOT NULL,
+  email         text NOT NULL,
+  password_hash text NOT NULL,
+  role          text NOT NULL DEFAULT 'staff' CHECK (role IN ('owner','staff')),
+  active        boolean NOT NULL DEFAULT true,
+  session_ver   integer NOT NULL DEFAULT 1,
+  must_change_password boolean NOT NULL DEFAULT false,
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS staff_users_email ON staff_users (lower(email));
+
+CREATE TABLE IF NOT EXISTS services (
+  id          serial PRIMARY KEY,
+  category    text NOT NULL,
+  grp         text NOT NULL DEFAULT '',
+  name        text NOT NULL,
+  price_pence integer NOT NULL DEFAULT 0 CHECK (price_pence >= 0),
+  variable    boolean NOT NULL DEFAULT false,
+  duration    text NOT NULL DEFAULT '',
+  active      boolean NOT NULL DEFAULT true,
+  sort        integer NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS sales (
+  id              serial PRIMARY KEY,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  sale_date       date NOT NULL,
+  staff_id        integer REFERENCES staff_users(id),
+  recorded_by     integer NOT NULL REFERENCES staff_users(id),
+  client_name     text NOT NULL DEFAULT '',
+  subtotal_pence  integer NOT NULL,
+  discount_pence  integer NOT NULL DEFAULT 0,
+  discount_label  text NOT NULL DEFAULT '',
+  tip_pence       integer NOT NULL DEFAULT 0,
+  total_pence     integer NOT NULL,
+  payment_method  text NOT NULL CHECK (payment_method IN ('card','cash','transfer','voucher','other')),
+  note            text NOT NULL DEFAULT '',
+  voided          boolean NOT NULL DEFAULT false,
+  voided_at       timestamptz,
+  voided_by       integer REFERENCES staff_users(id),
+  void_reason     text NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS sales_date ON sales (sale_date);
+
+CREATE TABLE IF NOT EXISTS sale_items (
+  id               serial PRIMARY KEY,
+  sale_id          integer NOT NULL REFERENCES sales(id) ON DELETE CASCADE,
+  service_id       integer REFERENCES services(id),
+  name             text NOT NULL,
+  category         text NOT NULL DEFAULT '',
+  list_price_pence integer NOT NULL DEFAULT 0,
+  unit_price_pence integer NOT NULL CHECK (unit_price_pence >= 0),
+  qty              integer NOT NULL DEFAULT 1 CHECK (qty > 0)
+);
+CREATE INDEX IF NOT EXISTS sale_items_sale ON sale_items (sale_id);
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id  serial PRIMARY KEY,
+  k   text NOT NULL,
+  at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS login_attempts_k ON login_attempts (k, at);
+`;
+
+function init() {
+  if (!ready) {
+    ready = (async () => {
+      const client = await getPool().connect();
+      try {
+        // Only one instance creates tables / seeds at a time
+        await client.query('SELECT pg_advisory_lock(727001)');
+        await client.query(SCHEMA);
+        const { rows } = await client.query('SELECT count(*)::int AS n FROM services');
+        if (rows[0].n === 0) {
+          let sort = 0;
+          for (const s of SEED_SERVICES) {
+            await client.query(
+              'INSERT INTO services (category, grp, name, price_pence, variable, duration, sort) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+              [s.category, s.grp, s.name, s.price, s.variable, s.duration, sort += 10]
+            );
+          }
+        }
+        await client.query("DELETE FROM login_attempts WHERE at < now() - interval '1 day'");
+      } finally {
+        await client.query('SELECT pg_advisory_unlock(727001)').catch(() => {});
+        client.release();
+      }
+    })().catch(e => { ready = null; throw e; });
+  }
+  return ready;
+}
