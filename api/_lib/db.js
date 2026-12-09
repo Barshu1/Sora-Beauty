@@ -19,11 +19,14 @@ function getPool() {
   if (!pool) {
     const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
     const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url) || url.includes('host=/');
+    // Hosted databases: always encrypt and check the server's certificate.
+    // (sslmode is removed from the URL so the setting below is the one used.)
+    const connectionString = local ? url : url.replace(/([?&])sslmode=[^&]*&?/, '$1').replace(/[?&]$/, '');
     pool = new pg.Pool({
-      connectionString: url,
+      connectionString,
       max: 3,
       idleTimeoutMillis: 10000,
-      ssl: local ? false : { rejectUnauthorized: false }
+      ssl: local ? false : { rejectUnauthorized: true }
     });
   }
   return pool;
