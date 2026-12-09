@@ -1,0 +1,17 @@
+{
+  "name": "Sora Staff",
+  "short_name": "Sora Staff",
+  "description": "Sora Studio staff till and sales.",
+  "id": "/staff",
+  "start_url": "/staff",
+  "scope": "/staff",
+  "display": "standalone",
+  "background_color": "#221b17",
+  "theme_color": "#f5f2ea",
+  "lang": "en-GB",
+  "icons": [
+    { "src": "/assets/app/staff-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/staff-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/staff-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
