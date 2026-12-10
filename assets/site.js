@@ -1,68 +1,51 @@
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Intro curtain: Home page, once per browser session
+  // Intro curtain: Home page, first visit only, short, and a tap skips it
   var isHome = /(^\/$|index\.html$|^\/index$)/.test(location.pathname) || location.pathname.endsWith('/');
   try{
-    if(isHome && !reduce && !sessionStorage.getItem('soraIntro')){
-      sessionStorage.setItem('soraIntro','1');
-      var c=document.createElement('div'); c.className='curtain';
+    if(isHome && !reduce && !localStorage.getItem('soraIntro')){
+      localStorage.setItem('soraIntro','1');
+      var c=document.createElement('div'); c.className='curtain'; c.setAttribute('aria-hidden','true');
       c.innerHTML='<img src="assets/logo-mark-gold.png" alt="">';
       document.body.appendChild(c);
-      setTimeout(function(){c.classList.add('up')},1200);
-      setTimeout(function(){c.remove()},2400);
+      var lift=function(){ if(!c.isConnected||c.classList.contains('up')) return; c.classList.add('up'); setTimeout(function(){c.remove()},500); };
+      c.addEventListener('pointerdown',lift);
+      setTimeout(lift,200);
     }
   }catch(e){}
 
 
-  // First-visit offer: 10% off for following on Instagram (shown once per browser)
+  // Welcome offer note: a small, non-blocking card shown once per browser, after the visitor
+  // has scrolled past the services (or about a screen down on other pages). The offer is
+  // also written into the pages themselves, so dismissing this loses nothing.
   try{
     if(!localStorage.getItem('soraOffer')){
-      var delay = document.querySelector('.curtain') ? 4200 : 2200;
-      setTimeout(function(){
-        if(document.body.classList.contains('menu-open')) return;
+      var shown=false;
+      var showOffer=function(){
+        if(shown||document.body.classList.contains('menu-open')) return;
+        shown=true; window.removeEventListener('scroll',onScrollOffer);
         localStorage.setItem('soraOffer','1');
-        var o=document.createElement('div'); o.className='offer'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-labelledby','offer-title');
-        o.innerHTML='<div class="offer-box">'+
-          '<button class="offer-x" aria-label="Close"></button>'+
-          '<div class="offer-img"><img src="assets/nails-800.jpg" alt=""></div>'+
-          '<div class="offer-body">'+
-            '<img class="mark" src="assets/logo-mark'+(document.documentElement.dataset.theme==='dark'?'-light':'')+'.png" alt="">'+
-            '<p class="eyebrow">A welcome from Sora</p>'+
-            '<h2 id="offer-title">10% off your <em>first visit</em></h2>'+
-            '<p>Follow us on Instagram at <span class="ig-handle">@sorasoraldn</span>, then show us at your appointment to enjoy 10% off your first visit.</p>'+
-            '<a class="btn solid" href="https://www.instagram.com/sorasoraldn/" target="_blank" rel="noopener">Follow on Instagram</a>'+
-            '<button class="offer-no">No thanks</button>'+
-            '<p class="offer-terms">New customers only. One per person. Not combined with other offers. Show your follow before payment.</p>'+
-          '</div></div>';
+        var o=document.createElement('aside'); o.className='offer-note'; o.setAttribute('aria-labelledby','offer-title');
+        o.innerHTML='<button class="offer-x" aria-label="Close"></button>'+
+          '<p class="eyebrow">A welcome from Sora</p>'+
+          '<h2 id="offer-title">10% off your <em>first visit</em></h2>'+
+          '<p>Follow us on Instagram at <span class="ig-handle">@sorasoraldn</span>, then show us at your appointment to enjoy 10% off your first visit.</p>'+
+          '<a class="btn solid" href="https://www.instagram.com/sorasoraldn/" target="_blank" rel="noopener">Follow on Instagram</a>'+
+          '<p class="offer-terms">New customers only. One per person. Not combined with other offers. Show your follow before payment.</p>';
         document.body.appendChild(o);
-        var last=document.activeElement, closed=false;
-        // Keep keyboard focus inside the dialog while it is open; the page behind is inert.
-        var behind=[].filter.call(document.body.children,function(el){ return el!==o && !el.inert; });
-        var onKey=function(e){
-          if(e.key==='Escape'){ close(); return; }
-          if(e.key!=='Tab') return;
-          var f=o.querySelectorAll('a[href],button'); if(!f.length) return;
-          var first=f[0], lastF=f[f.length-1];
-          if(e.shiftKey && document.activeElement===first){ e.preventDefault(); lastF.focus(); }
-          else if(!e.shiftKey && document.activeElement===lastF){ e.preventDefault(); first.focus(); }
-        };
-        function close(){
-          if(closed) return; closed=true;
-          document.removeEventListener('keydown',onKey);
-          behind.forEach(function(el){ el.inert=false; });
-          o.classList.remove('show'); document.body.classList.remove('offer-open');
-          setTimeout(function(){o.remove()},600);
-          if(last&&last.focus&&last!==document.body) last.focus({preventScroll:true});
-        }
-        o.addEventListener('click',function(e){ if(e.target===o||e.target.closest('.offer-x')||e.target.closest('.offer-no')) close(); });
+        var close=function(){ o.classList.remove('show'); document.body.classList.remove('offer-open'); setTimeout(function(){o.remove()},500); };
+        o.querySelector('.offer-x').addEventListener('click',close);
         o.querySelector('.btn').addEventListener('click',function(){ setTimeout(close,300); });
-        document.addEventListener('keydown',onKey);
-        behind.forEach(function(el){ el.inert=true; });
-        // Show first (visibility switches immediately), then move focus once the dialog is focusable.
-        o.style.visibility='visible';
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('show'); document.body.classList.add('offer-open'); o.querySelector('.btn').focus({preventScroll:true}); o.style.visibility=''; }); });
-      }, delay);
+        document.addEventListener('keydown',function k(e){ if(e.key==='Escape'&&o.isConnected){ close(); document.removeEventListener('keydown',k);} });
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('show'); document.body.classList.add('offer-open'); }); });
+      };
+      var services=document.getElementById('services');
+      var onScrollOffer=function(){
+        var past = services ? services.getBoundingClientRect().bottom < window.innerHeight*0.5 : window.scrollY > window.innerHeight;
+        if(past) showOffer();
+      };
+      window.addEventListener('scroll',onScrollOffer,{passive:true});
     }
   }catch(e){}
 
@@ -79,6 +62,9 @@
     var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = dark ? '#17120f' : '#f5f2ea';
     document.querySelectorAll('.theme-btn').forEach(b => b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'));
   };
+  // Phones: the header has room for the language switch, so the theme toggle moves into the menu
+  var navLinks = document.querySelector('.links'), headTheme = document.querySelector('.nav-right .theme-btn');
+  if (navLinks && headTheme) { var mt = headTheme.cloneNode(true); mt.classList.add('menu-theme'); navLinks.appendChild(mt); }
   applyTheme(root.dataset.theme === 'dark', false);
   document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => {
     const dark = root.dataset.theme !== 'dark';
