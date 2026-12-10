@@ -134,6 +134,8 @@ CREATE TABLE IF NOT EXISTS visits (
 );
 CREATE INDEX IF NOT EXISTS visits_open ON visits (status, created_at);
 CREATE INDEX IF NOT EXISTS visits_date ON visits (visit_date);
+ALTER TABLE visits ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT '';
+ALTER TABLE sales  ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS login_attempts (
   id  serial PRIMARY KEY,
@@ -147,6 +149,7 @@ CREATE INDEX IF NOT EXISTS login_attempts_k ON login_attempts (k, at);
 const UP_TO_DATE = `
   SELECT to_regclass('public.visits') IS NOT NULL
      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'staff_users' AND column_name = 'lang')
+     AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'sales' AND column_name = 'source')
      AND EXISTS (SELECT 1 FROM services) AS ok`;
 
 function init() {

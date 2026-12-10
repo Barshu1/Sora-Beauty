@@ -6,7 +6,7 @@
 //                    visitId? }   <- checking out a client who was checked in on arrival
 // PATCH /api/sales { id, void: true, reason }  -> void a sale (owner; or the staff member who recorded it, on the same day)
 import { q, tx } from './_lib/db.js';
-import { handler, readBody, query, str, pence, isoDate, londonToday, addDays, HttpError } from './_lib/http.js';
+import { handler, readBody, query, str, pence, isoDate, londonToday, addDays, HttpError, source } from './_lib/http.js';
 import { requireUser } from './_lib/auth.js';
 import { summary } from './_lib/report.js';
 
@@ -22,6 +22,9 @@ function range(req, me) {
   if (addDays(from, 400) < to) throw new HttpError(400, 'Please choose a range of about a year or less.');
   return { from, to };
 }
+
+const SOURCE_LABEL = { returning: 'Returning client', instagram: 'Instagram', tiktok: 'TikTok', google: 'Google / Maps', website: 'Website',
+  walkin: 'Walked past', friend: 'Friend or family', other: 'Other' };
 
 async function loadSales(from, to) {
   const { rows: sales } = await q(
@@ -51,12 +54,12 @@ function csv(sales) {
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const money = p => (p / 100).toFixed(2);
-  const head = ['Sale #', 'Date', 'Time', 'Client', 'Services', 'Performed by', 'Recorded by', 'Subtotal £', 'Discount £', 'Discount', 'Tip £', 'Total £', 'Payment', 'Note', 'Status', 'Void reason'];
+  const head = ['Sale #', 'Date', 'Time', 'Client', 'Services', 'Performed by', 'Recorded by', 'Subtotal £', 'Discount £', 'Discount', 'Tip £', 'Total £', 'Payment', 'Found us via', 'Note', 'Status', 'Void reason'];
   const lines = [head.join(',')];
   for (const s of sales) {
     const items = s.items.map(i => `${i.qty > 1 ? i.qty + ' × ' : ''}${i.name} (£${money(i.unit_price_pence)})`).join('; ');
     lines.push([s.id, s.sale_date, s.time, s.client_name, items, s.staff_name, s.recorded_by_name, money(s.subtotal_pence), money(s.discount_pence),
-      s.discount_label, money(s.tip_pence), money(s.total_pence), METHOD_LABEL[s.payment_method], s.note, s.voided ? 'Voided' : 'OK', s.void_reason].map(cell).join(','));
+      s.discount_label, money(s.tip_pence), money(s.total_pence), METHOD_LABEL[s.payment_method], SOURCE_LABEL[s.source] || '', s.note, s.voided ? 'Voided' : 'OK', s.void_reason].map(cell).join(','));
   }
   return '﻿' + lines.join('\r\n') + '\r\n';
 }
@@ -138,18 +141,20 @@ export default handler({
     const visitId = b.visitId != null ? Number(b.visitId) : null;
     if (visitId != null && !Number.isInteger(visitId)) throw new HttpError(400, 'That client is not valid.');
 
+    let src = source(b.source);
     const sale = await tx(async run => {
       if (visitId != null) {
         // Lock the visit so two devices can't check out the same client
-        const { rows: v } = await run('SELECT status FROM visits WHERE id = $1 FOR UPDATE', [visitId]);
+        const { rows: v } = await run('SELECT status, source FROM visits WHERE id = $1 FOR UPDATE', [visitId]);
         if (!v[0]) throw new HttpError(404, 'That client is no longer on the list. Please refresh.');
         if (v[0].status === 'done') throw new HttpError(409, 'This client has already been checked out.');
         if (v[0].status !== 'open') throw new HttpError(409, 'This client was removed from the list.');
+        if (!src) src = v[0].source;
       }
       const { rows } = await run(
-        `INSERT INTO sales (sale_date, staff_id, recorded_by, client_name, subtotal_pence, discount_pence, discount_label, tip_pence, total_pence, payment_method, note)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id, total_pence`,
-        [date, staffId, me.id, str(b.clientName, 80), subtotal, discount, label, tip, total, b.payment_method, str(b.note, 300)]);
+        `INSERT INTO sales (sale_date, staff_id, recorded_by, client_name, subtotal_pence, discount_pence, discount_label, tip_pence, total_pence, payment_method, note, source)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id, total_pence`,
+        [date, staffId, me.id, str(b.clientName, 80), subtotal, discount, label, tip, total, b.payment_method, str(b.note, 300), src]);
       for (const i of items) {
         await run('INSERT INTO sale_items (sale_id, service_id, name, category, list_price_pence, unit_price_pence, qty) VALUES ($1,$2,$3,$4,$5,$6,$7)',
           [rows[0].id, i.service_id, i.name, i.category, i.list, i.price, i.qty]);

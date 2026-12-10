@@ -1,11 +1,11 @@
 // Clients in the studio: checked in on arrival, checked out (paid) at the till
 // GET   /api/visits                      -> clients still in the studio, plus today's finished visits
-// POST  /api/visits { clientName, staffId?, services?, note? }          -> check a client in
+// POST  /api/visits { clientName, staffId?, services?, note?, source? }          -> check a client in
 // PATCH /api/visits { id, clientName?, staffId?, services?, note? }     -> update an open visit
 // PATCH /api/visits { id, cancel: true, reason? }                       -> remove a client who left without paying for a service
 // Checking out happens through POST /api/sales with { visitId }.
 import { q } from './_lib/db.js';
-import { handler, readBody, str, pence, londonToday, HttpError } from './_lib/http.js';
+import { handler, readBody, str, pence, londonToday, source, HttpError } from './_lib/http.js';
 import { requireUser } from './_lib/auth.js';
 
 // Planned services: [{ serviceId, price_pence?, qty }] or custom [{ name, price_pence, qty }]
@@ -41,7 +41,7 @@ async function cleanStaff(v) {
 }
 
 const SELECT = `
-  SELECT v.id, v.created_at, v.visit_date, v.client_name, v.staff_id, v.services, v.note, v.status,
+  SELECT v.id, v.created_at, v.visit_date, v.client_name, v.staff_id, v.services, v.note, v.source, v.status,
          to_char(v.created_at AT TIME ZONE 'Europe/London', 'HH24:MI') AS arrived,
          to_char(v.closed_at AT TIME ZONE 'Europe/London', 'HH24:MI') AS left_at,
          st.name AS staff_name, ci.name AS checked_in_by_name, cb.name AS closed_by_name,
@@ -73,9 +73,9 @@ export default handler({
     const { rows: c } = await q("SELECT count(*)::int AS n FROM visits WHERE status = 'open'");
     if (c[0].n >= 200) throw new HttpError(400, 'There are too many clients checked in. Check some out first.');
     const { rows } = await q(
-      `INSERT INTO visits (visit_date, client_name, staff_id, services, note, checked_in_by)
-       VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,
-      [londonToday(), name, staffId, JSON.stringify(services), str(b.note, 300), me.id]);
+      `INSERT INTO visits (visit_date, client_name, staff_id, services, note, source, checked_in_by)
+       VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
+      [londonToday(), name, staffId, JSON.stringify(services), str(b.note, 300), source(b.source), me.id]);
     const { rows: out } = await q(`${SELECT} WHERE v.id = $1`, [rows[0].id]);
     return { visit: out[0] };
   },
@@ -84,7 +84,7 @@ export default handler({
     const me = await requireUser(req);
     const b = await readBody(req);
     const id = Number(b.id);
-    const { rows } = await q('SELECT id, status, client_name, staff_id, services, note FROM visits WHERE id = $1', [id]);
+    const { rows } = await q('SELECT id, status, client_name, staff_id, services, note, source FROM visits WHERE id = $1', [id]);
     const v = rows[0];
     if (!v) throw new HttpError(404, 'That client is no longer on the list. Please refresh.');
     if (v.status !== 'open') throw new HttpError(409, v.status === 'done' ? 'This client has already been checked out.' : 'This client was already removed from the list.');
@@ -100,9 +100,10 @@ export default handler({
     const staffId = b.staffId !== undefined ? await cleanStaff(b.staffId) : v.staff_id;
     const services = b.services !== undefined ? await cleanServices(b.services) : v.services;
     const note = b.note !== undefined ? str(b.note, 300) : v.note;
+    const src = b.source !== undefined ? source(b.source) : v.source;
     const { rowCount } = await q(
-      `UPDATE visits SET client_name = $1, staff_id = $2, services = $3, note = $4 WHERE id = $5 AND status = 'open'`,
-      [name, staffId, JSON.stringify(services), note, id]);
+      `UPDATE visits SET client_name = $1, staff_id = $2, services = $3, note = $4, source = $5 WHERE id = $6 AND status = 'open'`,
+      [name, staffId, JSON.stringify(services), note, src, id]);
     if (!rowCount) throw new HttpError(409, 'This client has just been checked out on another device.');
     const { rows: out } = await q(`${SELECT} WHERE v.id = $1`, [id]);
     return { visit: out[0] };

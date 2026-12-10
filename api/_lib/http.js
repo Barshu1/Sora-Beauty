@@ -64,6 +64,9 @@ export function handler(methods) {
 }
 
 // ---- Input checks ----
+// How a client found the studio (asked at check-in)
+export const SOURCES = ['returning', 'instagram', 'tiktok', 'google', 'website', 'walkin', 'friend', 'other'];
+export const source = v => (SOURCES.includes(v) ? v : '');
 export const str = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 export function pence(v, field = 'Amount') {
   const n = typeof v === 'string' ? Number(v) : v;

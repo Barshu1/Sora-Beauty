@@ -312,7 +312,18 @@ window.SORA_STAFF_I18N = {
     "You need at least one active owner account.": "至少需要保留一个在用的店主账户。",
     "Something went wrong. Please try again.": "出了点问题。请重试。",
     "Setup is not available.": "无法进行设置。",
-    "Your current password is not right.": "当前密码不正确。"
+    "Your current password is not right.": "当前密码不正确。",
+    "How did they hear about us?": "客人如何得知我们？",
+    "How clients found us": "客人来源",
+    "Source": "来源",
+    "Not asked": "未询问",
+    "Returning client": "回头客",
+    "Instagram": "Instagram",
+    "TikTok": "TikTok（抖音国际版）",
+    "Google / Maps": "Google / 地图",
+    "Website": "网站",
+    "Walked past": "路过看到",
+    "Friend or family": "亲友推荐"
   },
 
   vi: {
@@ -625,6 +636,17 @@ window.SORA_STAFF_I18N = {
     "You need at least one active owner account.": "Cần có ít nhất một tài khoản chủ tiệm đang hoạt động.",
     "Something went wrong. Please try again.": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "Setup is not available.": "Không thể thiết lập.",
-    "Your current password is not right.": "Mật khẩu hiện tại không đúng."
+    "Your current password is not right.": "Mật khẩu hiện tại không đúng.",
+    "How did they hear about us?": "Khách biết đến tiệm qua đâu?",
+    "How clients found us": "Khách biết đến tiệm qua đâu",
+    "Source": "Nguồn",
+    "Not asked": "Chưa hỏi",
+    "Returning client": "Khách quen",
+    "Instagram": "Instagram",
+    "TikTok": "TikTok",
+    "Google / Maps": "Google / Bản đồ",
+    "Website": "Trang web",
+    "Walked past": "Đi ngang qua",
+    "Friend or family": "Bạn bè / người thân giới thiệu"
   }
 };

@@ -19,6 +19,14 @@
   }
   function plural(n, one, many, v) { v = v || {}; v.n = n; return T(n === 1 ? one : many, v); }
   function methodName(m) { return T(METHOD_NAME[m] || m); }
+  // How the client found the studio (asked at check-in; used in Reports for marketing)
+  var SOURCES = [['returning', 'Returning client'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['google', 'Google / Maps'], ['website', 'Website'],
+    ['walkin', 'Walked past'], ['friend', 'Friend or family'], ['other', 'Other']];
+  function sourceName(k) { var f = SOURCES.find(function (x) { return x[0] === k; }); return f ? T(f[1]) : T('Not asked'); }
+  function sourceSelect(id, cur) {
+    return '<select class="input" id="' + id + '"><option value="">' + T('Not asked') + '</option>' +
+      SOURCES.map(function (x) { return '<option value="' + x[0] + '"' + (cur === x[0] ? ' selected' : '') + '>' + T(x[1]) + '</option>'; }).join('') + '</select>';
+  }
   function applyLang() {
     document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : S.lang;
     try { localStorage.setItem('soraStaffLang', S.lang); } catch (e) {}
@@ -226,7 +234,7 @@
 
   // ---------- New sale (till) ----------
   function newTicket() {
-    return { items: [], client: '', staffId: S.user.id, date: londonToday(), discount: 'none', discountValue: '', discountNote: '', tip: 0, tipMode: 'none', method: '', note: '' };
+    return { items: [], client: '', staffId: S.user.id, date: londonToday(), discount: 'none', discountValue: '', discountNote: '', tip: 0, tipMode: 'none', method: '', note: '', source: '' };
   }
   function viewTill() {
     loading();
@@ -266,6 +274,7 @@
       '<ul class="lines" id="lines"></ul>' +
       '<div class="row"><div class="field"><label class="f" for="cl">' + T('Client name') + '</label><input class="input" id="cl" value="' + esc(t.client) + '" placeholder="' + T('Optional') + '" autocomplete="off"></div>' +
       '<div class="field"><label class="f" for="by">' + T('Done by') + '</label><select class="input" id="by">' + S.staff.map(function (u) { return '<option value="' + u.id + '"' + (u.id === t.staffId ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="field"><label class="f" for="src">' + T('How did they hear about us?') + '</label>' + sourceSelect('src', t.source) + '</div>' +
       '<div class="field"><label class="f">' + T('Discount') + '</label><div class="seg three" id="disc">' +
       [['none', 'None'], ['firstvisit', '10% first visit'], ['percent', '% off'], ['amount', '£ off']].map(function (d) { return '<button data-d="' + d[0] + '" class="' + (t.discount === d[0] ? 'on' : '') + '">' + T(d[1]) + '</button>'; }).join('') +
       '</div><div class="row' + (t.discount === 'percent' || t.discount === 'amount' ? '' : ' hidden') + '" id="discRow" style="margin-top:8px"><input class="input" id="dv" inputmode="decimal" placeholder="' + (t.discount === 'percent' ? T('e.g. 15 (%)') : T('e.g. 5.00 (£)')) + '" value="' + esc(t.discountValue) + '"><input class="input" id="dn" placeholder="' + T('Reason (optional)') + '" value="' + esc(t.discountNote) + '"></div></div>' +
@@ -294,6 +303,7 @@
     $('#q').addEventListener('input', function (e) { S.q = e.target.value; $$('[data-cat]').forEach(function (x) { x.classList.toggle('on', !S.q && x.dataset.cat === S.cat); }); drawServices(); });
     $('#custom').addEventListener('click', addCustom);
     $('#cl').addEventListener('input', function (e) { t.client = e.target.value; });
+    $('#src').addEventListener('change', function (e) { t.source = e.target.value; });
     $('#by').addEventListener('change', function (e) { t.staffId = Number(e.target.value); });
     $$('#disc button').forEach(function (b) { b.addEventListener('click', function () {
       t.discount = b.dataset.d; $$('#disc button').forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -403,7 +413,7 @@
     $('#err').textContent = '';
     if ((t.discount === 'percent' || t.discount === 'amount') && !x.disc) { $('#err').textContent = T('Enter the discount amount, or choose None.'); return; }
     var body = {
-      date: t.date, staffId: t.staffId, clientName: t.client, visitId: t.visitId || null, note: t.note, payment_method: t.method, tip_pence: x.tip,
+      date: t.date, staffId: t.staffId, clientName: t.client, visitId: t.visitId || null, note: t.note, source: t.source, payment_method: t.method, tip_pence: x.tip,
       items: t.items.map(function (i) { return i.serviceId ? { serviceId: i.serviceId, price_pence: i.price, qty: i.qty } : { name: i.name, price_pence: i.price, qty: i.qty }; }),
       discount: t.discount === 'none' ? { type: 'none' } : t.discount === 'firstvisit' ? { type: 'firstvisit', note: t.discountNote } :
         { type: t.discount, value: t.discount === 'percent' ? parseFloat(t.discountValue) : toPence(t.discountValue), note: t.discountNote }
@@ -494,6 +504,7 @@
       '<form id="vf"><div class="field"><label class="f" for="vn">' + T('Client name') + '</label><input class="input" id="vn" required maxlength="80" autocomplete="off" value="' + esc(v ? v.client_name : '') + '"></div>' +
       '<div class="field"><label class="f" for="vs">' + T('With') + '</label><select class="input" id="vs"><option value="">' + T('Anyone free') + '</option>' +
       S.staff.map(function (u) { return '<option value="' + u.id + '"' + (v && v.staff_id === u.id ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label class="f" for="vsrc">' + T('How did they hear about us?') + '</label>' + sourceSelect('vsrc', v ? v.source : '') + '</div>' +
       '<div class="field"><label class="f" for="vp">' + T('Services') + ' <span class="muted" style="text-transform:none;letter-spacing:0">' + T('(optional — can be added at checkout)') + '</span></label>' +
       '<div class="chips" id="vchips"></div><select class="input" id="vp">' + serviceOptions() + '</select></div>' +
       '<div class="field"><label class="f" for="vno">' + T('Note') + '</label><input class="input" id="vno" maxlength="300" placeholder="' + T('Optional, e.g. allergies, design idea') + '" value="' + esc(v ? v.note : '') + '"></div>' +
@@ -517,7 +528,7 @@
         if (e) e.preventDefault();
         var name = mm.querySelector('#vn').value.trim();
         if (!name) { mm.querySelector('#verr').textContent = T('Enter the client’s name.'); mm.querySelector('#vn').focus(); return; }
-        var body = { clientName: name, staffId: mm.querySelector('#vs').value || null, note: mm.querySelector('#vno').value,
+        var body = { clientName: name, staffId: mm.querySelector('#vs').value || null, note: mm.querySelector('#vno').value, source: mm.querySelector('#vsrc').value,
           services: picked.map(function (i) { var o = { qty: i.qty }; if (i.serviceId) o.serviceId = i.serviceId; else o.name = i.name; if (i.price_pence != null) o.price_pence = i.price_pence; return o; }) };
         if (v) body.id = v.id;
         var b = mm.querySelector('[data-save]'); busy(b, true);
@@ -546,7 +557,7 @@
     if (S.ticket && S.ticket.items.length && S.ticket.visitId !== v.id &&
         !confirm(T('There is an unfinished sale on the till. Replace it with {name}?', { name: v.client_name }))) return;
     var t = newTicket();
-    t.visitId = v.id; t.visitArrived = v.arrived; t.client = v.client_name; t.note = v.note || '';
+    t.visitId = v.id; t.visitArrived = v.arrived; t.client = v.client_name; t.note = v.note || ''; t.source = v.source || '';
     if (v.staff_id && S.staff.some(function (u) { return u.id === v.staff_id; })) t.staffId = v.staff_id;
     v.services.forEach(function (i) {
       var s = i.serviceId && S.services.find(function (x) { return x.id === i.serviceId; });
@@ -561,7 +572,7 @@
   // Keep the till's changes on the client's card and go back to the list
   function saveVisitAndBack() {
     var t = S.ticket, b = $('#vback'); busy(b, true);
-    api('PATCH', '/api/visits', { id: t.visitId, clientName: t.client || 'Client', staffId: t.staffId, note: t.note,
+    api('PATCH', '/api/visits', { id: t.visitId, clientName: t.client || 'Client', staffId: t.staffId, note: t.note, source: t.source,
       services: t.items.map(function (i) { var o = { qty: i.qty, price_pence: i.price }; if (i.serviceId) o.serviceId = i.serviceId; else o.name = i.name; return o; }) })
       .then(function () { toast(T('Saved for {name}', { name: t.client || T('Client') })); S.ticket = null; S.view = 'visits'; renderApp(); })
       .catch(function (er) { busy(b, false); $('#err').textContent = er.message; });
@@ -655,6 +666,7 @@
         '<div class="stat"><div class="k">' + T('Voided') + '</div><div class="v">' + s.voided.n + '</div></div></div>' +
         '<div class="grid2">' +
         table(T('By staff member'), '<th>' + T('Name') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Takings') + '</th><th class="n">' + T('Tips') + '</th>', s.byStaff.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td class="n">' + r.sales + '</td><td class="n">' + money(r.takings) + '</td><td class="n">' + money(r.tips) + '</td></tr>'; })) +
+        table(T('How clients found us'), '<th>' + T('Source') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Takings') + '</th>', (s.bySource || []).map(function (r) { return '<tr><td>' + sourceName(r.source) + '</td><td class="n">' + r.sales + '</td><td class="n">' + money(r.takings) + '</td></tr>'; })) +
         table(T('By payment'), '<th>' + T('Method') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Total') + '</th>', s.byMethod.map(function (r) { return '<tr><td>' + methodName(r.method) + '</td><td class="n">' + r.sales + '</td><td class="n">' + money(r.total) + '</td></tr>'; })) +
         table(T('By category') + small(T('(before discounts)')), '<th>' + T('Category') + '</th><th class="n">' + T('Items') + '</th><th class="n">' + T('Revenue') + '</th>', s.byCategory.map(function (r) { return '<tr><td>' + esc(T(r.category)) + '</td><td class="n">' + r.qty + '</td><td class="n">' + money(r.revenue) + '</td></tr>'; })) +
         table(T('By day'), '<th>' + T('Day') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Total') + '</th>', s.byDay.slice().reverse().map(function (r) { return '<tr><td>' + niceDate(r.date) + '<div class="bar"><i style="width:' + (r.total / dx * 100) + '%"></i></div></td><td class="n">' + r.sales + '</td><td class="n">' + money(r.total) + '</td></tr>'; })) +
