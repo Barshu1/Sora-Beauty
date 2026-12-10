@@ -33,15 +33,35 @@
             '<p>Follow us on Instagram at <span class="ig-handle">@sorasoraldn</span>, then show us at your appointment to enjoy 10% off your first visit.</p>'+
             '<a class="btn solid" href="https://www.instagram.com/sorasoraldn/" target="_blank" rel="noopener">Follow on Instagram</a>'+
             '<button class="offer-no">No thanks</button>'+
-            '<p class="offer-terms">New customers only. One per person. Show your follow before payment.</p>'+
+            '<p class="offer-terms">New customers only. One per person. Not combined with other offers. Show your follow before payment.</p>'+
           '</div></div>';
         document.body.appendChild(o);
-        var last=document.activeElement;
-        function close(){ o.classList.remove('show'); document.body.classList.remove('offer-open'); setTimeout(function(){o.remove()},600); if(last&&last.focus) last.focus(); }
+        var last=document.activeElement, closed=false;
+        // Keep keyboard focus inside the dialog while it is open; the page behind is inert.
+        var behind=[].filter.call(document.body.children,function(el){ return el!==o && !el.inert; });
+        var onKey=function(e){
+          if(e.key==='Escape'){ close(); return; }
+          if(e.key!=='Tab') return;
+          var f=o.querySelectorAll('a[href],button'); if(!f.length) return;
+          var first=f[0], lastF=f[f.length-1];
+          if(e.shiftKey && document.activeElement===first){ e.preventDefault(); lastF.focus(); }
+          else if(!e.shiftKey && document.activeElement===lastF){ e.preventDefault(); first.focus(); }
+        };
+        function close(){
+          if(closed) return; closed=true;
+          document.removeEventListener('keydown',onKey);
+          behind.forEach(function(el){ el.inert=false; });
+          o.classList.remove('show'); document.body.classList.remove('offer-open');
+          setTimeout(function(){o.remove()},600);
+          if(last&&last.focus&&last!==document.body) last.focus({preventScroll:true});
+        }
         o.addEventListener('click',function(e){ if(e.target===o||e.target.closest('.offer-x')||e.target.closest('.offer-no')) close(); });
         o.querySelector('.btn').addEventListener('click',function(){ setTimeout(close,300); });
-        document.addEventListener('keydown',function k(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',k);} });
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('show'); document.body.classList.add('offer-open'); o.querySelector('.btn').focus({preventScroll:true}); }); });
+        document.addEventListener('keydown',onKey);
+        behind.forEach(function(el){ el.inert=true; });
+        // Show first (visibility switches immediately), then move focus once the dialog is focusable.
+        o.style.visibility='visible';
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('show'); document.body.classList.add('offer-open'); o.querySelector('.btn').focus({preventScroll:true}); o.style.visibility=''; }); });
       }, delay);
     }
   }catch(e){}

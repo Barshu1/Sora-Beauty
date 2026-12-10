@@ -243,5 +243,14 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Privacy policy — Sora Studio": "プライバシーポリシー — Sora Studio",
 "Terms & conditions — Sora Studio": "利用規約 — Sora Studio",
 "<a href=\"privacy.html\">Privacy</a> · <a href=\"terms.html\">Terms</a>": "<a href=\"privacy.html\">プライバシー</a> · <a href=\"terms.html\">利用規約</a>",
-"Staff login": "スタッフログイン"
+"Staff login": "スタッフログイン",
+"Opening soon in Kidbrooke Village": "Kidbrooke Village にまもなくオープン",
+"Our services": "サービス",
+"Manicures &amp; pedicures from £17": "マニキュア・ペディキュア £17〜",
+"Blow-dries from £30 · cuts from £45": "ブロー £30〜 · カット £45〜",
+"Facials from £40": "フェイシャル £40〜",
+"New to Sora? Follow <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\">@sorasoraldn</a> on Instagram and show us at your appointment for 10% off your first visit.": "はじめての方へ。Instagramで <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\">@sorasoraldn</a> をフォローし、ご来店時にご提示いただくと初回10%オフになります。",
+"New customers only. One per person. Not combined with other offers.": "新規のお客様限定。お一人様1回限り。他の特典との併用不可。",
+"New customers only. One per person. Not combined with other offers. Show your follow before payment.": "新規のお客様限定。お一人様1回限り。他の特典との併用不可。お会計前にフォロー画面をご提示ください。",
+"To be confirmed before we open.": "オープン前に確定いたします。"
 };
