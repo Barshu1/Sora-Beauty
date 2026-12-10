@@ -243,5 +243,14 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Privacy policy — Sora Studio": "隐私政策 — Sora Studio",
 "Terms & conditions — Sora Studio": "条款与条件 — Sora Studio",
 "<a href=\"privacy.html\">Privacy</a> · <a href=\"terms.html\">Terms</a>": "<a href=\"privacy.html\">隐私政策</a> · <a href=\"terms.html\">条款</a>",
-"Staff login": "员工登录"
+"Staff login": "员工登录",
+"Opening soon in Kidbrooke Village": "即将在 Kidbrooke Village 开业",
+"Our services": "我们的服务",
+"Manicures &amp; pedicures from £17": "手部与足部护理 £17 起",
+"Blow-dries from £30 · cuts from £45": "吹造型 £30 起 · 剪发 £45 起",
+"Facials from £40": "面部护理 £40 起",
+"New to Sora? Follow <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\">@sorasoraldn</a> on Instagram and show us at your appointment for 10% off your first visit.": "初次光临？在 Instagram 关注 <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\">@sorasoraldn</a>，到店时出示即可享受首次到店 9 折优惠。",
+"New customers only. One per person. Not combined with other offers.": "仅限新顾客，每人限用一次，不与其他优惠同享。",
+"New customers only. One per person. Not combined with other offers. Show your follow before payment.": "仅限新顾客，每人限用一次，不与其他优惠同享。请在付款前出示关注页面。",
+"To be confirmed before we open.": "开业前确认。"
 };
