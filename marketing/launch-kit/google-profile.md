@@ -10,7 +10,7 @@
 | Primary category | Nail salon |
 | Additional categories | Hair salon · Facial spa · Beauty salon |
 | Address | 3 Pegler Square, Kidbrooke, London SE3 9GR |
-| Hours | Mon closed · Tue–Sat 10:00–19:00 · Sun 10:00–17:00 **[CONFIRM]** |
+| Hours | Mon closed · Tue–Sat 10:00–19:00 · Sun 11:00–19:00 |
 | Phone | None yet — leave blank and add one when the studio has a number. Email: hello@sorasora.co.uk |
 | Website | https://sorasora.co.uk |
 | Booking link | **[CONFIRM — "Book online" on the website isn't linked to a booking system yet]** |
@@ -107,7 +107,7 @@ Each with one real photo from the shot list. Button type in brackets.
 > Sora Studio opens on [DATE] at 3 Pegler Square, Kidbrooke Village. A calm studio for nails, hair and facials, with complimentary coffee, tea, drinks and snacks at every visit. Booking opens [BOOKING OPEN DATE — CONFIRM].
 
 **2. Now open** (opening day, button: *Book* → booking link [CONFIRM])
-> We're open. Nails, hair and facials, finished slowly, in the heart of Kidbrooke Village. Tuesday to Saturday 10:00–19:00, Sunday 10:00–17:00 [CONFIRM]. Coffee's on us.
+> We're open. Nails, hair and facials, finished slowly, in the heart of Kidbrooke Village. Tuesday to Saturday 10:00–19:00, Sunday 11:00–19:00. Coffee's on us.
 
 **3. Welcome offer** (opening week, post type: *Offer*, button: *Book*)
 > Title: 10% off your first visit

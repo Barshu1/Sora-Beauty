@@ -20,7 +20,7 @@ drinks tray. TikTok: the Reel below.
 >
 > Follow @sorasoraldn and show it at your first appointment for 10% off. (New clients, one per person.)
 >
-> Book at sorasora.co.uk. Tue–Sat 10:00–19:00 · Sun 10:00–17:00 [CONFIRM]
+> Book at sorasora.co.uk. Tue–Sat 10:00–19:00 · Sun 11:00–19:00
 
 **Hashtags:** #NowOpen #KidbrookeVillage #SE3 #Blackheath #Greenwich #LondonNails #BIAB #NewSalon #SoutheastLondon
 

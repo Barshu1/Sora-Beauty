@@ -285,5 +285,5 @@ someone turning the sign / placing fresh flowers. Very short (8–10 s).
 
 ## Copywriter — notes
 - Prices above are copied from nails.html, hair.html and facial.html as of 10 Dec 2026. Recheck before posting.
-- Hours from contact.html: Tue–Sat 10:00–19:00, Sun 10:00–17:00, Mon closed **[CONFIRM]**.
+- Hours from contact.html: Tue–Sat 10:00–19:00, Sun 11:00–19:00, Mon closed (confirmed).
 - The welcome offer comes from the playbook, not the website. **[CONFIRM]** it should also appear on the website/terms before we promote it.

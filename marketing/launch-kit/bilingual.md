@@ -93,14 +93,14 @@ The five most important posts: (1) D-21 "Something calm is coming", (2) D-13 nai
 > Sora Studio 现已在 3 Pegler Square, Kidbrooke Village 欢迎您的光临。
 > 美甲、美发与面部护理，从容细致；每次到店均免费提供咖啡、茶、饮品与小点心。
 > 预约请访问 sorasora.co.uk。
-> 营业时间：周二至周六 10:00–19:00，周日 10:00–17:00，周一休息 [CONFIRM]
+> 营业时间：周二至周六 10:00–19:00，周日 11:00–19:00，周一休息
 
 **Tiếng Việt**
 > Chúng tôi đã khai trương. ☁️
 > Sora Studio hân hạnh đón bạn tại 3 Pegler Square, Kidbrooke Village.
 > Móng, tóc và chăm sóc da mặt — làm chậm rãi, chu đáo, kèm cà phê, trà và đồ ăn nhẹ miễn phí.
 > Đặt lịch tại sorasora.co.uk.
-> Giờ mở cửa: Thứ Ba – Thứ Bảy 10:00–19:00, Chủ Nhật 10:00–17:00, nghỉ Thứ Hai [CONFIRM]
+> Giờ mở cửa: Thứ Ba – Thứ Bảy 10:00–19:00, Chủ Nhật 11:00–19:00, nghỉ Thứ Hai
 
 ---
 
