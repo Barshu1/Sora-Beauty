@@ -167,7 +167,7 @@
   var nl=document.getElementById('nl');
   if(nl) nl.onsubmit=function(e){
     e.preventDefault(); e.target.reset();
-    document.getElementById('thanks').textContent='Thank you — you’re on the list.';
+    document.getElementById('thanks').textContent='Thank you, you’re on the list.';
   };
 
   // Mobile menu (full-screen)
