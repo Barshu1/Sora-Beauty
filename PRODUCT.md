@@ -23,7 +23,7 @@ Static HTML pages (index, nails, hair, facial, about, contact, privacy, terms) s
 ## Capabilities and Constraints
 - Languages: every page must keep working in English, Japanese and Chinese (`assets/i18n/ja.js`, `assets/i18n/zh.js`). A language and light/dark theme choice persist in localStorage.
 - Booking system: **undecided.** `BOOKING_URL` in `assets/site.js` is empty, so every Book button falls back to the contact page. A Fresha link is stubbed but not confirmed. Do not invent a booking provider.
-- Contact details: `contact.html` still shows placeholder phone `020 0000 0000` and email `hello@sorastudio.example`. Real details are not yet provided; do not invent them.
+- Contact details: email is `hello@sorasora.co.uk`. There is no phone number yet, so the site shows none; do not invent one.
 - Newsletter ("Join the Sora circle") is demo-only and saves nothing. No email provider is chosen.
 - Welcome offer: 10% off the first visit for new clients who follow on Instagram and show it at the appointment (one per person, not combined with other offers). Currently it only appears in a one-time popup.
 - Membership: "coming soon" (priority booking, member pricing, birthday treat, early access). No details or prices until the owner confirms them.
