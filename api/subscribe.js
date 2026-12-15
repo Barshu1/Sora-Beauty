@@ -4,7 +4,8 @@ import { handler, readBody, query, str, HttpError } from './_lib/http.js';
 import { requireUser, clientIp } from './_lib/auth.js';
 import { q } from './_lib/db.js';
 
-// Also add the sign-up to Brevo when BREVO_API_KEY is set in Vercel (optional BREVO_LIST_ID).
+// Also add the sign-up to Brevo when BREVO_API_KEY is set in Vercel (optional BREVO_LIST_ID),
+// then send the welcome email if BREVO_WELCOME_TEMPLATE_ID is set.
 // The sign-up is always saved here first, so a Brevo problem never loses anyone.
 async function addToBrevo(email) {
   const key = process.env.BREVO_API_KEY;
@@ -20,9 +21,28 @@ async function addToBrevo(email) {
       }),
       signal: AbortSignal.timeout(5000)
     });
-    if (!r.ok) console.error('Brevo sign-up failed', r.status, (await r.text()).slice(0, 300));
+    if (!r.ok) { console.error('Brevo sign-up failed', r.status, (await r.text()).slice(0, 300)); return; }
   } catch (e) {
     console.error('Brevo sign-up failed', e.message);
+    return;
+  }
+  await sendWelcome(key, email);
+}
+
+// The welcome email: a Brevo template, sent once to each new sign-up (BREVO_WELCOME_TEMPLATE_ID).
+async function sendWelcome(key, email) {
+  const templateId = parseInt(String(process.env.BREVO_WELCOME_TEMPLATE_ID || '').replace(/\D/g, ''), 10);
+  if (!(templateId > 0)) return;
+  try {
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ templateId, to: [{ email }], tags: ['welcome'] }),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!r.ok) console.error('Brevo welcome email failed', r.status, (await r.text()).slice(0, 300));
+  } catch (e) {
+    console.error('Brevo welcome email failed', e.message);
   }
 }
 

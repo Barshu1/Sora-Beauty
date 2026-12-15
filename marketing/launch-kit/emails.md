@@ -1,7 +1,7 @@
 # Sora Studio: emails for Brevo
 
 **Status: DRAFT, waiting for approval. Nothing here is sent.**
-Replace `[DATE]` with the opening date. **[CONFIRM]** marks anything that needs the owner's yes.
+Opening date: **Friday 26 February 2027**. The finished HTML for Brevo is in `marketing/emails/` (edit `build.py`, then run it).
 
 Sender for both: **Sora Studio <hello@sorasora.co.uk>**. List: **Sora website**.
 Brevo adds the unsubscribe link and the studio address in the footer automatically; keep them.
@@ -53,8 +53,8 @@ Send in Brevo: **Campaigns → Create campaign → Email**, recipients "Sora web
 Best time: a Tuesday or Wednesday morning, around 9:30.
 Brevo's free plan sends 300 emails a day; if the list is bigger, Brevo spreads it over the next days.
 
-**Subject:** We open on [DATE] ☁️
-**Preview text:** First-week appointments are open to the Sora circle first.
+**Subject:** We open on Friday 26 February ☁️
+**Preview text:** Sora Studio opens in Kidbrooke Village. You're hearing it first.
 
 **Photo:** the finished studio in morning light (from the opening shoot, see shot-list.md).
 
@@ -62,11 +62,9 @@ Brevo's free plan sends 300 emails a day; if the list is bigger, Brevo spreads i
 >
 > The doors are almost open.
 >
-> **Sora Studio opens on [DATE]** at 3 Pegler Square, Kidbrooke Village.
+> **Sora Studio opens on Friday 26 February** at 3 Pegler Square, Kidbrooke Village.
 >
-> You signed up to hear first, so you get first pick. Opening-week appointments are open to the
-> Sora circle now, before we tell anyone else. **[CONFIRM: is there an early-booking window, and how
-> long? e.g. "until [DATE] at 6pm"]**
+> You signed up to hear first, so you're hearing it first.
 >
 > **What we do**
 > Nails: manicures, pedicures, gel, BIAB, extensions and hand-painted nail art. From £17.
