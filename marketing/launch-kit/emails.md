@@ -3,7 +3,7 @@
 **Status: DRAFT, waiting for approval. Nothing here is sent.**
 Opening date: **Friday 26 February 2027**. The finished HTML for Brevo is in `marketing/emails/` (edit `build.py`, then run it).
 
-Sender for both: **Sora Studio <hello@sorasora.co.uk>**. List: **Sora website**.
+Sender for both: **Sora Studio <info@sorasora.co.uk>**. List: **Sora website**.
 Brevo adds the unsubscribe link and the studio address in the footer automatically; keep them.
 
 Design: Brevo's drag-and-drop editor, one column, cream background (#F5F2EA), dark brown text

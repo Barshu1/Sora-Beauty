@@ -189,7 +189,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Book online or send us a message and we’ll find a time that works for you.": "在线预约或给我们留言，我们会为您安排合适的时间。",
 "Choose your service and time online, or get in touch and we’ll book you in.": "在线选择服务和时间，或联系我们为您预约。",
 "Book online": "在线预约",
-"Email: <a href=\"mailto:hello@sorasora.co.uk\">hello@sorasora.co.uk</a><br>Instagram: <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>": "邮箱：<a href=\"mailto:hello@sorasora.co.uk\">hello@sorasora.co.uk</a><br>Instagram：<a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>",
+"Email: <a href=\"mailto:info@sorasora.co.uk\">info@sorasora.co.uk</a><br>Instagram: <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>": "邮箱：<a href=\"mailto:info@sorasora.co.uk\">info@sorasora.co.uk</a><br>Instagram：<a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>",
 "Monday": "周一",
 "Closed": "休息",
 "Tuesday": "周二",

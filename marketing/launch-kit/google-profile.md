@@ -11,7 +11,7 @@
 | Additional categories | Hair salon · Facial spa · Beauty salon |
 | Address | 3 Pegler Square, Kidbrooke, London SE3 9GR |
 | Hours | Mon closed · Tue–Sat 10:00–19:00 · Sun 11:00–19:00 |
-| Phone | None yet — leave blank and add one when the studio has a number. Email: hello@sorasora.co.uk |
+| Phone | None yet — leave blank and add one when the studio has a number. Email: info@sorasora.co.uk |
 | Website | https://sorasora.co.uk |
 | Booking link | **[CONFIRM — "Book online" on the website isn't linked to a booking system yet]** |
 | Opening date | [DATE] — set it in the profile's "opening date" field so Google shows "Opening soon" beforehand |

@@ -189,7 +189,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Book online or send us a message and we’ll find a time that works for you.": "オンラインまたはメッセージでご予約いただけます。ご都合のよい時間をお探しします。",
 "Choose your service and time online, or get in touch and we’ll book you in.": "オンラインでメニューと時間をお選びいただくか、お問い合わせいただければご予約をお取りします。",
 "Book online": "オンライン予約",
-"Email: <a href=\"mailto:hello@sorasora.co.uk\">hello@sorasora.co.uk</a><br>Instagram: <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>": "メール：<a href=\"mailto:hello@sorasora.co.uk\">hello@sorasora.co.uk</a><br>Instagram：<a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>",
+"Email: <a href=\"mailto:info@sorasora.co.uk\">info@sorasora.co.uk</a><br>Instagram: <a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>": "メール：<a href=\"mailto:info@sorasora.co.uk\">info@sorasora.co.uk</a><br>Instagram：<a href=\"https://www.instagram.com/sorasoraldn/\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline\">@sorasoraldn</a>",
 "Monday": "月曜日",
 "Closed": "定休日",
 "Tuesday": "火曜日",

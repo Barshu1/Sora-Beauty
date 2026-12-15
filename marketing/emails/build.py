@@ -39,7 +39,7 @@ def page(title, preheader, img, inner, footer_note, unsubscribe):
 </td></tr>
 <tr><td style="padding:26px 44px 34px;border-top:1px solid {LINE};background:{CREAM};">
   <p style="margin:0 0 8px;font-family:{SANS};font-size:12px;line-height:1.7;color:#8a7a6e;">Sora Studio · 3 Pegler Square, Kidbrooke, London SE3 9GR<br>
-  <a href="mailto:hello@sorasora.co.uk" style="color:#8a7a6e;">hello@sorasora.co.uk</a> · <a href="https://www.instagram.com/sorasoraldn/" style="color:#8a7a6e;">Instagram</a> · <a href="{SITE}/" style="color:#8a7a6e;">sorasora.co.uk</a></p>
+  <a href="mailto:info@sorasora.co.uk" style="color:#8a7a6e;">info@sorasora.co.uk</a> · <a href="https://www.instagram.com/sorasoraldn/" style="color:#8a7a6e;">Instagram</a> · <a href="{SITE}/" style="color:#8a7a6e;">sorasora.co.uk</a></p>
   <p style="margin:0;font-family:{SANS};font-size:11px;line-height:1.7;color:#9c8d81;">{footer_note} {unsubscribe}</p>
 </td></tr>
 </table></td></tr></table></body></html>
@@ -59,7 +59,7 @@ welcome = page(
   + button('Follow us on Instagram', 'https://www.instagram.com/sorasoraldn/')
   + p(f'Speak soon,<br><span style="font-family:{SERIF};font-size:20px;color:{INK};">Sora Studio</span>', 'margin-top:18px;'),
   'You’re receiving this because you joined the Sora circle at sorasora.co.uk.',
-  'Don’t want our emails? <a href="mailto:hello@sorasora.co.uk?subject=Unsubscribe" style="color:#9c8d81;">Reply to unsubscribe</a>.')
+  'Don’t want our emails? <a href="mailto:info@sorasora.co.uk?subject=Unsubscribe" style="color:#9c8d81;">Reply to unsubscribe</a>.')
 
 opening = page(
   'We open on Friday 26 February', 'Sora Studio opens in Kidbrooke Village. You’re hearing it first.',
