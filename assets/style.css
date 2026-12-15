@@ -286,10 +286,6 @@
   .section-head.center .eyebrow::before{display:none}
 
   /* Marquee */
-  .svc-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 20px;margin-top:110px;background:var(--cream)}
-  .svc-strip p{margin:0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px 40px}
-  .svc-strip span{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.6rem,3.2vw,2.6rem);color:var(--brand);white-space:nowrap}
-  .svc-strip i{font-style:normal;color:var(--gold);font-size:.9rem}
 
   /* Service rows: hover highlight */
   .svc{transition:padding .5s var(--ease),background .5s}
@@ -350,7 +346,7 @@
     .hero .ctas .btn{text-align:center}
     .pillars{margin-top:-56px}
     .pillar{padding:30px 24px}.pillar .thumb{margin:-30px -24px 22px}
-    .svc-strip{margin-top:84px;padding:22px 12px}.svc-strip p{gap:8px 14px;flex-wrap:nowrap}.svc-strip span{font-size:clamp(1.15rem,5.6vw,1.6rem)}.svc-strip i{font-size:.7rem}
+
     .intro-strip{padding:70px 0}
     .menu-intro h1{font-size:2.8rem;margin:10px 0 14px}
     /* Tabs scroll sideways in one row */
