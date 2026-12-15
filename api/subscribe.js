@@ -4,6 +4,28 @@ import { handler, readBody, query, str, HttpError } from './_lib/http.js';
 import { requireUser, clientIp } from './_lib/auth.js';
 import { q } from './_lib/db.js';
 
+// Also add the sign-up to Brevo when BREVO_API_KEY is set in Vercel (optional BREVO_LIST_ID).
+// The sign-up is always saved here first, so a Brevo problem never loses anyone.
+async function addToBrevo(email) {
+  const key = process.env.BREVO_API_KEY;
+  if (!key) return;
+  const listId = parseInt(process.env.BREVO_LIST_ID, 10);
+  try {
+    const r = await fetch('https://api.brevo.com/v3/contacts', {
+      method: 'POST',
+      headers: { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        email, updateEnabled: true,
+        ...(listId > 0 ? { listIds: [listId] } : {})
+      }),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!r.ok) console.error('Brevo sign-up failed', r.status, (await r.text()).slice(0, 300));
+  } catch (e) {
+    console.error('Brevo sign-up failed', e.message);
+  }
+}
+
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 const csvCell = v => {
   let t = String(v ?? '');
@@ -22,10 +44,11 @@ export default handler({
     if (rows[0].n >= 10) throw new HttpError(429, 'Too many tries. Please try again later.');
     await q('INSERT INTO login_attempts (k) VALUES ($1)', [k]);
     const lang = ['en', 'zh', 'ja'].includes(b.lang) ? b.lang : 'en';
-    await q(
+    const ins = await q(
       'INSERT INTO subscribers (email, lang, page) VALUES ($1, $2, $3) ON CONFLICT (lower(email)) DO NOTHING',
       [email, lang, str(b.page, 60)]
     );
+    if (ins.rowCount) await addToBrevo(email);
     return { ok: true };
   },
   async GET(req, res) {
