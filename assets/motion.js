@@ -44,21 +44,6 @@
           scrollTrigger: { trigger: card.closest('section'), start: 'top 85%', end: 'bottom 30%', scrub: 0.6 } });
     });
 
-    // Service marquee: endless loop that speeds up, and flips direction, with your scroll
-    gsap.utils.toArray('.marquee .track').forEach(function(track){
-      var loop = gsap.to(track, { xPercent: -50, ease: 'none', duration: 46, repeat: -1 });
-      var dir = 1;
-      ScrollTrigger.create({
-        trigger: track.closest('.marquee'), start: 'top bottom', end: 'bottom top',
-        onUpdate: function(self){
-          if (self.direction !== dir) dir = self.direction;
-          var boost = 1 + Math.min(Math.abs(self.getVelocity()) / 220, 6);
-          gsap.to(loop, { timeScale: dir * boost, duration: 0.25, overwrite: true });
-          gsap.to(loop, { timeScale: dir, duration: 1.2, delay: 0.25, ease: 'power2.out' });
-        }
-      });
-    });
-
     // Gallery: photos settle in with a soft stagger as each row arrives
     var items = gsap.utils.toArray('.g-item');
     if (items.length) {
