@@ -3,8 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sora Studio | Nails, Hair &amp; Facials</title>
-<meta name="description" content="Sora Studio: a calm space for nails, hair and facials.">
+<title>Sora Studio | Nails, Hair &amp; Facials in Kidbrooke, London</title>
+<meta name="description" content="A calm beauty studio in Kidbrooke Village, London SE3, for manicures, pedicures, BIAB, nail art, hair and facials. Complimentary drinks with every visit.">
+<link rel="canonical" href="https://sorasora.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sora Studio">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://sorasora.co.uk/">
+<meta property="og:title" content="Sora Studio | Nails, Hair &amp; Facials in Kidbrooke, London">
+<meta property="og:description" content="A calm beauty studio in Kidbrooke Village, London SE3, for manicures, pedicures, BIAB, nail art, hair and facials. Complimentary drinks with every visit.">
+<meta property="og:image" content="https://sorasora.co.uk/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inside Sora Studio, with the Sora logo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "@id": "https://sorasora.co.uk/#studio", "name": "Sora Studio", "alternateName": "Sora Beauty", "description": "A calm studio for nails, hair and facials in Kidbrooke Village, London.", "url": "https://sorasora.co.uk/", "image": "https://sorasora.co.uk/assets/og.jpg", "logo": "https://sorasora.co.uk/assets/logo-mark.png", "email": "hello@sorasora.co.uk", "priceRange": "££", "address": {"@type": "PostalAddress", "streetAddress": "3 Pegler Square", "addressLocality": "Kidbrooke, London", "postalCode": "SE3 9GR", "addressCountry": "GB"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "19:00"}], "sameAs": ["https://www.instagram.com/sorasoraldn/"]}</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
@@ -52,6 +65,7 @@
       <a href="contact.html" class="btn solid" data-book>Book an appointment</a>
       <a href="#services" class="btn">View services</a>
     </div>
+    <p class="hero-note h-fade" style="--d:1.15s">Opening soon in Kidbrooke Village. <a href="#newsletter">Join the list for first access →</a></p>
   </div>
   <a href="#services" class="scroll-cue h-fade" style="--d:1.4s" aria-label="Scroll to services"><span></span></a>
 </section>
@@ -90,7 +104,20 @@
       <p>Every visit comes with complimentary coffee, tea, drinks and snacks. Just ask.</p>
       <a href="about.html" class="btn">Our story</a>
     </div>
-    <div class="jp reveal">そら</div>
+    <a href="nails.html#gallery" class="work reveal">
+      <img src="assets/gallery/nails-1-640.jpg" alt="Soft pink almond nails with hand-painted blossoms and gold detail" width="640" height="640" loading="lazy"><img src="assets/gallery/nails-5-640.jpg" alt="Sheer pink almond nails with sculpted flowers and chrome tips" width="640" height="640" loading="lazy"><img src="assets/gallery/nails-3-640.jpg" alt="Blue almond nails painted with waves and koi" width="640" height="640" loading="lazy"><img src="assets/gallery/nails-6-640.jpg" alt="Purple cat-eye almond nails with a stained-glass design" width="640" height="640" loading="lazy">
+      <span class="work-cap">See more from our nail gallery →</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <p class="eyebrow">Ready when you are</p>
+    <h2>Book your appointment</h2>
+    <p class="welcome">New to Sora? Follow <a href="https://www.instagram.com/sorasoraldn/" target="_blank" rel="noopener">@sorasoraldn</a> on Instagram and show us at your appointment for 10% off your first visit.</p>
+    <p class="welcome-terms">New customers only. One per person. Not combined with other offers.</p>
+    <div class="ctas"><a href="contact.html" class="btn solid" data-book>Book now</a><a href="contact.html" class="btn">Opening hours &amp; location</a></div>
   </div>
 </section>
 
@@ -118,27 +145,19 @@
   </div>
 </section>
 
-<section class="cta-band">
-  <div class="wrap">
-    <p class="eyebrow">Ready when you are</p>
-    <h2>Book your appointment</h2>
-    <p class="welcome">New to Sora? Follow <a href="https://www.instagram.com/sorasoraldn/" target="_blank" rel="noopener">@sorasoraldn</a> on Instagram and show us at your appointment for 10% off your first visit.</p>
-    <p class="welcome-terms">New customers only. One per person. Not combined with other offers.</p>
-    <div class="ctas"><a href="contact.html" class="btn solid" data-book>Book now</a><a href="contact.html" class="btn">Opening hours &amp; location</a></div>
-  </div>
-</section>
-
-<section class="newsletter">
+<section class="newsletter" id="newsletter">
   <div class="wrap">
     <img src="assets/logo-mark-light.png" alt="" style="height:56px;margin:0 auto 22px">
     <p class="eyebrow">Join the Sora circle</p>
     <h2>A little light in your inbox</h2>
-    <p>New services, seasonal nail collections and openings in the diary.</p>
+    <p>Be the first to hear when we open, with first-week appointments, new services and seasonal nail collections.</p>
     <form id="nl">
-      <input type="email" placeholder="Your email address" required aria-label="Email address">
+      <input type="email" name="email" placeholder="Your email address" required aria-label="Email address" autocomplete="email">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Subscribe →</button>
     </form>
-    <div class="thanks" id="thanks"></div>
+    <div class="thanks" id="thanks" role="status" aria-live="polite"></div>
+    <p class="nl-small">No spam. Unsubscribe any time. See our <a href="privacy.html">privacy notice</a>.</p>
   </div>
 </section>
 

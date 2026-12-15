@@ -672,7 +672,17 @@
         table(T('By day'), '<th>' + T('Day') + '</th><th class="n">' + T('Sales') + '</th><th class="n">' + T('Total') + '</th>', s.byDay.slice().reverse().map(function (r) { return '<tr><td>' + niceDate(r.date) + '<div class="bar"><i style="width:' + (r.total / dx * 100) + '%"></i></div></td><td class="n">' + r.sales + '</td><td class="n">' + money(r.total) + '</td></tr>'; })) +
         '</div><div style="margin-top:18px">' +
         table(T('Services') + small(T('(before discounts)')), '<th>' + T('Service') + '</th><th class="hide-sm">' + T('Category') + '</th><th class="n">' + T('Qty') + '</th><th class="n">' + T('Revenue') + '</th>', s.byService.map(function (r) { return '<tr><td>' + esc(r.name) + '<div class="bar"><i style="width:' + (r.revenue / mx * 100) + '%"></i></div></td><td class="hide-sm">' + esc(T(r.category)) + '</td><td class="n">' + r.qty + '</td><td class="n">' + money(r.revenue) + '</td></tr>'; })) +
-        '</div>');
+        '</div><div class="card" id="ml" style="margin-top:18px"><h3>' + T('Website mailing list') + '</h3><p class="muted">' + T('Loading…') + '</p></div>');
+      api('GET', '/api/subscribe').then(function (m) {
+        var box = $('#ml'); if (!box) return;
+        box.innerHTML = '<h3>' + T('Website mailing list') + '</h3>' +
+          '<p class="muted" style="margin:0 0 14px">' + T('People who signed up on the website to hear about opening news and offers.') + '</p>' +
+          '<div class="toolbar"><strong style="font-size:1.4rem;font-family:var(--serif)">' + T('{n} people', { n: m.count }) + '</strong>' +
+          (m.count ? '<a class="btn small solid" href="/api/subscribe?format=csv">' + T('Download list (spreadsheet)') + '</a>' : '') + '</div>' +
+          (m.count ? '<table class="t" style="margin-top:14px"><thead><tr><th>' + T('Email') + '</th><th class="n">' + T('Joined') + '</th></tr></thead><tbody>' +
+            m.subscribers.slice(0, 10).map(function (r) { return '<tr><td>' + esc(r.email) + '</td><td class="n">' + esc(r.joined) + '</td></tr>'; }).join('') + '</tbody></table>' +
+            (m.count > 10 ? '<p class="muted" style="margin-top:8px">' + T('Showing the 10 newest. Download the list to see everyone.') + '</p>' : '') : '');
+      }).catch(function () { var box = $('#ml'); if (box) box.querySelector('p').textContent = T('Couldn’t load the mailing list.'); });
       $$('[data-f]').forEach(function (b) { b.addEventListener('click', function () { S.reportFrom = b.dataset.f; S.reportTo = b.dataset.t; viewReports(); }); });
       $('#go').addEventListener('click', function () { var f = $('#rf').value, t = $('#rt').value; if (f && t) { S.reportFrom = f; S.reportTo = t < f ? f : t; viewReports(); } });
     }).catch(failed);

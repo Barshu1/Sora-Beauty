@@ -1,0 +1,48 @@
+// POST /api/subscribe   public: join the website mailing list
+// GET  /api/subscribe   owner only: the list (add ?format=csv to download)
+import { handler, readBody, query, str, HttpError } from './_lib/http.js';
+import { requireUser, clientIp } from './_lib/auth.js';
+import { q } from './_lib/db.js';
+
+const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
+const csvCell = v => {
+  let t = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;        // stop spreadsheets running it as a formula
+  return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+};
+
+export default handler({
+  async POST(req) {
+    const b = await readBody(req);
+    if (str(b.website)) return { ok: true };        // hidden field: only bots fill it in
+    const email = str(b.email, 254).toLowerCase();
+    if (!EMAIL.test(email)) throw new HttpError(400, 'Please enter a valid email address.');
+    const k = 's:' + clientIp(req);
+    const { rows } = await q("SELECT count(*)::int AS n FROM login_attempts WHERE k = $1 AND at > now() - interval '1 hour'", [k]);
+    if (rows[0].n >= 10) throw new HttpError(429, 'Too many tries. Please try again later.');
+    await q('INSERT INTO login_attempts (k) VALUES ($1)', [k]);
+    const lang = ['en', 'zh', 'ja'].includes(b.lang) ? b.lang : 'en';
+    await q(
+      'INSERT INTO subscribers (email, lang, page) VALUES ($1, $2, $3) ON CONFLICT (lower(email)) DO NOTHING',
+      [email, lang, str(b.page, 60)]
+    );
+    return { ok: true };
+  },
+  async GET(req, res) {
+    await requireUser(req, 'owner');
+    const { rows } = await q(
+      "SELECT email, lang, page, to_char(created_at AT TIME ZONE 'Europe/London', 'YYYY-MM-DD HH24:MI') AS joined FROM subscribers ORDER BY created_at DESC"
+    );
+    if (query(req).get('format') === 'csv') {
+      const lines = [['Email', 'Language', 'Signed up on page', 'Joined'].join(',')]
+        .concat(rows.map(r => [r.email, r.lang, r.page, r.joined].map(csvCell).join(',')));
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader('Content-Disposition', 'attachment; filename="sora-mailing-list.csv"');
+      res.setHeader('Cache-Control', 'no-store');
+      res.end('﻿' + lines.join('\r\n') + '\r\n');
+      return;
+    }
+    return { count: rows.length, subscribers: rows };
+  }
+});

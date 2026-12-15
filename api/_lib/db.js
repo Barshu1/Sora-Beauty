@@ -143,11 +143,22 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS login_attempts_k ON login_attempts (k, at);
+
+-- Website mailing list ("Join the Sora circle")
+CREATE TABLE IF NOT EXISTS subscribers (
+  id         serial PRIMARY KEY,
+  email      text NOT NULL,
+  lang       text NOT NULL DEFAULT 'en',
+  page       text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS subscribers_email ON subscribers (lower(email));
 `;
 
 // Is the database already up to date? (Update this check when the schema above changes.)
 const UP_TO_DATE = `
   SELECT to_regclass('public.visits') IS NOT NULL
+     AND to_regclass('public.subscribers') IS NOT NULL
      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'staff_users' AND column_name = 'lang')
      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'sales' AND column_name = 'source')
      AND EXISTS (SELECT 1 FROM services) AS ok`;

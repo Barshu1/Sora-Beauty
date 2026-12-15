@@ -179,6 +179,17 @@
   .intro-strip h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:12px 0 20px}
   .intro-strip p{color:var(--body);margin-bottom:24px;max-width:480px}
   .intro-strip .jp{font-family:serif;font-size:7rem;color:rgba(96,77,65,.12);text-align:center;letter-spacing:.1em}
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--ink)}
+  .work img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s var(--ease),filter .6s var(--ease)}
+  .work:hover img{filter:brightness(1.04)}
+  .work-cap{grid-column:1/-1;margin-top:6px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  .work:hover .work-cap{text-decoration:underline;text-underline-offset:4px}
+  .hero-note{margin:26px auto 0 !important;font-size:.92rem !important;color:#efe4d4 !important;letter-spacing:.02em}
+  .hero-note a{color:#fbf7f0;border-bottom:1px solid rgba(226,201,164,.7);padding-bottom:2px;white-space:nowrap}
+  .hero-note a:hover{border-bottom-color:#fbf7f0}
+  .newsletter .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .nl-small{margin:14px 0 0 !important;font-size:.8rem !important;color:#cdbfb1 !important}
+  .nl-small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   .cta-band{background:var(--sand);text-align:center;padding:80px 0}
   .cta-band h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:10px 0 26px}
   .cta-band .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -186,7 +197,7 @@
   .more-services .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
   .more-services h3{font-size:1.9rem}
   .more-services .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  @media (max-width:960px){.intro-strip .wrap{grid-template-columns:1fr;gap:20px}.intro-strip .jp{display:none}.pillars{margin-top:-40px}}
+  @media (max-width:960px){.intro-strip .wrap{grid-template-columns:1fr;gap:20px}.intro-strip .jp{display:none}.work{margin-top:16px;gap:8px}.pillars{margin-top:-40px}}
   .contact .map-wrap{display:block;margin-top:28px}
   .map{display:block;width:100%;height:460px;border:1px solid var(--line);filter:sepia(.25) saturate(.8)}
 
@@ -245,7 +256,7 @@
   .hero-media{position:absolute;inset:0;overflow:hidden}
   .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);animation:kenburns 16s var(--ease) forwards}
   @keyframes kenburns{to{transform:scale(1.02)}}
-  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,21,17,.55) 0%,rgba(28,21,17,.35) 45%,rgba(28,21,17,.7) 100%)}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,21,17,.42) 0%,rgba(28,21,17,.18) 40%,rgba(28,21,17,.34) 62%,rgba(28,21,17,.68) 100%),radial-gradient(ellipse 60% 50% at 50% 55%,rgba(28,21,17,.32),transparent 75%)}
   .hero.lux .kanji{color:rgba(245,242,234,.14);z-index:1}
   .hero.lux .hero-inner{z-index:2}
   .hero.lux .eyebrow{color:#e6d8c4}
@@ -675,3 +686,8 @@ html[data-theme="dark"] .offer-note h2 em,html[data-theme="dark"] .offer-note .i
 }
 @media (max-width:400px){.nav-book{padding:10px 14px;letter-spacing:.14em}}
 @media (max-width:400px){.logo{gap:8px}.logo .word{letter-spacing:.28em}}
+
+/* Mobile hero: an even shade so the bright skylight in the photo doesn't sit behind the text */
+@media (max-width:700px){
+  .hero-shade{background:linear-gradient(180deg,rgba(28,21,17,.5) 0%,rgba(28,21,17,.5) 55%,rgba(28,21,17,.66) 100%)}
+}

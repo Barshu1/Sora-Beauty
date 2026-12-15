@@ -96,7 +96,8 @@
   // Paste your PoS / online booking link between the quotes when it's ready, e.g.
   // var BOOKING_URL = 'https://www.fresha.com/book-now/sora-studio';
   // Every "Book" button on the site, and the floating Book now button, will then open it.
-  // While it is empty, Book buttons go to the Visit page as before.
+  // While it is empty, Book buttons go to the Visit page, where clients message us on Instagram.
+  // When you add it, also change the Visit page (contact.html) "Message us" card back to "Book online".
   var BOOKING_URL = '';
 
   var bookLink = function(a){
@@ -163,11 +164,22 @@
     });
   });
 
-  // Newsletter (demo only)
+  // Newsletter: saved to the mailing list (staff app → Reports → Website mailing list)
   var nl=document.getElementById('nl');
   if(nl) nl.onsubmit=function(e){
-    e.preventDefault(); e.target.reset();
-    document.getElementById('thanks').textContent='Thank you, you’re on the list.';
+    e.preventDefault();
+    var btn=nl.querySelector('button'), out=document.getElementById('thanks');
+    if(btn.disabled) return;
+    btn.disabled=true;
+    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      email:nl.email.value, website:nl.website.value, lang:document.documentElement.dataset.lang||'en', page:location.pathname
+    })}).then(function(r){
+      if(r.ok){ nl.reset(); out.textContent='Thank you, you’re on the list.'; return; }
+      return r.json().catch(function(){return {};}).then(function(j){
+        out.textContent = r.status===400 ? 'Please enter a valid email address.' : r.status===429 ? 'Too many tries. Please try again later.' : 'Sorry, that didn’t work. Please try again.';
+      });
+    }).catch(function(){ out.textContent='Sorry, that didn’t work. Please try again.'; })
+      .then(function(){ btn.disabled=false; });
   };
 
   // Mobile menu (full-screen)

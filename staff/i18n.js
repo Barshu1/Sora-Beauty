@@ -323,7 +323,14 @@ window.SORA_STAFF_I18N = {
     "Google / Maps": "Google / 地图",
     "Website": "网站",
     "Walked past": "路过看到",
-    "Friend or family": "亲友推荐"
+    "Friend or family": "亲友推荐",
+    "Website mailing list": "网站订阅名单",
+    "People who signed up on the website to hear about opening news and offers.": "在网站上登记、希望收到开业消息和优惠的人。",
+    "{n} people": "{n} 人",
+    "Download list (spreadsheet)": "下载名单（表格）",
+    "Joined": "加入时间",
+    "Showing the 10 newest. Download the list to see everyone.": "显示最新的 10 位。下载名单可查看全部。",
+    "Couldn’t load the mailing list.": "无法加载订阅名单。"
   },
 
   vi: {
@@ -647,6 +654,13 @@ window.SORA_STAFF_I18N = {
     "Google / Maps": "Google / Bản đồ",
     "Website": "Trang web",
     "Walked past": "Đi ngang qua",
-    "Friend or family": "Bạn bè / người thân giới thiệu"
+    "Friend or family": "Bạn bè / người thân giới thiệu",
+    "Website mailing list": "Danh sách đăng ký trên trang web",
+    "People who signed up on the website to hear about opening news and offers.": "Những người đã đăng ký trên trang web để nhận tin khai trương và ưu đãi.",
+    "{n} people": "{n} người",
+    "Download list (spreadsheet)": "Tải danh sách (bảng tính)",
+    "Joined": "Ngày đăng ký",
+    "Showing the 10 newest. Download the list to see everyone.": "Đang hiện 10 người mới nhất. Tải danh sách để xem tất cả.",
+    "Couldn’t load the mailing list.": "Không tải được danh sách đăng ký."
   }
 };
