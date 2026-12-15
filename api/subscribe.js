@@ -9,7 +9,7 @@ import { q } from './_lib/db.js';
 async function addToBrevo(email) {
   const key = process.env.BREVO_API_KEY;
   if (!key) return;
-  const listId = parseInt(process.env.BREVO_LIST_ID, 10);
+  const listId = parseInt(String(process.env.BREVO_LIST_ID || '').replace(/\D/g, ''), 10);
   try {
     const r = await fetch('https://api.brevo.com/v3/contacts', {
       method: 'POST',
