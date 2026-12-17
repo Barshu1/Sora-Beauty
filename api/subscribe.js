@@ -9,7 +9,7 @@ import { q } from './_lib/db.js';
 // The sign-up is always saved here first, so a Brevo problem never loses anyone.
 async function addToBrevo(email) {
   const key = process.env.BREVO_API_KEY;
-  if (!key) return;
+  if (!key) { console.log('Brevo skipped: no BREVO_API_KEY'); return; }
   const listId = parseInt(String(process.env.BREVO_LIST_ID || '').replace(/\D/g, ''), 10);
   try {
     const r = await fetch('https://api.brevo.com/v3/contacts', {
@@ -22,6 +22,7 @@ async function addToBrevo(email) {
       signal: AbortSignal.timeout(5000)
     });
     if (!r.ok) { console.error('Brevo sign-up failed', r.status, (await r.text()).slice(0, 300)); return; }
+    console.log('Brevo contact added', r.status, 'list', listId > 0 ? listId : 'none');
   } catch (e) {
     console.error('Brevo sign-up failed', e.message);
     return;
@@ -32,7 +33,7 @@ async function addToBrevo(email) {
 // The welcome email: a Brevo template, sent once to each new sign-up (BREVO_WELCOME_TEMPLATE_ID).
 async function sendWelcome(key, email) {
   const templateId = parseInt(String(process.env.BREVO_WELCOME_TEMPLATE_ID || '').replace(/\D/g, ''), 10);
-  if (!(templateId > 0)) return;
+  if (!(templateId > 0)) { console.log('Brevo welcome email skipped: no BREVO_WELCOME_TEMPLATE_ID'); return; }
   try {
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -40,7 +41,9 @@ async function sendWelcome(key, email) {
       body: JSON.stringify({ templateId, to: [{ email }], tags: ['welcome'] }),
       signal: AbortSignal.timeout(5000)
     });
-    if (!r.ok) console.error('Brevo welcome email failed', r.status, (await r.text()).slice(0, 300));
+    const text = (await r.text()).slice(0, 300);
+    if (!r.ok) console.error('Brevo welcome email failed', r.status, text);
+    else console.log('Brevo welcome email accepted', r.status, text);
   } catch (e) {
     console.error('Brevo welcome email failed', e.message);
   }
@@ -69,6 +72,7 @@ export default handler({
       [email, lang, str(b.page, 60)]
     );
     if (ins.rowCount) await addToBrevo(email);
+    else console.log('Sign-up: already on the list, nothing sent');
     return { ok: true };
   },
   async GET(req, res) {
