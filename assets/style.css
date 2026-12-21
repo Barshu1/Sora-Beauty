@@ -707,3 +707,29 @@ html[data-theme="dark"] .offer-note h2 em,html[data-theme="dark"] .offer-note .i
 @media (max-width:1180px) and (min-width:961px){.pillars .wrap{grid-template-columns:1fr 1fr}}
 @media (max-width:960px){.pillars .wrap{grid-template-columns:1fr}}
 @media (max-width:1240px) and (min-width:961px){.links{gap:20px;letter-spacing:.12em}}
+
+/* Logo on the left of the navigation bar */
+nav .logo{order:-1}
+@media (min-width:821px){
+  nav{justify-content:flex-start;gap:28px}
+  nav .links{margin-left:auto}
+  nav .nav-right{margin-left:28px}
+}
+@media (min-width:821px) and (max-width:1100px){
+  nav{gap:18px}
+  nav .links{gap:14px;font-size:.7rem;letter-spacing:.08em}
+  nav .nav-right{margin-left:16px}
+}
+@media (max-width:820px){
+  .menu-btn{order:3;margin-right:-10px}
+  nav .nav-right{margin-left:auto;margin-right:4px}
+}
+nav .logo,nav .nav-right{flex-shrink:0}
+.nav-book{white-space:nowrap}
+@media (min-width:821px) and (max-width:1000px){
+  nav{gap:14px}
+  nav .links{gap:12px;font-size:.66rem;letter-spacing:.06em}
+  nav .nav-right{margin-left:12px;gap:8px}
+  .nav-right>.theme-btn{display:none}
+  nav .logo .word{letter-spacing:.24em}
+}
