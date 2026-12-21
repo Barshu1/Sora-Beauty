@@ -456,5 +456,15 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Exclusive prices across nails, hair, facials &amp; lashes": "ネイル・ヘア・フェイシャル・まつげの限定価格",
 "SORA newsletter": "SORAニュースレター",
 "Included": "含まれる",
-"Not included": "含まれない"
+"Not included": "含まれない",
+"A moment to yourself, at SORA.": "SORAで、自分だけのひとときを。",
+"Simple by design": "シンプルな仕組み",
+"Your routine.<br><em>Your credit.</em>": "あなたのルーティン。<br><em>あなたのクレジット。</em>",
+"Choose your plan": "プランを選ぶ",
+"Pay £30 each month for £30 credit, or £360 upfront for £400 credit across 12 months.": "毎月£30で£30分のクレジット、または£360の一括払いで12か月間使える£400分のクレジット。",
+"Book your favourite treatments": "お気に入りの施術を予約",
+"Enjoy your exclusive Privé treatment price. Use your credit towards the cost and pay any extra separately.": "Privé限定の施術価格でお楽しみください。クレジットを料金に充て、差額は別途お支払いいただけます。",
+"Enjoy at your own pace": "自分のペースで",
+"Monthly credit rolls over for one additional billing month, up to £60. Upfront credit is valid for 12 months.": "月額クレジットは翌請求月まで繰り越し可能（上限£60）。一括払いのクレジットは12か月間有効です。",
+"Find my membership": "自分に合うメンバーシップを探す"
 };

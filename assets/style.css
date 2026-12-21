@@ -805,3 +805,19 @@ html[data-theme="dark"] .priv-title em,html[data-theme="dark"] .priv .ck{color:v
   .priv thead th.priv-lead{font-size:.62rem;letter-spacing:.12em}
   .priv th:first-child{width:40%;padding-left:0}
 }
+
+/* Membership: how it works */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,110px);align-items:center;margin-top:clamp(70px,9vw,130px)}
+.how-img{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden}
+.how-img img{width:100%;height:100%;object-fit:cover;display:block}
+.how-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 30px 26px;color:#fff;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.2vw,1.9rem);background:linear-gradient(transparent,rgba(30,24,20,.55))}
+.how-text h2{font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:1.05;margin:10px 0 34px}
+.how-text h2 em{font-style:italic;color:#9a7d52}
+.how-steps{list-style:none;margin:0 0 38px;padding:0;border-top:1px solid var(--line)}
+.how-steps li{padding:24px 0;border-bottom:1px solid var(--line)}
+.how-steps h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:0 0 8px}
+.how-steps p{margin:0;color:var(--body)}
+#tiers{scroll-margin-top:110px}
+html[data-theme="dark"] .how-text h2 em{color:var(--gold)}
+@media (max-width:960px){.how{grid-template-columns:1fr}.how-img{aspect-ratio:4/3}}
+@media (min-width:961px){.how{align-items:stretch}.how-img{aspect-ratio:auto;min-height:560px}}

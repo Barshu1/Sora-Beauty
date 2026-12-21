@@ -456,5 +456,15 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Exclusive prices across nails, hair, facials &amp; lashes": "美甲、美发、面部护理与睫毛专属价",
 "SORA newsletter": "SORA 电子通讯",
 "Included": "包含",
-"Not included": "不包含"
+"Not included": "不包含",
+"A moment to yourself, at SORA.": "在 SORA，享受属于自己的片刻。",
+"Simple by design": "简单，是我们的设计",
+"Your routine.<br><em>Your credit.</em>": "您的日常。<br><em>您的额度。</em>",
+"Choose your plan": "选择您的方案",
+"Pay £30 each month for £30 credit, or £360 upfront for £400 credit across 12 months.": "每月支付 £30 获得 £30 额度，或一次性支付 £360 获得 12 个月内可用的 £400 额度。",
+"Book your favourite treatments": "预约您喜爱的护理",
+"Enjoy your exclusive Privé treatment price. Use your credit towards the cost and pay any extra separately.": "享受 Privé 专属护理价格。额度可抵扣费用，超出部分另行支付。",
+"Enjoy at your own pace": "按您的节奏享受",
+"Monthly credit rolls over for one additional billing month, up to £60. Upfront credit is valid for 12 months.": "月度额度可顺延一个计费月，最高 £60。预付额度有效期为 12 个月。",
+"Find my membership": "找到适合我的会员"
 };
