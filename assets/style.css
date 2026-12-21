@@ -875,3 +875,4 @@ html[data-theme="dark"] .faq-head h2 em,html[data-theme="dark"] .faq-item summar
 .card-stage .m-front .m-brand,.card-stage .m-front .m-tiername{position:relative!important;left:auto;top:auto;bottom:auto}
 .card-stage .m-front .m-tiername{margin-top:10px}
 @media (max-width:480px){.card-stage .m-front{padding:0 22px}}
+.card-stage .m-num{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
