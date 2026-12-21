@@ -870,3 +870,8 @@ html[data-theme="dark"] .faq-head h2 em,html[data-theme="dark"] .faq-item summar
 @media (max-width:480px){.m-logo{right:-24%}.m-brand{left:22px;top:22px;font-size:.66rem}.m-tiername{left:22px;bottom:18px;font-size:1.5rem}.m-back-title{font-size:1rem}.m-num{font-size:1.4rem}}
 @media (prefers-reduced-motion:reduce){.m-logo,.m-face::before{animation:none}.m-flip{transition:none}}
 .card-stage .m-face p{color:#ecdcbe;opacity:1;max-width:none}
+/* Front: brand + tier stacked, vertically centred on the left */
+.card-stage .m-front{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 30px}
+.card-stage .m-front .m-brand,.card-stage .m-front .m-tiername{position:relative!important;left:auto;top:auto;bottom:auto}
+.card-stage .m-front .m-tiername{margin-top:10px}
+@media (max-width:480px){.card-stage .m-front{padding:0 22px}}
