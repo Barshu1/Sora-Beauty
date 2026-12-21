@@ -276,3 +276,16 @@
   });
   window.addEventListener('pageshow',function(e){ if(e.persisted) document.body.classList.remove('leaving'); });
 })();
+
+// Membership card: tap or click to turn it over (front: brand + tier, back: member number)
+(function(){
+  document.querySelectorAll('.card-stage').forEach(function(stage){
+    var flip = stage.querySelector('.m-flip'); if (!flip) return;
+    var x = 0, y = 0;
+    stage.addEventListener('pointerdown', function(e){ x = e.clientX; y = e.clientY; });
+    stage.addEventListener('click', function(e){
+      if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 10) return;
+      flip.classList.toggle('flipped');
+    });
+  });
+})();
