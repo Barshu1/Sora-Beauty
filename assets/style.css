@@ -878,3 +878,9 @@ html[data-theme="dark"] .faq-head h2 em,html[data-theme="dark"] .faq-item summar
 .card-stage .m-front .m-tiername{margin-top:10px}
 @media (max-width:480px){.card-stage .m-front{padding:0 22px}}
 .card-stage .m-num{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+
+/* Comfortable tap targets on phones: invisible hit area, no layout change */
+@media (max-width:600px){
+  .legal-r > span a,.hero-note a{position:relative}
+  .legal-r > span a::after,.hero-note a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+}
