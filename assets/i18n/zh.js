@@ -402,5 +402,17 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Every member benefit, with £40 of extra credit for paying upfront.": "享受全部会员礼遇，预付即多得 £40 额度。",
 "Ask about Upfront": "咨询预付会员",
 "Credit can be used on nail, hair, facial and lash treatments. Member prices can’t be combined with other offers or packages. <a href=\"terms.html#membership\">Membership terms</a>": "护理额度可用于美甲、美发、面部护理与睫毛服务。会员价不可与其他优惠或套餐同时使用。<a href=\"terms.html#membership\">会员条款</a>",
-"Privé prices are for SORA Privé members. <a href=\"index.html#membership\">About membership →</a>": "会员价适用于 SORA Privé 会员。<a href=\"index.html#membership\">了解会员 →</a>"
+"Privé prices are for SORA Privé members. <a href=\"index.html#membership\">About membership →</a>": "会员价适用于 SORA Privé 会员。<a href=\"index.html#membership\">了解会员 →</a>",
+"No treatment credit": "无护理额度",
+"No minimum commitment. Cancel any time.": "无最短期限，可随时取消。",
+"£40 of extra credit for paying upfront.": "预付即多得 £40 额度。",
+"Complimentary birthday gift": "生日礼物",
+"Members welcome pack": "会员入会礼包",
+"Exclusive member prices across nails, hair, facials and lashes": "美甲、美发、面部护理与睫毛均享会员专属价",
+"Members-only offers": "会员专属优惠",
+"Priority access to treatment slots": "优先预约时段",
+"Priority access to new launches": "抢先体验新服务",
+"Newsletter": "电子通讯",
+"Included:": "包含：",
+"Not included:": "不包含："
 };

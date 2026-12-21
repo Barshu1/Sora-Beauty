@@ -402,5 +402,17 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Every member benefit, with £40 of extra credit for paying upfront.": "すべての会員特典つき。前払いでクレジットが£40多くなります。",
 "Ask about Upfront": "Upfrontについて問い合わせる",
 "Credit can be used on nail, hair, facial and lash treatments. Member prices can’t be combined with other offers or packages. <a href=\"terms.html#membership\">Membership terms</a>": "クレジットはネイル・ヘア・フェイシャル・まつげの施術にご利用いただけます。会員価格は他のオファーやパッケージと併用できません。<a href=\"terms.html#membership\">会員規約</a>",
-"Privé prices are for SORA Privé members. <a href=\"index.html#membership\">About membership →</a>": "会員価格はSORA Privéメンバー向けです。<a href=\"index.html#membership\">メンバーシップについて →</a>"
+"Privé prices are for SORA Privé members. <a href=\"index.html#membership\">About membership →</a>": "会員価格はSORA Privéメンバー向けです。<a href=\"index.html#membership\">メンバーシップについて →</a>",
+"No treatment credit": "施術クレジットなし",
+"No minimum commitment. Cancel any time.": "最低契約期間なし。いつでも解約できます。",
+"£40 of extra credit for paying upfront.": "前払いでクレジットが£40多くなります。",
+"Complimentary birthday gift": "バースデーギフト",
+"Members welcome pack": "会員ウェルカムパック",
+"Exclusive member prices across nails, hair, facials and lashes": "ネイル・ヘア・フェイシャル・まつげの会員限定価格",
+"Members-only offers": "会員限定のオファー",
+"Priority access to treatment slots": "予約枠への優先アクセス",
+"Priority access to new launches": "新メニューへの優先アクセス",
+"Newsletter": "ニュースレター",
+"Included:": "含まれる：",
+"Not included:": "含まれない："
 };
