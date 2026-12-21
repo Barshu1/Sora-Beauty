@@ -16,41 +16,6 @@
   }catch(e){}
 
 
-  // Welcome offer note: a small, non-blocking card shown once per browser, after the visitor
-  // has scrolled past the services (or about a screen down on other pages). The offer is
-  // also written into the pages themselves, so dismissing this loses nothing.
-  // Switched off for now: set SHOW_WELCOME_POPUP to true to bring it back.
-  var SHOW_WELCOME_POPUP = false;
-  try{
-    if(SHOW_WELCOME_POPUP && !localStorage.getItem('soraOffer')){
-      var shown=false;
-      var showOffer=function(){
-        if(shown||document.body.classList.contains('menu-open')) return;
-        shown=true; window.removeEventListener('scroll',onScrollOffer);
-        localStorage.setItem('soraOffer','1');
-        var o=document.createElement('aside'); o.className='offer-note'; o.setAttribute('aria-labelledby','offer-title');
-        o.innerHTML='<button class="offer-x" aria-label="Close"></button>'+
-          '<p class="eyebrow">A welcome from Sora</p>'+
-          '<h2 id="offer-title">10% off your <em>first visit</em></h2>'+
-          '<p>Follow us on Instagram at <span class="ig-handle">@sorasoraldn</span>, then show us at your appointment to enjoy 10% off your first visit.</p>'+
-          '<a class="btn solid" href="https://www.instagram.com/sorasoraldn/" target="_blank" rel="noopener">Follow on Instagram</a>'+
-          '<p class="offer-terms">New customers only. One per person. Not combined with other offers. Show your follow before payment.</p>';
-        document.body.appendChild(o);
-        var close=function(){ o.classList.remove('show'); document.body.classList.remove('offer-open'); setTimeout(function(){o.remove()},500); };
-        o.querySelector('.offer-x').addEventListener('click',close);
-        o.querySelector('.btn').addEventListener('click',function(){ setTimeout(close,300); });
-        document.addEventListener('keydown',function k(e){ if(e.key==='Escape'&&o.isConnected){ close(); document.removeEventListener('keydown',k);} });
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('show'); document.body.classList.add('offer-open'); }); });
-      };
-      var services=document.getElementById('services');
-      var onScrollOffer=function(){
-        var past = services ? services.getBoundingClientRect().bottom < window.innerHeight*0.5 : window.scrollY > window.innerHeight;
-        if(past) showOffer();
-      };
-      window.addEventListener('scroll',onScrollOffer,{passive:true});
-    }
-  }catch(e){}
-
   // Light / dark mode
   const root = document.documentElement;
   const swapLogos = dark => document.querySelectorAll('img[src*="logo-mark"]').forEach(im => {
