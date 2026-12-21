@@ -133,7 +133,7 @@ person with a name + speciality overlay.
 >
 > Every set shaped, prepped and finished by hand:
 > Gel Manicure — £35
-> BIAB on Natural Nail — £48
+> BIAB Manicure — £48
 > BIAB Extension — £58
 > Gel Pedicure — £48
 > SORA Spa Pedicure — £60
@@ -160,11 +160,11 @@ gloss/shine close-up in the window. Price card as the last frame.
 **Caption:**
 > Easy hair, done thoughtfully.
 >
-> Cut & Blow-dry — from £45
-> Wash & Blow-dry — from £30
-> Root Colour — from £55
-> Highlights / Balayage — from £95
-> Gloss & Toner — from £35
+> Wash & Blow-dry — from £35
+> Ladies’ Cut & Blow-dry — from £60
+> Root Colour — from £60
+> Half Head Highlights — from £95
+> Balayage — from £155
 >
 > Cuts and colour that suit your hair, your face and your everyday. Opening [DATE] in Kidbrooke Village.
 
@@ -187,9 +187,9 @@ facial brush and bowl on a tray. Second: a coffee being poured, a little plate o
 > Unhurried facials, tailored to what your skin needs on the day.
 >
 > Express Glow Facial — £40 (30 min, perfect for a lunch break)
-> Sora Signature Facial — £65 (our full ritual)
-> Hydrating Facial — £70
-> Deep Cleansing Facial — £70
+> Hydrating Facial — £65
+> Deep Cleansing Facial — £65
+> Sora Signature Facial — £85 (our full ritual)
 >
 > And with every visit, nails, hair or skin: coffee, tea, a cold drink and a little snack, on us. ☕
 >

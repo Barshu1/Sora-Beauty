@@ -6,7 +6,7 @@ import { q } from './_lib/db.js';
 import { handler, readBody, query, str, pence, HttpError } from './_lib/http.js';
 import { requireUser } from './_lib/auth.js';
 
-const CATEGORIES = ['Nails', 'Hair', 'Facial', 'Other'];
+const CATEGORIES = ['Nails', 'Hair', 'Facial', 'Lashes', 'Packages', 'Other'];
 const COLS = 'id, category, grp, name, price_pence, variable, duration, active, sort';
 
 export default handler({

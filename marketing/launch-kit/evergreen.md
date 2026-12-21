@@ -21,7 +21,7 @@ Visual: 4 frames — natural nail, BIAB applied, shaped, finished. Hands only.
 >
 > A builder gel brushed over your own nails for strength and a glossy, natural finish. No extensions needed.
 >
-> BIAB on Natural Nail — £48 · BIAB Infill — £40
+> BIAB Manicure — £48 · BIAB Infill — £40
 >
 > Ask us if it suits your nails. Book at sorasora.co.uk.
 
@@ -47,7 +47,7 @@ Visual: the pedicure chair, warm water, towel, a finished gel toe in natural lig
 Visual: hands soaking, removal done carefully, healthy nail after.
 > Taking off your old set with care matters as much as putting on the new one.
 >
-> Booking a new set with us? Removal is just +£5 for gel, +£8 for BIAB, +£10 for acrylic.
+> Gel removal £12 · BIAB removal £18 · Acrylic removal £20.
 
 ## Hair
 
@@ -55,17 +55,17 @@ Visual: hands soaking, removal done carefully, healthy nail after.
 Visual: slow-motion hair flick, back-lit.
 > Fresh blow-dry, easy week.
 >
-> Wash & Blow-dry from £30. Smooth, bouncy or textured, your call.
+> Wash & Blow-dry from £35. Smooth, bouncy or textured, your call.
 
-**7. Gloss & tone refresh**
+**7. Toner refresh**
 Visual: lengths in daylight, before treatment vs after shine — only if we can genuinely show both (rule 5).
 > A little gloss goes a long way.
 >
-> Gloss & Toner from £35. Refreshes tone and adds shine in 45 minutes.
+> Toner from £30. Refreshes your colour in 30 minutes.
 
 **8. The fringe trim**
 Visual: quick 10 s clip of a fringe trim.
-> In and out in 15 minutes. Fringe trims £10, between cuts. ✂️
+> In and out in 15 minutes. Fringe trims £15, between cuts. ✂️
 
 ## Facials
 
@@ -73,7 +73,7 @@ Visual: quick 10 s clip of a fringe trim.
 Visual: the tray, double cleanse, steam, mask, the massage (hands only, client consent).
 > Our Sora Signature Facial, step by step: double cleanse, steam, extractions, mask and facial massage.
 >
-> 60 minutes. £65. Tailored to your skin on the day.
+> 75 minutes. £85. Tailored to your skin on the day.
 
 **10. Lunch-break glow**
 Visual: a clock, a coffee, the facial room.

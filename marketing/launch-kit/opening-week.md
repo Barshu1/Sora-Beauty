@@ -57,7 +57,7 @@ Each day: 3–5 frames. Use stickers sparingly. No client faces or names without
 | **Day 2** | 1. Polish wall — poll: "Nude or colour this week?" 2. A finished BIAB set. 3. Welcome offer card: "Follow + show = 10% off your first visit." |
 | **Day 3** | 1. Meet the team: one person, a 5 s hello (with consent). 2. "Ask me anything about BIAB" question box. 3. Answer 1–2 questions the next morning. |
 | **Day 4** | 1. The drinks tray, "What are you drinking?" quiz (coffee / tea / something cold). 2. Behind the desk — tidy station prep. 3. Hours card [CONFIRM hours]. |
-| **Day 5** | 1. Hair: blow-dry in progress (from behind). 2. Finished lengths in daylight. 3. "Cut & Blow-dry from £45" card + booking link. |
+| **Day 5** | 1. Hair: blow-dry in progress (from behind). 2. Finished lengths in daylight. 3. "Ladies’ Cut & Blow-dry from £60" card + booking link. |
 | **Day 6 (Saturday)** | 1. Saturday morning light in the studio. 2. A quick time-lapse of a nail set (phone propped, 15 min → 10 s). 3. "A few weekday slots left" — only if true [CONFIRM availability]. |
 | **Day 7 (Sunday)** | 1. Calm Sunday frame — towels, coffee. 2. "Thank you for our first week" text frame. 3. Repost any Stories clients tagged us in (only ones that tagged @sorasoraldn publicly, and ask first). |
 

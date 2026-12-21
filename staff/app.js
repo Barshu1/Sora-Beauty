@@ -778,7 +778,7 @@
       });
       $('#add').addEventListener('click', function () {
         modal('<h2>' + T('Add service') + '</h2><form id="sf"><div class="row"><div class="field"><label class="f" for="sc">' + T('Category') + '</label><select class="input" id="sc">' +
-          ['Nails', 'Hair', 'Facial', 'Other'].map(function (c) { return '<option value="' + c + '">' + T(c) + '</option>'; }).join('') + '</select></div>' +
+          ['Nails', 'Hair', 'Facial', 'Lashes', 'Packages', 'Other'].map(function (c) { return '<option value="' + c + '">' + T(c) + '</option>'; }).join('') + '</select></div>' +
           '<div class="field"><label class="f" for="sg">' + T('Group') + '</label><input class="input" id="sg" placeholder="' + T('e.g. Hands') + '" maxlength="60"></div></div>' +
           '<div class="field"><label class="f" for="sn">' + T('Name') + '</label><input class="input" id="sn" required maxlength="120"></div>' +
           '<div class="row"><div class="field"><label class="f" for="sp">' + T('Price £') + '</label><input class="input" id="sp" inputmode="decimal" required></div>' +

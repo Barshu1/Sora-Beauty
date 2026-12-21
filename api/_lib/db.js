@@ -2,7 +2,7 @@
 // Works with any Postgres; on Vercel it uses the database connected in Storage
 // (which provides DATABASE_URL or POSTGRES_URL).
 import pg from 'pg';
-import { SEED_SERVICES } from './seed.js';
+import { SEED_SERVICES, MENU_VERSION } from './seed.js';
 
 // Return dates and numbers as plain values
 pg.types.setTypeParser(1082, v => v);               // date -> 'YYYY-MM-DD'
@@ -153,6 +153,11 @@ CREATE TABLE IF NOT EXISTS subscribers (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS subscribers_email ON subscribers (lower(email));
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  key   text PRIMARY KEY,
+  value text NOT NULL
+);
 `;
 
 // Is the database already up to date? (Update this check when the schema above changes.)
@@ -161,14 +166,15 @@ const UP_TO_DATE = `
      AND to_regclass('public.subscribers') IS NOT NULL
      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'staff_users' AND column_name = 'lang')
      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'sales' AND column_name = 'source')
-     AND EXISTS (SELECT 1 FROM services) AS ok`;
+     AND EXISTS (SELECT 1 FROM services)
+     AND EXISTS (SELECT 1 FROM app_meta WHERE key = 'menu' AND value = $1) AS ok`;
 
 function init() {
   if (!ready) {
     ready = (async () => {
       const client = await getPool().connect();
       try {
-        const { rows: chk } = await client.query(UP_TO_DATE).catch(() => ({ rows: [{ ok: false }] }));
+        const { rows: chk } = await client.query(UP_TO_DATE, [MENU_VERSION]).catch(() => ({ rows: [{ ok: false }] }));
         if (!chk[0].ok) {
           // Create / update tables and add the starting services, one server at a time.
           // A transaction-level lock is used because it is safe with Neon's connection pooling,
@@ -178,15 +184,24 @@ function init() {
             await client.query("SET LOCAL lock_timeout = '15s'");
             await client.query('SELECT pg_advisory_xact_lock(727002)');
             await client.query(SCHEMA);
-            const { rows } = await client.query('SELECT count(*)::int AS n FROM services');
-            if (rows[0].n === 0) {
-              let sort = 0;
+            // Load the service menu: on a new database, or once each time MENU_VERSION changes.
+            // A new price list hides the old services (never deletes them, so past sales and
+            // reports keep their names) and adds the new list in their place.
+            const { rows: meta } = await client.query("SELECT value FROM app_meta WHERE key = 'menu'");
+            if (!meta.length || meta[0].value !== MENU_VERSION) {
+              await client.query('UPDATE services SET active = false WHERE active');
+              const { rows: mx } = await client.query('SELECT COALESCE(max(sort), 0)::int AS m FROM services');
+              let sort = mx[0].m;
               for (const s of SEED_SERVICES) {
                 await client.query(
                   'INSERT INTO services (category, grp, name, price_pence, variable, duration, sort) VALUES ($1,$2,$3,$4,$5,$6,$7)',
                   [s.category, s.grp, s.name, s.price, s.variable, s.duration, sort += 10]
                 );
               }
+              await client.query(
+                "INSERT INTO app_meta (key, value) VALUES ('menu', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+                [MENU_VERSION]
+              );
             }
             await client.query('COMMIT');
           } catch (e) {

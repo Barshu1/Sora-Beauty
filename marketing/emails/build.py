@@ -52,7 +52,7 @@ welcome = page(
   + p('Hello,')
   + p('Thank you for joining the Sora circle.')
   + p('Sora (そら) means “sky” in Japanese. We chose it for the feeling we want every visit to have: space, light and a little calm in your day.')
-  + p('We’re a small studio in Kidbrooke Village for nails, hair and facials. Manicures start from £17, and every visit comes with coffee, tea, a cold drink or a small snack, on us.')
+  + p('We’re a small studio in Kidbrooke Village for nails, hair, facials and lashes. Manicures start from £17, and every visit comes with coffee, tea, a cold drink or a small snack, on us.')
   + p(f'<strong style="color:{INK};">We open on Friday 26 February</strong> at 3 Pegler Square, Kidbrooke. You’ll be among the first to hear when opening-week appointments are ready.')
   + offer()
   + p('Until then, come and say hello on Instagram. We’d love to know what you’re hoping to book.')
@@ -70,8 +70,9 @@ opening = page(
   + p(f'<strong style="color:{INK};">Sora Studio opens on Friday 26 February</strong> at 3 Pegler Square, Kidbrooke Village. You signed up to hear first, so you’re hearing it first.')
   + h2('What we do')
   + p(f'<strong style="color:{INK};">Nails.</strong> Manicures, pedicures, gel, BIAB, extensions and hand-painted nail art. From £17.<br>'
-      f'<strong style="color:{INK};">Hair.</strong> Wash and blow-dry from £30, cut and blow-dry from £45, colour and treatments.<br>'
-      f'<strong style="color:{INK};">Facials.</strong> Restoring facials tailored to your skin. From £40.')
+      f'<strong style="color:{INK};">Hair.</strong> Wash and blow-dry from £35, ladies’ cut and blow-dry from £60, colour, balayage and treatments.<br>'
+      f'<strong style="color:{INK};">Facials.</strong> Restoring facials tailored to your skin. From £40.<br>'
+      f'<strong style="color:{INK};">Lashes.</strong> Lash lifts, tints and extensions. From £18.')
   + p('Every visit comes with coffee, tea, a cold drink or a small snack. Just ask.')
   + offer()
   + h2('Opening hours')

@@ -33,17 +33,17 @@ The five most important posts: (1) D-21 "Something calm is coming", (2) D-13 nai
 ## 2 · D-13 — Nails menu
 
 **English**
-> Nails are at the heart of what we do. ✦ Gel Manicure £35 · BIAB on Natural Nail £48 · BIAB Extension £58 · Gel Pedicure £48 · SORA Spa Pedicure £60. French tips, chrome, cat eye and nail art as add-ons. Full menu at sorasora.co.uk.
+> Nails are at the heart of what we do. ✦ Gel Manicure £35 · BIAB Manicure £48 · BIAB Extension £58 · Gel Pedicure £48 · SORA Spa Pedicure £60. French tips, chrome, cat eye and nail art as add-ons. Full menu at sorasora.co.uk.
 
 **中文（简体）**
 > 美甲是我们的招牌服务。✦
-> 凝胶手部护理 £35 · 真甲 BIAB £48 · BIAB 延长甲 £58 · 凝胶足部护理 £48 · SORA 水疗足部护理 £60
+> 凝胶手部护理 £35 · BIAB 手部护理 £48 · BIAB 延长甲 £58 · 凝胶足部护理 £48 · SORA 水疗足部护理 £60
 > 另可加选法式甲、镜面 / 猫眼与美甲彩绘。每一套都由手工细致塑形、打底与完成。
 > 完整价目请见 sorasora.co.uk。[DATE] 开业。
 
 **Tiếng Việt**
 > Làm móng là thế mạnh của chúng tôi. ✦
-> Gel Manicure £35 · BIAB trên móng thật £48 · BIAB nối móng £58 · Gel Pedicure £48 · SORA Spa Pedicure £60
+> Gel Manicure £35 · BIAB Manicure £48 · BIAB nối móng £58 · Gel Pedicure £48 · SORA Spa Pedicure £60
 > Thêm French, tráng gương (chrome), mắt mèo và vẽ móng tuỳ chọn. Mỗi bộ móng đều được tạo dáng và hoàn thiện tỉ mỉ bằng tay.
 > Bảng giá đầy đủ tại sorasora.co.uk. Khai trương ngày [DATE].
 

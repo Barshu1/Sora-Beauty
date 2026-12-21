@@ -692,3 +692,11 @@ html[data-theme="dark"] .offer-note h2 em,html[data-theme="dark"] .offer-note .i
   .hero-shade{background:linear-gradient(180deg,rgba(28,21,17,.5) 0%,rgba(28,21,17,.5) 55%,rgba(28,21,17,.66) 100%)}
 }
 @media (max-width:600px){ .hero-note a{display:table;margin:6px auto 0} }
+
+/* Signature packages (home) and menu notes */
+.packages{padding-top:120px}
+.pk-list{max-width:760px;margin:0 auto}
+.pk-list .svc .dur{color:var(--brand);letter-spacing:.1em}
+.pk-cta{display:flex;justify-content:center;margin-top:40px}
+.svc-note{font-size:.86rem;color:var(--muted);line-height:1.65;margin:0 0 14px}
+@media (max-width:700px){.packages{padding-top:84px}}

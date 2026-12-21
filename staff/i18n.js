@@ -262,6 +262,13 @@ window.SORA_STAFF_I18N = {
     "Cut & style": "剪发与造型",
     "Colour & treatments": "染发与护理",
     "Facials": "面部护理",
+    "Lashes": "睫毛",
+    "Packages": "套餐",
+    "Blow-dry & styling": "吹造型与造型",
+    "Cuts": "剪发",
+    "Colour": "染发",
+    "Treatments": "护理",
+    "Add-ons": "加购项目",
 
     // messages from the server
     "Add at least one service.": "请至少添加一项服务。",
@@ -593,6 +600,13 @@ window.SORA_STAFF_I18N = {
     "Cut & style": "Cắt và tạo kiểu",
     "Colour & treatments": "Nhuộm và phục hồi",
     "Facials": "Chăm sóc da mặt",
+    "Lashes": "Mi",
+    "Packages": "Gói dịch vụ",
+    "Blow-dry & styling": "Sấy và tạo kiểu",
+    "Cuts": "Cắt tóc",
+    "Colour": "Nhuộm",
+    "Treatments": "Phục hồi",
+    "Add-ons": "Dịch vụ thêm",
 
     // messages from the server
     "Add at least one service.": "Hãy thêm ít nhất một dịch vụ.",
