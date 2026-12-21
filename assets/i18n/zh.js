@@ -402,7 +402,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Every member benefit, with £40 of extra credit for paying upfront.": "享受全部会员礼遇，预付即多得 £40 额度。",
 "Ask about Upfront": "咨询预付会员",
 "Credit can be used on nail, hair, facial and lash treatments. Member prices can’t be combined with other offers or packages. <a href=\"terms.html#membership\">Membership terms</a>": "护理额度可用于美甲、美发、面部护理与睫毛服务。会员价不可与其他优惠或套餐同时使用。<a href=\"terms.html#membership\">会员条款</a>",
-"Privé prices are for SORA Privé members. <a href=\"index.html#membership\">About membership →</a>": "会员价适用于 SORA Privé 会员。<a href=\"index.html#membership\">了解会员 →</a>",
+"Privé prices are for SORA Privé members. <a href=\"membership.html\">About membership →</a>": "会员价适用于 SORA Privé 会员。<a href=\"index.html#membership\">了解会员 →</a>",
 "No treatment credit": "无护理额度",
 "No minimum commitment. Cancel any time.": "无最短期限，可随时取消。",
 "£40 of extra credit for paying upfront.": "预付即多得 £40 额度。",
@@ -439,5 +439,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "£40 extra credit, valid for 12 months": "额外 £40 额度，12 个月内有效",
 "12 months to use your credit": "额度 12 个月内可用",
 "Choose Privé Upfront": "选择 Privé 预付",
-"Privé Upfront": "Privé Upfront"
+"Privé Upfront": "Privé Upfront",
+"Membership | Sora Studio": "会员 | Sora Studio",
+"Explore membership": "了解会员"
 };

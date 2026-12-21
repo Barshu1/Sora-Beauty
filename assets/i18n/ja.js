@@ -402,7 +402,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Every member benefit, with £40 of extra credit for paying upfront.": "すべての会員特典つき。前払いでクレジットが£40多くなります。",
 "Ask about Upfront": "Upfrontについて問い合わせる",
 "Credit can be used on nail, hair, facial and lash treatments. Member prices can’t be combined with other offers or packages. <a href=\"terms.html#membership\">Membership terms</a>": "クレジットはネイル・ヘア・フェイシャル・まつげの施術にご利用いただけます。会員価格は他のオファーやパッケージと併用できません。<a href=\"terms.html#membership\">会員規約</a>",
-"Privé prices are for SORA Privé members. <a href=\"index.html#membership\">About membership →</a>": "会員価格はSORA Privéメンバー向けです。<a href=\"index.html#membership\">メンバーシップについて →</a>",
+"Privé prices are for SORA Privé members. <a href=\"membership.html\">About membership →</a>": "会員価格はSORA Privéメンバー向けです。<a href=\"index.html#membership\">メンバーシップについて →</a>",
 "No treatment credit": "施術クレジットなし",
 "No minimum commitment. Cancel any time.": "最低契約期間なし。いつでも解約できます。",
 "£40 of extra credit for paying upfront.": "前払いでクレジットが£40多くなります。",
@@ -439,5 +439,7 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "£40 extra credit, valid for 12 months": "£40多いクレジット、12か月有効",
 "12 months to use your credit": "クレジットは12か月間有効",
 "Choose Privé Upfront": "Privé Upfrontを選ぶ",
-"Privé Upfront": "Privé Upfront"
+"Privé Upfront": "Privé Upfront",
+"Membership | Sora Studio": "メンバーシップ | Sora Studio",
+"Explore membership": "メンバーシップを見る"
 };

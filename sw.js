@@ -2,9 +2,9 @@
    Pages: network first (so changes show straight away), falling back to the saved copy offline.
    Images, styles, scripts and fonts: served from the saved copy and refreshed in the background.
    Bump VERSION to clear old saved copies. */
-var VERSION = 'sora-v18';
+var VERSION = 'sora-v19';
 var CORE = [
-  '/', '/nails', '/hair', '/facial', '/lashes', '/about', '/contact',
+  '/', '/nails', '/hair', '/facial', '/lashes', '/membership', '/about', '/contact',
   '/assets/style.css', '/assets/site.js', '/assets/i18n.js', '/assets/motion.js',
   '/assets/vendor/gsap.min.js', '/assets/vendor/ScrollTrigger.min.js',
   '/assets/logo-mark.png', '/assets/logo-mark-light.png', '/assets/favicon.png',
