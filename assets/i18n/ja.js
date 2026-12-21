@@ -441,5 +441,20 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Choose Privé Upfront": "Privé Upfrontを選ぶ",
 "Privé Upfront": "Privé Upfront",
 "Membership | Sora Studio": "メンバーシップ | Sora Studio",
-"Explore membership": "メンバーシップを見る"
+"Explore membership": "メンバーシップを見る",
+"Membership <em>privileges.</em>": "メンバーシップの<em>特典。</em>",
+"Your benefits": "特典",
+"Circle": "Circle",
+"Privé": "Privé",
+"Membership fee": "会費",
+"Treatment credit": "施術クレジット",
+"£30 / month": "£30 / 月",
+"£360 / year": "£360 / 年",
+"£30 monthly": "毎月£30",
+"£400 annually": "年間£400",
+"Member welcome pack": "会員ウェルカムパック",
+"Exclusive prices across nails, hair, facials &amp; lashes": "ネイル・ヘア・フェイシャル・まつげの限定価格",
+"SORA newsletter": "SORAニュースレター",
+"Included": "含まれる",
+"Not included": "含まれない"
 };

@@ -441,5 +441,20 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Choose Privé Upfront": "选择 Privé 预付",
 "Privé Upfront": "Privé Upfront",
 "Membership | Sora Studio": "会员 | Sora Studio",
-"Explore membership": "了解会员"
+"Explore membership": "了解会员",
+"Membership <em>privileges.</em>": "会员<em>礼遇。</em>",
+"Your benefits": "您的权益",
+"Circle": "Circle",
+"Privé": "Privé",
+"Membership fee": "会费",
+"Treatment credit": "护理额度",
+"£30 / month": "£30 / 月",
+"£360 / year": "£360 / 年",
+"£30 monthly": "每月 £30",
+"£400 annually": "每年 £400",
+"Member welcome pack": "会员入会礼包",
+"Exclusive prices across nails, hair, facials &amp; lashes": "美甲、美发、面部护理与睫毛专属价",
+"SORA newsletter": "SORA 电子通讯",
+"Included": "包含",
+"Not included": "不包含"
 };

@@ -780,3 +780,28 @@ html[data-theme="dark"] .tier-note a{color:var(--gold)}
 .tier.featured .t-list li::before{border-color:#d6be94}
 .membership h1{font-size:clamp(2.4rem,4.4vw,3.6rem);margin:12px 0 20px;line-height:1.08}
 .membership.page-top{border-top:0}
+
+/* Membership privileges table */
+.privileges{background:var(--paper);padding-top:20px}
+.priv-title{text-align:center;font-size:clamp(2.4rem,5vw,4rem);margin:0 0 44px}
+.priv-title em{font-style:italic;color:#9a7d52}
+.priv-wrap{overflow-x:auto}
+.priv{width:100%;border-collapse:collapse;font-size:.95rem}
+.priv th,.priv td{padding:22px 20px;border-bottom:1px solid var(--line);text-align:center;font-weight:400;color:var(--ink)}
+.priv thead th{border-top:1px solid var(--line);font-family:var(--serif);font-size:1.7rem;padding:28px 20px}
+.priv thead th.priv-lead{font-family:var(--sans);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.priv tbody th{text-align:left;color:var(--body)}
+.priv th:first-child{text-align:left;width:46%}
+.priv .hl{background:#efe7da}
+.priv .ck{color:#9a7d52;font-size:1.15rem}
+.priv .dash{color:var(--muted)}
+.privileges .tier-note{text-align:center;font-size:.86rem;color:var(--muted);margin:30px auto 0;max-width:640px}
+html[data-theme="dark"] .priv .hl{background:#2a211b}
+html[data-theme="dark"] .priv-title em,html[data-theme="dark"] .priv .ck{color:var(--gold)}
+@media (max-width:700px){
+  .priv{font-size:.82rem}
+  .priv th,.priv td{padding:14px 6px}
+  .priv thead th{font-size:1.15rem;padding:18px 6px}
+  .priv thead th.priv-lead{font-size:.62rem;letter-spacing:.12em}
+  .priv th:first-child{width:40%;padding-left:0}
+}
