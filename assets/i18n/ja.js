@@ -335,5 +335,11 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Save £16": "£16 お得",
 "Book a package": "パッケージを予約",
 "Packages": "パッケージ",
-"10 min": "10分"
+"10 min": "10分",
+"Lashes in Kidbrooke | Sora Studio": "まつげ | Sora Studio キッドブルック",
+"Lash lifts, tints and extensions, from soft and natural to full volume.": "まつげパーマ、ティント、エクステ。ナチュラルからボリュームまで。",
+"Lashes from £18": "まつげ £18〜",
+"View lash menu →": "まつげメニューを見る →",
+"The treatment room at Sora: a made-up bed beneath softly lit shelves": "Soraのトリートメントルーム：やわらかな照明の棚の下に整えられたベッド",
+"The treatment room at Sora": "Soraのトリートメントルーム"
 };

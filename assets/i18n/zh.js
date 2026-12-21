@@ -335,5 +335,11 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Save £16": "节省 £16",
 "Book a package": "预约套餐",
 "Packages": "套餐",
-"10 min": "10 分钟"
+"10 min": "10 分钟",
+"Lashes in Kidbrooke | Sora Studio": "睫毛 | Sora Studio Kidbrooke",
+"Lash lifts, tints and extensions, from soft and natural to full volume.": "翘睫、睫毛染色与嫁接，从柔和自然到浓密丰盈。",
+"Lashes from £18": "睫毛 £18 起",
+"View lash menu →": "查看睫毛价目 →",
+"The treatment room at Sora: a made-up bed beneath softly lit shelves": "Sora 护理室：柔光层架下铺好的护理床",
+"The treatment room at Sora": "Sora 护理室"
 };
