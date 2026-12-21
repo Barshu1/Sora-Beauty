@@ -839,3 +839,5 @@ html[data-theme="dark"] .how-text h2 em{color:var(--gold)}
 html[data-theme="dark"] .faq-head h2 em,html[data-theme="dark"] .faq-item summary::after{color:var(--gold)}
 @media (max-width:960px){.faq-grid{grid-template-columns:1fr}.faq-item summary{padding:22px 0;font-size:1rem}.faq-item p{padding-right:0}}
 @media (min-width:961px){.faq-grid{grid-template-columns:1.2fr 1.6fr}.faq-head h2{white-space:nowrap;font-size:clamp(2.6rem,4.4vw,4.2rem)}}
+/* How it works photo: always fill its frame (caption sits on the photo) */
+.how-img img{position:absolute;inset:0}
