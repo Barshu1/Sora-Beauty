@@ -185,7 +185,7 @@
       };
       var onUp = function(e){
         if (e.pointerType === 'mouse') return;
-        if (active && moved < 8) { active = false; gsap.to(glare, { opacity: 0, duration: 0.6 }); jiggle(); }
+        if (active && moved < 8) { active = false; gsap.to(glare, { opacity: 0, duration: 0.6 }); settle(); }
         else settle();
       };
       var onLeave = function(e){ if (e.pointerType === 'mouse') settle(); };
@@ -195,7 +195,7 @@
       stage.addEventListener('pointerup', onUp);
       stage.addEventListener('pointercancel', settle);
       stage.addEventListener('pointerleave', onLeave);
-      stage.addEventListener('click', function(e){ if (e.detail && e.pointerType === 'mouse') jiggle(); });
+      
 
       cleanups.push(function(){
         stage.classList.remove('is-interactive');
