@@ -19,8 +19,10 @@
   // Welcome offer note: a small, non-blocking card shown once per browser, after the visitor
   // has scrolled past the services (or about a screen down on other pages). The offer is
   // also written into the pages themselves, so dismissing this loses nothing.
+  // Switched off for now: set SHOW_WELCOME_POPUP to true to bring it back.
+  var SHOW_WELCOME_POPUP = false;
   try{
-    if(!localStorage.getItem('soraOffer')){
+    if(SHOW_WELCOME_POPUP && !localStorage.getItem('soraOffer')){
       var shown=false;
       var showOffer=function(){
         if(shown||document.body.classList.contains('menu-open')) return;
