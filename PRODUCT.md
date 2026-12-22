@@ -12,7 +12,7 @@ Local women and men in Kidbrooke Village, Blackheath, Greenwich, Lee, Eltham and
 Secondary: Sora staff, who use the separate staff app under `/staff` (login, visits, sales, reports via `/api`).
 
 ## Product Purpose
-The public website for Sora Studio (company: Sora Beauty), a nails, hair and facials studio at 3 Pegler Square, Kidbrooke Village, London SE3 9GR (sorasora.co.uk). It presents the services and prices, the calm studio experience and the welcome offer, and gets visitors to book. Success means a visitor can find a service, see its price and book in a few taps, and that first-time visitors know about the 10% welcome offer.
+The public website for Sora Studio (company: Sora Beauty), a nails, hair and facials studio at 6 Pegler Square, Kidbrooke Village, London SE3 9GR (sorasora.co.uk). It presents the services and prices, the calm studio experience and the welcome offer, and gets visitors to book. Success means a visitor can find a service, see its price and book in a few taps, and that first-time visitors know about the 10% welcome offer.
 
 ## Positioning
 Sora (そら) means "sky" in Japanese: space, light and calm. A quiet, unhurried studio where every visit comes with complimentary coffee, tea, drinks and snacks. Nails are the speciality.

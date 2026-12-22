@@ -87,7 +87,7 @@ daylight. No faces needed.
 >
 > Warm wood, soft light, somewhere to sit and do nothing for a while.
 >
-> Sora Studio, 3 Pegler Square. Opening [DATE].
+> Sora Studio, 6 Pegler Square. Opening [DATE].
 
 **Hashtags:** #BehindTheScenes #SalonFitOut #KidbrookeVillage #SE3 #NewSalonLondon #SalonDesign #Greenwich #SmallBusinessLondon
 
@@ -218,7 +218,7 @@ studio with "10% off your first visit".
 > A small welcome: follow @sorasoraldn and show it at your appointment for 10% off your first visit.
 > New clients only, one per person, not combined with other offers.
 >
-> Opening [DATE] · 3 Pegler Square, Kidbrooke Village.
+> Opening [DATE] · 6 Pegler Square, Kidbrooke Village.
 
 **Hashtags:** #KidbrookeVillage #SE3 #Blackheath #Greenwich #Eltham #Lee #LondonNails #NewSalon #BookNow
 
@@ -263,7 +263,7 @@ someone turning the sign / placing fresh flowers. Very short (8–10 s).
 > Tomorrow. 🤍
 >
 > Sora Studio opens its doors on [DATE] at [OPENING TIME — CONFIRM].
-> 3 Pegler Square, Kidbrooke Village.
+> 6 Pegler Square, Kidbrooke Village.
 >
 > Come and say hello. The kettle will be on.
 

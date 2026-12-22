@@ -8,7 +8,7 @@ weekly schedule is switched on and this line is changed to LIVE with the opening
 
 ## The business
 - **Sora Studio** (company: Sora Beauty) — nails, hair and facials.
-- 3 Pegler Square, Kidbrooke Village, London SE3 9GR. Website: sorasora.co.uk. Instagram: @sorasoraldn.
+- 6 Pegler Square, Kidbrooke Village, London SE3 9GR. Website: sorasora.co.uk. Instagram: @sorasoraldn.
 - Sora (そら) means "sky" in Japanese: space, light, calm.
 - Signature touches: complimentary coffee, tea, drinks and snacks with every visit; a calm, unhurried studio.
 - Welcome offer: 10% off the first visit for clients who follow on Instagram and show it at the appointment

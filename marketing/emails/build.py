@@ -38,7 +38,7 @@ def page(title, preheader, img, inner, footer_note, unsubscribe):
 {inner}
 </td></tr>
 <tr><td style="padding:26px 44px 34px;border-top:1px solid {LINE};background:{CREAM};">
-  <p style="margin:0 0 8px;font-family:{SANS};font-size:12px;line-height:1.7;color:#8a7a6e;">Sora Studio · 3 Pegler Square, Kidbrooke, London SE3 9GR<br>
+  <p style="margin:0 0 8px;font-family:{SANS};font-size:12px;line-height:1.7;color:#8a7a6e;">Sora Studio · 6 Pegler Square, Kidbrooke, London SE3 9GR<br>
   <a href="mailto:info@sorasora.co.uk" style="color:#8a7a6e;">info@sorasora.co.uk</a> · <a href="https://www.instagram.com/sorasoraldn/" style="color:#8a7a6e;">Instagram</a> · <a href="{SITE}/" style="color:#8a7a6e;">sorasora.co.uk</a></p>
   <p style="margin:0;font-family:{SANS};font-size:11px;line-height:1.7;color:#9c8d81;">{footer_note} {unsubscribe}</p>
 </td></tr>
@@ -53,7 +53,7 @@ welcome = page(
   + p('Thank you for joining the Sora circle.')
   + p('Sora (そら) means “sky” in Japanese. We chose it for the feeling we want every visit to have: space, light and a little calm in your day.')
   + p('We’re a small studio in Kidbrooke Village for nails, hair, facials and lashes. Manicures start from £17, and every visit comes with coffee, tea, a cold drink or a small snack, on us.')
-  + p(f'<strong style="color:{INK};">We open on Friday 26 February</strong> at 3 Pegler Square, Kidbrooke. You’ll be among the first to hear when opening-week appointments are ready.')
+  + p(f'<strong style="color:{INK};">We open on Friday 26 February</strong> at 6 Pegler Square, Kidbrooke. You’ll be among the first to hear when opening-week appointments are ready.')
   + offer()
   + p('Until then, come and say hello on Instagram. We’d love to know what you’re hoping to book.')
   + button('Follow us on Instagram', 'https://www.instagram.com/sorasoraldn/')
@@ -67,7 +67,7 @@ opening = page(
   h('We open on Friday 26 February', 32)
   + p('Hello,')
   + p('The doors are almost open.')
-  + p(f'<strong style="color:{INK};">Sora Studio opens on Friday 26 February</strong> at 3 Pegler Square, Kidbrooke Village. You signed up to hear first, so you’re hearing it first.')
+  + p(f'<strong style="color:{INK};">Sora Studio opens on Friday 26 February</strong> at 6 Pegler Square, Kidbrooke Village. You signed up to hear first, so you’re hearing it first.')
   + h2('What we do')
   + p(f'<strong style="color:{INK};">Nails.</strong> Manicures, pedicures, gel, BIAB, extensions and hand-painted nail art. From £17.<br>'
       f'<strong style="color:{INK};">Hair.</strong> Wash and blow-dry from £35, ladies’ cut and blow-dry from £60, colour, balayage and treatments.<br>'
@@ -78,7 +78,7 @@ opening = page(
   + h2('Opening hours')
   + p('Tuesday to Saturday, 10:00 to 19:00<br>Sunday, 11:00 to 19:00<br>Monday, closed')
   + button('Book your appointment', f'{SITE}/contact')
-  + p(f'<a href="https://www.google.com/maps/search/?api=1&amp;query=3+Pegler+Square,+Kidbrooke,+London+SE3+9GR" style="color:{INK};font-size:13px;letter-spacing:1px;">Get directions →</a>')
+  + p(f'<a href="https://www.google.com/maps/search/?api=1&amp;query=6+Pegler+Square,+Kidbrooke,+London+SE3+9GR" style="color:{INK};font-size:13px;letter-spacing:1px;">Get directions →</a>')
   + p(f'We can’t wait to welcome you.<br><span style="font-family:{SERIF};font-size:20px;color:{INK};">Sora Studio</span>', 'margin-top:18px;'),
   'You’re receiving this because you joined the Sora circle at sorasora.co.uk.',
   '<a href="{{ unsubscribe }}" style="color:#9c8d81;">Unsubscribe</a>.')

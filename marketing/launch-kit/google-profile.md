@@ -1,6 +1,6 @@
 # Sora Studio — Google Business Profile kit
 
-**Status: DRAFT. The owner pastes these in once the profile for 3 Pegler Square is verified. Nothing is posted by the team.**
+**Status: DRAFT. The owner pastes these in once the profile for 6 Pegler Square is verified. Nothing is posted by the team.**
 
 ## Copywriter — profile basics
 
@@ -9,7 +9,7 @@
 | Business name | Sora Studio *(Google allows only the real-world name; don't add keywords)* |
 | Primary category | Nail salon |
 | Additional categories | Hair salon · Facial spa · Beauty salon |
-| Address | 3 Pegler Square, Kidbrooke, London SE3 9GR |
+| Address | 6 Pegler Square, Kidbrooke, London SE3 9GR |
 | Hours | Mon closed · Tue–Sat 10:00–19:00 · Sun 11:00–19:00 |
 | Phone | None yet — leave blank and add one when the studio has a number. Email: info@sorasora.co.uk |
 | Website | https://sorasora.co.uk |
@@ -21,7 +21,7 @@
 
 Google refuses links and some special characters here, so this version has neither.
 
-> Sora Studio is a calm nail, hair, facial and lash studio at 3 Pegler Square, Kidbrooke Village, SE3. Sora means sky in Japanese, and our studio is built around that feeling: space, light and no rush. Nails are our speciality: gel and classic manicures and pedicures, BIAB, gel extensions, French tips, chrome, cat eye and hand-painted nail art. We also offer cuts, blow-dries, colour, balayage and hair treatments, facials from a 30-minute Express Glow to our Sora Signature Facial, and lash lifts, tints and extensions. Every visit comes with complimentary coffee, tea, drinks and snacks. Easy to reach from Blackheath, Greenwich, Lee, Eltham and Charlton.
+> Sora Studio is a calm nail, hair, facial and lash studio at 6 Pegler Square, Kidbrooke Village, SE3. Sora means sky in Japanese, and our studio is built around that feeling: space, light and no rush. Nails are our speciality: gel and classic manicures and pedicures, BIAB, gel extensions, French tips, chrome, cat eye and hand-painted nail art. We also offer cuts, blow-dries, colour, balayage and hair treatments, facials from a 30-minute Express Glow to our Sora Signature Facial, and lash lifts, tints and extensions. Every visit comes with complimentary coffee, tea, drinks and snacks. Easy to reach from Blackheath, Greenwich, Lee, Eltham and Charlton.
 
 (Google doesn't allow offers/prices in the description, so the welcome offer goes in a post instead.)
 
@@ -152,7 +152,7 @@ Enter each under **Edit services → Add custom service**. "from" prices: choose
 Each with one real photo from the shot list. Button type in brackets.
 
 **1. Opening soon** (D-7, button: *Learn more* → sorasora.co.uk)
-> Sora Studio opens on [DATE] at 3 Pegler Square, Kidbrooke Village. A calm studio for nails, hair and facials, with complimentary coffee, tea, drinks and snacks at every visit. Booking opens [BOOKING OPEN DATE — CONFIRM].
+> Sora Studio opens on [DATE] at 6 Pegler Square, Kidbrooke Village. A calm studio for nails, hair and facials, with complimentary coffee, tea, drinks and snacks at every visit. Booking opens [BOOKING OPEN DATE — CONFIRM].
 
 **2. Now open** (opening day, button: *Book* → booking link [CONFIRM])
 > We're open. Nails, hair and facials, finished slowly, in the heart of Kidbrooke Village. Tuesday to Saturday 10:00–19:00, Sunday 11:00–19:00. Coffee's on us.

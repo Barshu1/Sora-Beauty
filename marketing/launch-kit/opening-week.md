@@ -14,7 +14,7 @@ drinks tray. TikTok: the Reel below.
 **Caption:**
 > We're open. ☁️
 >
-> Sora Studio is now welcoming you at 3 Pegler Square, Kidbrooke Village.
+> Sora Studio is now welcoming you at 6 Pegler Square, Kidbrooke Village.
 >
 > Nails, hair and facials, finished slowly, with coffee, tea and a little snack on us.
 >
@@ -40,7 +40,7 @@ Film everything in 4K 30fps, vertical, near a window. People on camera must have
 | 5 | 12–15 s | Hair flick after a blow-dry, back-lit, slow-mo. | *Hair* |
 | 6 | 15–18 s | Facial room: towel folded, steam rising. | *Facials* |
 | 7 | 18–21 s | Finished set held up to the window (real work only, rule 3). | — |
-| 8 | 21–24 s | Wide of the studio from the door; end card with logo. | *3 Pegler Square · Kidbrooke Village · @sorasoraldn* |
+| 8 | 21–24 s | Wide of the studio from the door; end card with logo. | *6 Pegler Square · Kidbrooke Village · @sorasoraldn* |
 
 TikTok caption: *We're open ☁️ Nails, hair and facials in Kidbrooke Village. Coffee's on us.*
 Hashtags: #NowOpen #KidbrookeVillage #LondonNails #SE3 #Blackheath #NailTok #CalmBeauty
@@ -75,7 +75,7 @@ frame 2 with the offer terms.
 >
 > Nails, hair or facials. New clients only, one per person, not combined with other offers.
 >
-> Book at sorasora.co.uk · 3 Pegler Square, Kidbrooke Village.
+> Book at sorasora.co.uk · 6 Pegler Square, Kidbrooke Village.
 
 **Hashtags:** #WelcomeOffer #KidbrookeVillage #SE3 #Blackheath #Greenwich #Eltham #LondonNails #NewSalon
 

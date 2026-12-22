@@ -25,6 +25,6 @@ opening day (D). Nothing here is published until the owner says go.
 - [ ] Opening date
 - [ ] TikTok business account, connected
 - [ ] Instagram switched to a professional account; Meta Business Suite access
-- [ ] Google Business Profile verified for 3 Pegler Square
+- [ ] Google Business Profile verified for 6 Pegler Square
 - [ ] "Sora marketing" photo/video folder with studio, team and work photos
 - [ ] Confirmed prices, hours, booking link and membership details

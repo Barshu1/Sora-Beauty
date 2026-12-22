@@ -32,7 +32,7 @@ to list: Sora website", send straight away.
 > We're a small studio in Kidbrooke Village for nails, hair and facials. Manicures start from £17,
 > and every visit comes with coffee, tea, a cold drink or a small snack, on us.
 >
-> We're opening soon at 3 Pegler Square, Kidbrooke, London SE3 9GR. You'll be among the first to hear
+> We're opening soon at 6 Pegler Square, Kidbrooke, London SE3 9GR. You'll be among the first to hear
 > the date, and to get first pick of appointments in our opening week.
 >
 > **A welcome from us:** follow @sorasoraldn on Instagram and show it at your first appointment
@@ -62,7 +62,7 @@ Brevo's free plan sends 300 emails a day; if the list is bigger, Brevo spreads i
 >
 > The doors are almost open.
 >
-> **Sora Studio opens on Friday 26 February** at 3 Pegler Square, Kidbrooke Village.
+> **Sora Studio opens on Friday 26 February** at 6 Pegler Square, Kidbrooke Village.
 >
 > You signed up to hear first, so you're hearing it first.
 >
@@ -89,7 +89,7 @@ Brevo's free plan sends 300 emails a day; if the list is bigger, Brevo spreads i
 (When online booking is live, change the button to the booking link.)
 
 **Second link under the button:** Get directions →
-https://www.google.com/maps/search/?api=1&query=3+Pegler+Square,+Kidbrooke,+London+SE3+9GR
+https://www.google.com/maps/search/?api=1&query=6+Pegler+Square,+Kidbrooke,+London+SE3+9GR
 
 ---
 
