@@ -33,7 +33,7 @@ def page(title, preheader, img, inner, footer_note, unsubscribe):
   <p style="margin:0;font-family:{SANS};font-size:13px;letter-spacing:6px;color:{INK};">SORA</p>
   <p style="margin:2px 0 0;font-family:{SANS};font-size:9px;letter-spacing:4px;color:#8a7a6e;">STUDIO</p>
 </td></tr>
-{photo(*img)}
+{photo(*img) if isinstance(img, tuple) else img}
 <tr><td style="padding:38px 44px 30px;">
 {inner}
 </td></tr>
@@ -85,4 +85,65 @@ opening = page(
 
 open('welcome.html', 'w').write(welcome)
 open('opening.html', 'w').write(opening)
+# ---- SORA Privé: welcome email sent when someone joins a paid membership ----
+# Two versions (monthly and upfront) so nothing depends on Brevo logic.
+# Brevo fills in {{ contact.FIRSTNAME }}; anyone without a first name gets "Hello there".
+DEEP, GOLD2 = '#2a201b', '#c9ad7f'
+def card():
+    return (f'<tr><td align="center" style="padding:36px 20px 4px;">'
+            f'<table role="presentation" width="320" cellpadding="0" cellspacing="0" style="width:320px;max-width:100%;background:{DEEP};border-radius:14px;"><tr><td style="padding:22px 24px 24px;">'
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+            f'<td style="font-family:{SANS};font-size:10px;letter-spacing:4px;color:{GOLD2};">SORA STUDIO</td>'
+            f'<td align="right"><img src="{SITE}/assets/logo-mark-gold.png" alt="" width="26" style="display:block;width:26px;height:auto;border:0;"></td></tr></table>'
+            f'<p style="margin:44px 0 4px;font-family:{SERIF};font-style:italic;font-weight:400;font-size:40px;line-height:1;color:{GOLD2};">Privé</p>'
+            f'<p style="margin:0;font-family:{SANS};font-size:9px;letter-spacing:4px;color:#a8917f;">MEMBER</p>'
+            '</td></tr></table></td></tr>')
+def perk(t):
+    return (f'<tr><td valign="top" style="padding:0 12px 10px 0;font-family:{SANS};font-size:13px;color:{GOLD};">✦</td>'
+            f'<td style="padding:0 0 10px;font-family:{SANS};font-size:15px;line-height:1.6;color:{BODY};">{t}</td></tr>')
+def perks(items):
+    return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">' + ''.join(perk(i) for i in items) + '</table>'
+def summary(rows):
+    cells = ''.join(f'<tr><td style="padding:9px 0;border-bottom:1px solid {LINE};font-family:{SANS};font-size:13px;color:#8a7a6e;">{k}</td>'
+                    f'<td align="right" style="padding:9px 0;border-bottom:1px solid {LINE};font-family:{SANS};font-size:14px;color:{INK};">{v}</td></tr>' for k, v in rows)
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;border-top:1px solid {LINE};">{cells}</table>'
+
+def prive(plan_rows, credit_text, cancel_text):
+    return page(
+      'Welcome to SORA Privé', 'Your membership is ready. Here is how your credit and member prices work.',
+      card(),
+      h('Welcome to SORA Privé')
+      + p('Hello {{ contact.FIRSTNAME | default : "there" }},')
+      + p('Thank you for becoming a SORA Privé member. It means a great deal to us, and we can’t wait to look after you.')
+      + h2('Your membership')
+      + summary(plan_rows)
+      + h2('How your credit works')
+      + p(credit_text)
+      + p('When you book, your Privé member price is applied first, then your credit is used towards it. If your credit doesn’t cover the full cost, you simply pay the difference. Credit can be used on nail, hair, facial and lash treatments.')
+      + h2('Your Privé benefits')
+      + perks(['Member prices across nails, hair, facials and lashes',
+               '2% of every purchase back as reward credit, added automatically',
+               'Members-only offers',
+               'Priority access to treatment slots and new launches',
+               'A welcome pack, and a birthday gift every year'])
+      + p('Your welcome pack will be ready for you at your next visit. And so we can celebrate with you, just reply to this email with your birthday month.', 'margin-top:10px;')
+      + button('Book your next treatment', f'{SITE}/contact')
+      + p(f'<a href="{SITE}/terms#membership" style="color:{INK};font-size:13px;letter-spacing:1px;">Membership terms →</a>')
+      + p(cancel_text, 'font-size:13px;color:#8a7a6e;')
+      + p(f'See you soon. The coffee’s on us, as always.<br><span style="font-family:{SERIF};font-size:20px;color:{INK};">The Sora team</span>', 'margin-top:18px;'),
+      'You’re receiving this because you joined SORA Privé at Sora Studio.',
+      'Questions about your membership? Just reply, or email <a href="mailto:info@sorasora.co.uk" style="color:#9c8d81;">info@sorasora.co.uk</a>.')
+
+prive_monthly = prive(
+  [('Plan', 'SORA Privé, monthly'), ('Membership fee', '£30 a month'), ('Treatment credit', '£30 each month')],
+  'After each successful monthly payment, £30 of treatment credit is added to your account. One credit is worth £1. Any credit you don’t use rolls over for one more billing month, up to a balance of £60.',
+  'Your membership renews each month until you cancel. There’s no minimum commitment: cancel before your next payment and it won’t renew. Our usual booking and cancellation policy applies to member appointments.')
+
+prive_upfront = prive(
+  [('Plan', 'Privé Upfront, annual'), ('Paid', '£360 for the year'), ('Treatment credit', '£400')],
+  'Your £400 of treatment credit is in your account now: that’s £40 more than you paid. One credit is worth £1, and your credit is valid for 12 months from the day it was issued.',
+  'Privé Upfront covers a 12-month period. If you have any questions about renewing, just talk to us. Our usual booking and cancellation policy applies to member appointments.')
+
+open('prive-monthly.html', 'w').write(prive_monthly)
+open('prive-upfront.html', 'w').write(prive_upfront)
 print('built')

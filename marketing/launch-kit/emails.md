@@ -100,3 +100,82 @@ https://www.google.com/maps/search/?api=1&query=6+Pegler+Square,+Kidbrooke,+Lond
 - [ ] Prices still match the website.
 - [ ] Send a test to yourself in Brevo ("Send a test") and open it on your phone.
 - [ ] The button links work.
+
+---
+
+## 3. SORA Privé welcome (automatic, sent once when someone joins a paid membership)
+
+**Status: DRAFT, waiting for approval.** Every fact comes from membership.html and section 10 of terms.html
+(22 Dec 2026). There are two versions, so Brevo doesn't need any if/else logic:
+
+| File | For |
+|---|---|
+| `marketing/emails/prive-monthly.html` | SORA Privé, £30 a month |
+| `marketing/emails/prive-upfront.html` | Privé Upfront, £360 a year (£400 credit) |
+
+Sender: **Sora Studio <info@sorasora.co.uk>**. This is a service email about the membership they've
+bought, not marketing, so it doesn't need an unsubscribe link. It must only go to people who actually
+joined.
+
+**Subject:** Welcome to SORA Privé ✦
+**Preview text:** Your membership is ready. Here is how your credit and member prices work.
+
+**Top of the email:** a small version of the deep-brown Privé card with the gold mark, built in HTML.
+Brevo doesn't need a photo for it.
+
+### Copy (monthly version; the upfront changes are in brackets)
+
+> Hello [first name],
+>
+> Thank you for becoming a SORA Privé member. It means a great deal to us, and we can't wait to look after you.
+>
+> **Your membership**
+> Plan: SORA Privé, monthly *(Privé Upfront, annual)*
+> Membership fee: £30 a month *(Paid: £360 for the year)*
+> Treatment credit: £30 each month *(£400)*
+>
+> **How your credit works**
+> After each successful monthly payment, £30 of treatment credit is added to your account. One credit is worth £1. Any credit you don't use rolls over for one more billing month, up to a balance of £60.
+> *(Upfront: Your £400 of treatment credit is in your account now: that's £40 more than you paid. One credit is worth £1, and your credit is valid for 12 months from the day it was issued.)*
+>
+> When you book, your Privé member price is applied first, then your credit is used towards it. If your credit doesn't cover the full cost, you simply pay the difference. Credit can be used on nail, hair, facial and lash treatments.
+>
+> **Your Privé benefits**
+> ✦ Member prices across nails, hair, facials and lashes
+> ✦ 2% of every purchase back as reward credit, added automatically
+> ✦ Members-only offers
+> ✦ Priority access to treatment slots and new launches
+> ✦ A welcome pack, and a birthday gift every year
+>
+> Your welcome pack will be ready for you at your next visit. [CONFIRM] And so we can celebrate with you, just reply to this email with your birthday month. [CONFIRM]
+>
+> **[Book your next treatment]** → https://sorasora.co.uk/contact
+> Membership terms → https://sorasora.co.uk/terms#membership
+>
+> Your membership renews each month until you cancel. There's no minimum commitment: cancel before your next payment and it won't renew. Our usual booking and cancellation policy applies to member appointments.
+> *(Upfront: Privé Upfront covers a 12-month period. If you have any questions about renewing, just talk to us. Our usual booking and cancellation policy applies to member appointments.)*
+>
+> See you soon. The coffee's on us, as always.
+> The Sora team
+
+### Setting it up in Brevo (owner, about 10 minutes)
+
+1. **Templates → New template → Paste your code.** Paste in the whole of `prive-monthly.html`. Name it
+   "SORA Privé welcome: monthly", then set the subject, preview text and sender above. Do the same for
+   `prive-upfront.html` as "SORA Privé welcome: upfront".
+2. **Contacts → Lists:** create two lists, "SORA Privé monthly" and "Privé Upfront".
+3. **Automations → Create → Custom workflow.** The trigger is "Contact added to list: SORA Privé monthly",
+   and the action is "Send an email: SORA Privé welcome: monthly". Make a second workflow for the upfront list.
+4. When someone joins, staff add them in Brevo to the right list, with their email and **FIRSTNAME**.
+   The email says "Hello there" if there's no first name.
+5. Send a test to yourself first (Templates → … → Send a test) and open it on your phone. In the test,
+   the name line may show `{{ contact.FIRSTNAME … }}`; real sends fill it in.
+
+Later, the staff app could send this automatically when a membership is recorded (just as `api/subscribe.js`
+sends the circle welcome). That's a website change, so it needs its own yes.
+
+### [CONFIRM] before turning it on
+- [ ] How do people join? The website's "Join Privé" button goes to the contact page, so I've assumed staff sign them up.
+- [ ] Is the welcome pack given at their next visit? If not, tell me how, and I'll change that line.
+- [ ] Is asking them to reply with their birthday month OK? If you'd rather collect it at the desk or in the staff app, I'll remove that line.
+- [ ] Do you want their member number in the email? If yes, add a Brevo contact attribute (e.g. MEMBER_NUMBER) and I'll add it to the card.
