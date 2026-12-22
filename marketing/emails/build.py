@@ -88,16 +88,12 @@ open('opening.html', 'w').write(opening)
 # ---- SORA Privé: welcome email sent when someone joins a paid membership ----
 # Two versions (monthly and upfront) so nothing depends on Brevo logic.
 # Brevo fills in {{ contact.FIRSTNAME }}; anyone without a first name gets "Hello there".
-DEEP, GOLD2 = '#2a201b', '#c9ad7f'
 def card():
-    return (f'<tr><td align="center" style="padding:36px 20px 4px;">'
-            f'<table role="presentation" width="320" cellpadding="0" cellspacing="0" style="width:320px;max-width:100%;background:{DEEP};border-radius:14px;"><tr><td style="padding:22px 24px 24px;">'
-            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-            f'<td style="font-family:{SANS};font-size:10px;letter-spacing:4px;color:{GOLD2};">SORA STUDIO</td>'
-            f'<td align="right"><img src="{SITE}/assets/logo-mark-gold.png" alt="" width="26" style="display:block;width:26px;height:auto;border:0;"></td></tr></table>'
-            f'<p style="margin:44px 0 4px;font-family:{SERIF};font-style:italic;font-weight:400;font-size:40px;line-height:1;color:{GOLD2};">Privé</p>'
-            f'<p style="margin:0;font-family:{SANS};font-size:9px;letter-spacing:4px;color:#a8917f;">MEMBER</p>'
-            '</td></tr></table></td></tr>')
+    # The real SORA Privé card (v3, as on membership.html), rendered from the website's own CSS.
+    # Email apps can't draw the gold mark, so it's an image: assets/email/prive-card.png (880x640, shown at 440).
+    return (f'<tr><td align="center" style="padding:26px 20px 0;">'
+            f'<img src="{SITE}/assets/email/prive-card.png" alt="SORA Privé member card" width="440" '
+            f'style="display:block;width:440px;max-width:100%;height:auto;border:0;margin:0 auto;"></td></tr>')
 def perk(t):
     return (f'<tr><td valign="top" style="padding:0 12px 10px 0;font-family:{SANS};font-size:13px;color:{GOLD};">✦</td>'
             f'<td style="padding:0 0 10px;font-family:{SANS};font-size:15px;line-height:1.6;color:{BODY};">{t}</td></tr>')
