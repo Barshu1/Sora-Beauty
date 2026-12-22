@@ -191,7 +191,7 @@
 
   // ---------- app frame ----------
   function tabs() {
-    var t = [['visits', T('In studio') + '<span class="count hidden"></span>'], ['till', T('New sale')], ['sales', T('Sales')]];
+    var t = [['visits', T('In studio') + '<span class="count hidden"></span>'], ['till', T('New sale')], ['sales', T('Sales')], ['members', T('Members')]];
     if (isOwner()) t.push(['reports', T('Reports')], ['team', T('Team')], ['services', T('Services')]);
     return t;
   }
@@ -219,7 +219,7 @@
         m.querySelector('[data-save]').addEventListener('click', go); m.querySelector('#pwf').addEventListener('submit', go);
       });
     });
-    ({ visits: viewVisits, till: viewTill, sales: viewSales, reports: viewReports, team: viewTeam, services: viewServices })[S.view]();
+    ({ visits: viewVisits, till: viewTill, sales: viewSales, members: viewMembers, reports: viewReports, team: viewTeam, services: viewServices })[S.view]();
     if (S.view !== 'visits') loadVisits().catch(function () {}); // keeps the count on the tab up to date
   }
   function main(html) { var m = document.getElementById('main') || document.createElement('div'); m.innerHTML = html; return m; }
@@ -636,6 +636,89 @@
           .catch(function (er) { busy(b, false); m.querySelector('#verr').textContent = er.message; });
       };
       m.querySelector('[data-save]').addEventListener('click', go); m.querySelector('#vf').addEventListener('submit', go);
+    });
+  }
+
+  // ---------- Members (SORA Privé, signed up in the studio) ----------
+  var PLANS = [['monthly', 'SORA Privé · £30 a month'], ['upfront', 'Privé Upfront · £360 a year']];
+  function planName(k) { var f = PLANS.find(function (x) { return x[0] === k; }); return f ? T(f[1]) : k; }
+  function viewMembers() {
+    loading();
+    api('GET', '/api/members' + (S.memberQ ? '?q=' + encodeURIComponent(S.memberQ) : '')).then(function (j) {
+      var m = main(
+        '<div class="page-h"><div><h1>' + T('Members') + '</h1><p class="muted" style="margin:6px 0 0">' + plural(j.count, '1 SORA Privé member', '{n} SORA Privé members') + '</p></div>' +
+        '<button class="btn solid" id="addm">' + T('+ New member') + '</button></div>' +
+        '<form id="mq" class="toolbar" style="margin-bottom:16px"><input class="input" id="mqi" type="search" placeholder="' + T('Search name, email, phone or member no.') + '" value="' + esc(S.memberQ || '') + '" style="flex:1;min-width:200px"><button class="btn small" type="submit">' + T('Search') + '</button></form>' +
+        (j.members.length ? '<div class="card"><table class="t"><thead><tr><th>' + T('No.') + '</th><th>' + T('Name') + '</th><th class="hide-sm">' + T('Plan') + '</th><th class="hide-sm">' + T('Welcome email') + '</th><th class="hide-sm"></th></tr></thead><tbody>' +
+          j.members.map(function (x) {
+            var pill = x.welcomeSent ? '<span class="pill">' + T('Sent') + '</span>' : '<span class="pill void">' + T('Not sent') + '</span>';
+            var acts = '<button class="btn ghost small" data-act="resend">' + (x.welcomeSent ? T('Resend') : T('Send')) + '</button> <button class="btn ghost small" data-act="edit">' + T('Edit') + '</button>';
+            return '<tr data-m="' + x.id + '"><td>' + esc(x.memberNo) + '</td><td>' + esc(x.fullName) + '<div class="muted" style="font-size:.78rem">' + esc(x.email) + '</div>' +
+              '<div class="muted" style="font-size:.78rem">' + T('Joined {date}', { date: esc(niceDate(x.joined)) }) + (x.createdBy ? ' · ' + T('by {name}', { name: esc(x.createdBy) }) : '') + '</div>' +
+              '<div class="m-sm"><span class="muted" style="font-size:.78rem">' + planName(x.plan) + '</span> ' + pill + '<div class="m-sm-acts">' + acts + '</div></div></td>' +
+              '<td class="hide-sm">' + planName(x.plan) + '</td>' +
+              '<td class="hide-sm">' + pill + '</td>' +
+              '<td class="n hide-sm" style="white-space:nowrap">' + acts + '</td></tr>';
+          }).join('') + '</tbody></table></div>' :
+          '<div class="card empty-state"><p>' + (S.memberQ ? T('No members match.') : T('When a guest joins SORA Privé, tap <b>New member</b>, enter their details and save. Their welcome email is sent straight away.')) + '</p></div>'));
+      $('#addm', m).addEventListener('click', function () { memberForm(null); });
+      $('#mq', m).addEventListener('submit', function (e) { e.preventDefault(); S.memberQ = $('#mqi').value.trim(); viewMembers(); });
+      $$('tr[data-m]', m).forEach(function (tr) {
+        var x = j.members.find(function (y) { return y.id === Number(tr.dataset.m); });
+        tr.querySelectorAll('[data-act="edit"]').forEach(function (eb) { eb.addEventListener('click', function () { memberForm(x); }); });
+        tr.querySelectorAll('[data-act="resend"]').forEach(function (rb) { rb.addEventListener('click', function (e) {
+          if (x.welcomeSent && !confirm(T('Send the welcome email to {email} again?', { email: x.email }))) return;
+          var b = e.currentTarget; busy(b, true);
+          api('POST', '/api/members', { id: x.id, resend: true }).then(function (r) {
+            if (r.emailSent) toast(T('Welcome email sent to {email}', { email: x.email })); else toast(T(r.emailError), true);
+            viewMembers();
+          }).catch(function (er) { busy(b, false); toast(er.message, true); });
+        }); });
+      });
+    }).catch(failed);
+  }
+  function memberForm(x) {
+    // Staff don't see a member's date of birth or phone once saved; the owner does
+    var hidden = x && x.dob === undefined;
+    modal('<h2>' + (x ? T('Edit member no. {no}', { no: esc(x.memberNo) }) : T('New SORA Privé member')) + '</h2>' +
+      (x ? '' : '<p class="muted" style="margin:0 0 14px">' + T('Take payment first, then enter their details. The welcome email goes to them as soon as you save.') + '</p>') +
+      '<form id="mf"><div class="field"><label class="f" for="mn">' + T('Full name') + '</label><input class="input" id="mn" required maxlength="80" autocomplete="off" value="' + esc(x ? x.fullName : '') + '"></div>' +
+      '<div class="row"><div class="field"><label class="f" for="md">' + T('Date of birth') + '</label><input class="input" id="md" type="date" max="' + addDays(londonToday(), -1) + '" min="1900-01-01" value="' + esc(x && x.dob ? x.dob : '') + '"' + (hidden ? '' : ' required') + '></div>' +
+      '<div class="field"><label class="f" for="mp">' + T('Phone') + '</label><input class="input" id="mp" type="tel" inputmode="tel" maxlength="30" autocomplete="off" value="' + esc(x && x.phone ? x.phone : '') + '"' + (hidden ? ' placeholder="' + T('Unchanged') + '"' : ' required') + '></div></div>' +
+      (hidden ? '<p class="muted" style="margin:-6px 0 12px;font-size:.8rem">' + T('Leave date of birth and phone empty to keep them as they are.') + '</p>' : '') +
+      '<div class="field"><label class="f" for="me">' + T('Email') + '</label><input class="input" id="me" type="email" required maxlength="254" autocomplete="off" value="' + esc(x ? x.email : '') + '"></div>' +
+      '<div class="field"><label class="f">' + T('Plan') + '</label><div class="seg" id="mplan">' + PLANS.map(function (p) { return '<button type="button" data-p="' + p[0] + '" class="' + (x && x.plan === p[0] ? 'on' : '') + '">' + T(p[1]) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="err" id="merr"></div></form>' +
+      '<div class="acts"><button class="btn ghost" data-close>' + T('Cancel') + '</button><button class="btn solid" data-save>' + (x ? T('Save') : T('Save &amp; send welcome email')) + '</button></div>', function (mm, close) {
+      var plan = x ? x.plan : '';
+      mm.querySelectorAll('#mplan button').forEach(function (b) { b.addEventListener('click', function () {
+        plan = b.dataset.p; mm.querySelectorAll('#mplan button').forEach(function (y) { y.classList.toggle('on', y === b); });
+      }); });
+      var err = function (msg, el) { mm.querySelector('#merr').textContent = msg; if (el) el.focus(); };
+      var go = function (e) {
+        if (e) e.preventDefault();
+        var name = mm.querySelector('#mn').value.trim(), dob = mm.querySelector('#md').value, phone = mm.querySelector('#mp').value.trim(), email = mm.querySelector('#me').value.trim();
+        if (name.length < 2) return err(T('Enter the member’s full name.'), mm.querySelector('#mn'));
+        if (!dob && !hidden) return err(T('Enter a valid date of birth.'), mm.querySelector('#md'));
+        if (!phone && !hidden) return err(T('Enter a valid phone number.'), mm.querySelector('#mp'));
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err(T('Enter a valid email address.'), mm.querySelector('#me'));
+        if (!plan) return err(T('Choose the membership plan.'));
+        var body = { fullName: name, email: email, plan: plan };
+        if (dob) body.dob = dob;
+        if (phone) body.phone = phone;
+        if (x) body.id = x.id;
+        if (!x && !confirm(T('Send the welcome email to {email}?', { email: email }))) return;
+        var b = mm.querySelector('[data-save]'); busy(b, true);
+        api(x ? 'PATCH' : 'POST', '/api/members', body).then(function (r) {
+          close();
+          if (x) toast(T('Saved'));
+          else if (r.emailSent) toast(T('{name} is member no. {no}. Welcome email sent.', { name: name, no: r.member.memberNo }));
+          else modal('<h2>' + T('Member saved, email not sent') + '</h2><p>' + esc(T(r.emailError)) + '</p><div class="acts"><button class="btn solid" data-close>' + T('OK') + '</button></div>');
+          S.memberQ = ''; viewMembers();
+        }).catch(function (er) { busy(b, false); err(er.message); });
+      };
+      mm.querySelector('[data-save]').addEventListener('click', go); mm.querySelector('#mf').addEventListener('submit', go);
+      if (!x) setTimeout(function () { mm.querySelector('#mn').focus(); }, 50);
     });
   }
 

@@ -87,7 +87,8 @@ open('welcome.html', 'w').write(welcome)
 open('opening.html', 'w').write(opening)
 # ---- SORA Privé: welcome email sent when someone joins a paid membership ----
 # Two versions (monthly and upfront) so nothing depends on Brevo logic.
-# Brevo fills in {{ contact.FIRSTNAME }}; anyone without a first name gets "Hello there".
+# Sent by the staff app (api/members.js) through Brevo, which fills in {{ params.FIRSTNAME }} and
+# {{ params.MEMBER_NUMBER }}. Anyone without a first name gets "Hello there".
 def card():
     # The real SORA Privé card (v3, as on membership.html), rendered from the website's own CSS.
     # Email apps can't draw the gold mark, so it's an image: assets/email/prive-card.png (880x640, shown at 440).
@@ -109,10 +110,10 @@ def prive(plan_rows, credit_text, cancel_text):
       'Welcome to SORA Privé', 'Your membership is ready. Here is how your credit and member prices work.',
       card(),
       h('Welcome to SORA Privé')
-      + p('Hello {{ contact.FIRSTNAME | default : "there" }},')
+      + p('Hello {{ params.FIRSTNAME | default : "there" }},')
       + p('Thank you for becoming a SORA Privé member. It means a great deal to us, and we can’t wait to look after you.')
       + h2('Your membership')
-      + summary(plan_rows)
+      + summary([('Member no.', '{{ params.MEMBER_NUMBER }}')] + plan_rows)
       + h2('How your credit works')
       + p(credit_text)
       + p('When you book, your Privé member price is applied first, then your credit is used towards it. If your credit doesn’t cover the full cost, you simply pay the difference. Credit can be used on nail, hair, facial and lash treatments.')
@@ -122,7 +123,7 @@ def prive(plan_rows, credit_text, cancel_text):
                'Members-only offers',
                'Priority access to treatment slots and new launches',
                'A welcome pack, and a birthday gift every year'])
-      + p('Your welcome pack will be ready for you at your next visit. And so we can celebrate with you, just reply to this email with your birthday month.', 'margin-top:10px;')
+      + p('Your welcome pack will be ready for you at your next visit, and your birthday gift will be waiting for you in your birthday month.', 'margin-top:10px;')
       + button('Book your next treatment', f'{SITE}/contact')
       + p(f'<a href="{SITE}/terms#membership" style="color:{INK};font-size:13px;letter-spacing:1px;">Membership terms →</a>')
       + p(cancel_text, 'font-size:13px;color:#8a7a6e;')

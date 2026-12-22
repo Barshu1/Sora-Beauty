@@ -154,6 +154,22 @@ CREATE TABLE IF NOT EXISTS subscribers (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS subscribers_email ON subscribers (lower(email));
 
+-- SORA Privé members, signed up in the studio by staff (welcome email sent through Brevo)
+CREATE TABLE IF NOT EXISTS members (
+  id              serial PRIMARY KEY,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  full_name       text NOT NULL,
+  dob             date NOT NULL,
+  email           text NOT NULL,
+  phone           text NOT NULL,
+  plan            text NOT NULL CHECK (plan IN ('monthly','upfront')),
+  created_by      integer NOT NULL REFERENCES staff_users(id),
+  welcome_sent_at timestamptz,
+  welcome_sent_by integer REFERENCES staff_users(id),
+  welcome_error   text NOT NULL DEFAULT ''
+);
+CREATE UNIQUE INDEX IF NOT EXISTS members_email ON members (lower(email));
+
 CREATE TABLE IF NOT EXISTS app_meta (
   key   text PRIMARY KEY,
   value text NOT NULL
@@ -164,6 +180,7 @@ CREATE TABLE IF NOT EXISTS app_meta (
 const UP_TO_DATE = `
   SELECT to_regclass('public.visits') IS NOT NULL
      AND to_regclass('public.subscribers') IS NOT NULL
+     AND to_regclass('public.members') IS NOT NULL
      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'staff_users' AND column_name = 'lang')
      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'sales' AND column_name = 'source')
      AND EXISTS (SELECT 1 FROM services)

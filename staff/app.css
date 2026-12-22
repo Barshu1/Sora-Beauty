@@ -224,3 +224,7 @@ table.t .n{text-align:right;padding-right:0}
 .who-menu .langs button.on:hover{background:var(--paper)}
 /* Chinese reads better without wide letter-spacing */
 html[lang^="zh"] .nav button,html[lang^="zh"] .btn,html[lang^="zh"] .f,html[lang^="zh"] .grp-t,html[lang^="zh"] .v-wait,html[lang^="zh"] .pill,html[lang^="zh"] .stat .k{letter-spacing:.06em}
+
+/* Members: on phones the plan, email status and buttons sit under the name */
+.m-sm{display:none}
+@media (max-width:640px){.m-sm{display:block;margin-top:8px}.m-sm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}}

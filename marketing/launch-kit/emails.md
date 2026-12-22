@@ -131,6 +131,7 @@ card design changes on the website, re-render this image.
 > Thank you for becoming a SORA Privé member. It means a great deal to us, and we can't wait to look after you.
 >
 > **Your membership**
+> Member no.: 0001 *(from the staff app)*
 > Plan: SORA Privé, monthly *(Privé Upfront, annual)*
 > Membership fee: £30 a month *(Paid: £360 for the year)*
 > Treatment credit: £30 each month *(£400)*
@@ -148,7 +149,7 @@ card design changes on the website, re-render this image.
 > ✦ Priority access to treatment slots and new launches
 > ✦ A welcome pack, and a birthday gift every year
 >
-> Your welcome pack will be ready for you at your next visit. And so we can celebrate with you, just reply to this email with your birthday month.
+> Your welcome pack will be ready for you at your next visit, and your birthday gift will be waiting for you in your birthday month.
 >
 > **[Book your next treatment]** → https://sorasora.co.uk/contact
 > Membership terms → https://sorasora.co.uk/terms#membership
@@ -159,42 +160,32 @@ card design changes on the website, re-render this image.
 > See you soon. The coffee's on us, as always.
 > The Sora team
 
-### How it's sent: by staff, in the studio, when a guest signs up
+### How it's sent: from the staff app, when a guest signs up in the studio
 
-Members only sign up in the studio, not on the website. So staff send this email themselves straight after
-the sign-up. In Brevo the simplest way for a "send it now to this one person" email is to have **adding the
-member to a list do the sending**: one form for staff, and the email goes within a minute.
+Members only sign up in the studio. Staff open **Members → + New member** in the staff app and enter the
+guest's **full name, date of birth, email, phone** and **plan**. When they tap **Save & send welcome email**,
+the member is saved, given a member number (0001, 0002 …) and sent the right welcome email (monthly or
+upfront) through Brevo. The email greets them by first name and shows their member number.
 
-**Owner: one-off setup (about 10 minutes)**
-1. **Templates → New template → Paste your code.** Paste in the whole of `prive-monthly.html`. Name it
-   "SORA Privé welcome: monthly", then set the subject, preview text and sender above. Do the same for
-   `prive-upfront.html` as "SORA Privé welcome: upfront".
-2. **Contacts → Lists:** create two lists, "SORA Privé monthly" and "Privé Upfront".
-3. **Automations → Create → Custom workflow.** The trigger is "Contact added to list: SORA Privé monthly",
-   and the action is "Send an email: SORA Privé welcome: monthly", sent straight away. Make a second
-   workflow for the upfront list.
-4. Give each staff member their own Brevo login (Settings → Users). Use a role that can add contacts
-   but can't send campaigns.
-5. Send a test to yourself first (Templates → … → Send a test) and open it on your phone. In the test,
-   the name line may show `{{ contact.FIRSTNAME … }}`; real sends fill it in.
+- If an email can't be sent, the member is still saved. The list shows **Not sent**, and staff tap **Send** once it's fixed.
+- A typo in the email address: tap **Edit**, correct it, then **Resend**.
+- Staff can see each member's name, email and plan. Only the owner sees date of birth and phone.
+- Joining Privé doesn't add anyone to the newsletter.
 
-**Staff: at the desk, after the guest has signed up and paid**
-1. Ask: "What's the best email for your membership details?" Read it back to them.
-2. In Brevo (on the studio tablet or phone): **Contacts → Add a contact.** Fill in the email and **FIRSTNAME**.
-   Under lists, tick **only one**: "SORA Privé monthly" or "Privé Upfront", whichever they bought.
-3. Save. The welcome email goes out within a minute. Tell them: "You'll have an email from us with
-   everything about your membership. Check your junk folder if it's not there."
-4. Hand over the welcome pack now, or note that it's waiting for their next visit.
-5. Wrong list ticked? Remove them from it, add them to the right one, and send the guest a quick sorry.
+**Owner: one-off setup in Brevo and Vercel (about 10 minutes)**
+1. **Brevo → Templates → New template → Paste your code.** Paste in the whole of `prive-monthly.html`.
+   Name it "SORA Privé welcome: monthly", then set the subject, preview text and sender (info@sorasora.co.uk).
+   Do the same for `prive-upfront.html` as "SORA Privé welcome: upfront". Note each template's **ID number**.
+2. **Vercel → the project → Settings → Environment Variables:** add
+   `BREVO_PRIVE_MONTHLY_TEMPLATE_ID` and `BREVO_PRIVE_UPFRONT_TEMPLATE_ID` with those two numbers.
+   `BREVO_API_KEY` is already used for the website sign-up, so it stays as it is. Then redeploy.
+3. Test it: add yourself as a member in the staff app and check the email on your phone.
+   In a Brevo "Send a test", the name and member number may show as `{{ params.… }}`; real sends fill them in.
 
-Don't add members to the newsletter list ("Sora website") unless they say yes to the newsletter. Joining
-Privé on its own isn't consent to marketing emails.
-
-**If Brevo isn't to hand:** send it from the info@sorasora.co.uk inbox instead. Copy the text from "Copy"
-above, write their name in, and delete whichever version (monthly or upfront) doesn't apply.
+The templates use `{{ params.FIRSTNAME }}` and `{{ params.MEMBER_NUMBER }}`. The staff app sends both.
 
 ### [CONFIRM] before turning it on
-- [x] Members sign up in the studio; staff send the email straight after (owner confirmed, 22 Dec 2026).
+- [x] Members sign up in the studio; staff send the email from the staff app (owner, 22 Dec 2026).
 - [x] Welcome pack is given at their next visit (owner confirmed, 22 Dec 2026).
-- [x] Birthday line stays: members reply with their birthday month (owner confirmed, 22 Dec 2026). Staff note the month in Brevo (add a BIRTHDAY_MONTH contact attribute) so the gift isn't missed.
-- [ ] Do you want their member number in the email? If yes, add a Brevo contact attribute (e.g. MEMBER_NUMBER) and I'll add it to the card.
+- [x] Birthday: date of birth is now taken in the studio, so the email no longer asks them to reply with it.
+- [x] Member number is shown in the email (from the staff app).
