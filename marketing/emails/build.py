@@ -90,24 +90,22 @@ open('opening.html', 'w').write(opening)
 # Sent by the staff app (api/members.js) through Brevo, which fills in {{ params.FIRSTNAME }} and
 # {{ params.MEMBER_NUMBER }}. Anyone without a first name gets "Hello there".
 def card():
-    # The SORA Privé card (v3 look from membership.html: deep brown, cream type, gold そら), built from
-    # text and colour only, no image. Shows the member's own number. Outlook squares the corners; that's fine.
-    CREAMT, GOLDT = '#ecdcbe', '#d4ae68'
-    JP = "'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif JP','Songti SC',serif"
+    # The SORA Privé card, matching the front of the website card (v3 on membership.html): deep brown,
+    # "SORA STUDIO" and "Privé" stacked on the left, the gold Sora mark running off the right edge.
+    # Only the gold mark is a picture (assets/email/prive-mark.png, cut from the website card at 2x);
+    # everything else is text and colour, so with pictures blocked the card still shows.
+    CREAMT = '#ecdcbe'
     return (f'<tr><td align="center" style="padding:30px 20px 0;">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#2f1e16" '
             f'style="width:100%;max-width:440px;background-color:#2f1e16;background-image:linear-gradient(160deg,#35241b 0%,#2f1e16 50%,#291a13 100%);'
-            f'border-radius:18px;box-shadow:0 22px 40px -18px rgba(40,26,18,.55);">'
-            f'<tr><td style="padding:26px 30px 0;" valign="top">'
-            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-            f'<td valign="top" style="font-family:{SANS};font-size:11px;letter-spacing:5px;color:{CREAMT};padding-top:8px;">SORA STUDIO</td>'
-            f'<td align="right" valign="top" style="font-family:{JP};font-size:46px;line-height:1;color:{GOLDT};letter-spacing:-2px;">そら</td>'
-            '</tr></table></td></tr>'
-            f'<tr><td style="padding:34px 30px 0;font-family:{SERIF};font-style:italic;font-size:36px;line-height:1;color:{CREAMT};">Privé</td></tr>'
-            f'<tr><td style="padding:30px 30px 26px;">'
-            f'<p style="margin:0 0 4px;font-family:{SANS};font-size:9px;letter-spacing:4px;color:#b9a68a;">MEMBER NO.</p>'
-            f'<p style="margin:0;font-family:{SERIF};font-size:22px;letter-spacing:6px;color:{CREAMT};">{{{{ params.MEMBER_NUMBER }}}}</p>'
-            '</td></tr></table></td></tr>')
+            f'border-radius:18px;box-shadow:0 22px 40px -18px rgba(40,26,18,.55);"><tr>'
+            f'<td valign="middle" style="padding:0 0 0 30px;">'
+            f'<p style="margin:0;font-family:{SANS};font-size:12px;letter-spacing:5px;color:{CREAMT};white-space:nowrap;">SORA STUDIO</p>'
+            f'<p style="margin:10px 0 0;font-family:{SERIF};font-style:italic;font-size:30px;line-height:1.1;color:{CREAMT};">Privé</p></td>'
+            f'<td width="47%" valign="top" align="right" style="width:47%;padding:0;line-height:0;font-size:0;">'
+            f'<img src="{SITE}/assets/email/prive-mark.png" alt="" width="208" '
+            f'style="display:block;width:100%;max-width:208px;height:auto;border:0;margin-left:auto;border-radius:0 18px 18px 0;"></td>'
+            '</tr></table></td></tr>')
 def perk(t):
     return (f'<tr><td valign="top" style="padding:0 12px 10px 0;font-family:{SANS};font-size:13px;color:{GOLD};">✦</td>'
             f'<td style="padding:0 0 10px;font-family:{SANS};font-size:15px;line-height:1.6;color:{BODY};">{t}</td></tr>')
@@ -126,7 +124,7 @@ def prive(plan_rows, credit_text, cancel_text):
       + p('Hello {{ params.FIRSTNAME | default : "there" }},')
       + p('Thank you for becoming a SORA Privé member. It means a great deal to us, and we can’t wait to look after you.')
       + h2('Your membership')
-      + summary(plan_rows)
+      + summary([('Member no.', '{{ params.MEMBER_NUMBER }}')] + plan_rows)
       + h2('How your credit works')
       + p(credit_text)
       + p('When you book, your Privé member price is applied first, then your credit is used towards it. If your credit doesn’t cover the full cost, you simply pay the difference. Credit can be used on nail, hair, facial and lash treatments.')

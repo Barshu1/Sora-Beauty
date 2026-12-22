@@ -120,8 +120,10 @@ joined.
 **Subject:** Welcome to SORA Privé ✦
 **Preview text:** Your membership is ready. Here is how your credit and member prices work.
 
-**Top of the email:** the SORA Privé card, built from text and colour only (no image), in the website's
-v3 look: deep brown, cream "SORA STUDIO" and "Privé", a gold そら, and the member's own number.
+**Top of the email:** the SORA Privé card, matching the front of the website card: deep brown, "SORA STUDIO"
+and "Privé" on the left, the gold Sora mark running off the right edge. Only the gold mark is a picture
+(`assets/email/prive-mark.png`, cut from the website card); the rest is text and colour, so the card still
+shows if pictures are blocked. If the website card changes, re-cut the mark.
 
 ### Copy (monthly version; the upfront changes are in brackets)
 
