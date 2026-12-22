@@ -486,5 +486,8 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Do the standard appointment terms still apply?": "标准预约条款是否仍然适用？",
 "Yes. SORA Studio’s usual booking, cancellation and no-show policies apply to all member appointments. Priority access is subject to availability.": "是的。SORA Studio 的常规预约、取消及爽约政策适用于所有会员预约。优先预约视空位情况而定。",
 "Tap the card to turn it over": "轻触卡片可翻面",
-"2% back as credit on what you spend": "消费金额 2% 返还为额度"
+"__old2pc": "消费金额 2% 返还为额度",
+"2% reward credit on every purchase": "每笔消费 2% 返还为奖励额度",
+"How do reward points work?": "奖励积分如何运作？",
+"Privé members earn 2% of every purchase back as reward credit, added to your account automatically. One credit equals £1, so spending £30 adds £0.60 credit to your balance.": "Privé 会员每笔消费可获得 2% 的奖励额度，并自动存入您的账户。1 个额度等于 £1，例如消费 £30 即可获得 £0.60 额度。"
 };

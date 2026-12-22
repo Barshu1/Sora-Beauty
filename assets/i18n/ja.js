@@ -486,5 +486,8 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Do the standard appointment terms still apply?": "通常の予約規約は適用されますか？",
 "Yes. SORA Studio’s usual booking, cancellation and no-show policies apply to all member appointments. Priority access is subject to availability.": "はい。SORA Studioの通常の予約・キャンセル・無断キャンセルに関するポリシーは、すべての会員のご予約に適用されます。優先予約は空き状況によります。",
 "Tap the card to turn it over": "カードをタップすると裏面が見られます",
-"2% back as credit on what you spend": "ご利用金額の2%をクレジットで還元"
+"__old2pc": "ご利用金額の2%をクレジットで還元",
+"2% reward credit on every purchase": "すべてのご購入で2%をリワードクレジットとして還元",
+"How do reward points work?": "リワードポイントの仕組みは？",
+"Privé members earn 2% of every purchase back as reward credit, added to your account automatically. One credit equals £1, so spending £30 adds £0.60 credit to your balance.": "Privé会員の方は、すべてのご購入金額の2%がリワードクレジットとして自動的にアカウントに追加されます。1クレジット＝£1なので、£30のご利用で£0.60分のクレジットが貯まります。"
 };
