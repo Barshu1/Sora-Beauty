@@ -147,7 +147,7 @@ Brevo doesn't need a photo for it.
 > ✦ Priority access to treatment slots and new launches
 > ✦ A welcome pack, and a birthday gift every year
 >
-> Your welcome pack will be ready for you at your next visit. And so we can celebrate with you, just reply to this email with your birthday month. [CONFIRM]
+> Your welcome pack will be ready for you at your next visit. And so we can celebrate with you, just reply to this email with your birthday month.
 >
 > **[Book your next treatment]** → https://sorasora.co.uk/contact
 > Membership terms → https://sorasora.co.uk/terms#membership
@@ -195,5 +195,5 @@ above, write their name in, and delete whichever version (monthly or upfront) do
 ### [CONFIRM] before turning it on
 - [x] Members sign up in the studio; staff send the email straight after (owner confirmed, 22 Dec 2026).
 - [x] Welcome pack is given at their next visit (owner confirmed, 22 Dec 2026).
-- [ ] Is asking them to reply with their birthday month OK? If you'd rather collect it at the desk or in the staff app, I'll remove that line.
+- [x] Birthday line stays: members reply with their birthday month (owner confirmed, 22 Dec 2026). Staff note the month in Brevo (add a BIRTHDAY_MONTH contact attribute) so the gift isn't missed.
 - [ ] Do you want their member number in the email? If yes, add a Brevo contact attribute (e.g. MEMBER_NUMBER) and I'll add it to the card.
