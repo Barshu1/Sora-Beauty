@@ -884,3 +884,12 @@ html[data-theme="dark"] .faq-head h2 em,html[data-theme="dark"] .faq-item summar
   .legal-r > span a,.hero-note a{position:relative}
   .legal-r > span a::after,.hero-note a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
 }
+/* Card flip: Safari on iPhone can ignore backface-visibility, which showed both sides at once
+   (front mirrored through the back). Hide the side facing away at the half-way point instead. */
+.m-flip{transition:transform .9s cubic-bezier(.45,0,.55,1)}
+.m-front{visibility:visible;transition:visibility 0s linear .45s}
+.m-back{visibility:hidden;transition:visibility 0s linear .45s}
+.m-flip.flipped .m-front{visibility:hidden}
+.m-flip.flipped .m-back{visibility:visible}
+.card-stage .m-card{will-change:auto}
+@media (prefers-reduced-motion:reduce){.m-front,.m-back{transition:none}}
