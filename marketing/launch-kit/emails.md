@@ -170,6 +170,7 @@ upfront) through Brevo. The email greets them by first name and shows their memb
 - If an email can't be sent, the member is still saved. The list shows **Not sent**, and staff tap **Send** once it's fixed.
 - A typo in the email address: tap **Edit**, correct it, then **Resend**.
 - Staff can see each member's name, email and plan. Only the owner sees date of birth and phone.
+- The owner can **Delete** a member (for example a test entry or a duplicate). That removes their details for good, but doesn't unsend the email or cancel their payment.
 - Joining Privé doesn't add anyone to the newsletter.
 
 **Owner: one-off setup in Brevo and Vercel (about 10 minutes)**

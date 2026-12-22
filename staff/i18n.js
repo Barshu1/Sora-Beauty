@@ -380,7 +380,13 @@ window.SORA_STAFF_I18N = {
     "That member was not found. Please refresh.": "找不到该会员，请刷新。",
     "The welcome email isn’t set up yet. The member is saved. Ask the owner to finish the Brevo setup, then tap Resend.": "欢迎邮件尚未设置。会员已保存。请让店主完成 Brevo 设置，然后点击重新发送。",
     "Brevo didn’t accept the welcome email. The member is saved. Check the email address, then tap Resend.": "Brevo 未能发送欢迎邮件。会员已保存。请检查邮箱地址，然后点击重新发送。",
-    "Couldn’t reach Brevo to send the welcome email. The member is saved. Tap Resend in a minute.": "无法连接 Brevo 发送欢迎邮件。会员已保存。请稍后点击重新发送。"
+    "Couldn’t reach Brevo to send the welcome email. The member is saved. Tap Resend in a minute.": "无法连接 Brevo 发送欢迎邮件。会员已保存。请稍后点击重新发送。",
+    "Delete": "删除",
+    "Delete member no. {no}?": "删除会员 {no}？",
+    "This removes {name} and all their details from the staff app for good.": "这会从员工系统中永久删除 {name} 及其全部资料。",
+    "It doesn’t unsend their welcome email or cancel their membership payment. Do that separately if needed.": "这不会撤回已发送的欢迎邮件，也不会取消会员付款。如有需要请另行处理。",
+    "Delete member": "删除会员",
+    "Member no. {no} deleted": "会员 {no} 已删除"
   },
 
   vi: {
@@ -761,6 +767,12 @@ window.SORA_STAFF_I18N = {
     "That member was not found. Please refresh.": "Không tìm thấy hội viên này. Vui lòng tải lại.",
     "The welcome email isn’t set up yet. The member is saved. Ask the owner to finish the Brevo setup, then tap Resend.": "Email chào mừng chưa được thiết lập. Hội viên đã được lưu. Nhờ chủ tiệm hoàn tất thiết lập Brevo, rồi bấm Gửi lại.",
     "Brevo didn’t accept the welcome email. The member is saved. Check the email address, then tap Resend.": "Brevo không nhận email chào mừng. Hội viên đã được lưu. Kiểm tra địa chỉ email, rồi bấm Gửi lại.",
-    "Couldn’t reach Brevo to send the welcome email. The member is saved. Tap Resend in a minute.": "Không kết nối được Brevo để gửi email chào mừng. Hội viên đã được lưu. Bấm Gửi lại sau một phút."
+    "Couldn’t reach Brevo to send the welcome email. The member is saved. Tap Resend in a minute.": "Không kết nối được Brevo để gửi email chào mừng. Hội viên đã được lưu. Bấm Gửi lại sau một phút.",
+    "Delete": "Xóa",
+    "Delete member no. {no}?": "Xóa hội viên số {no}?",
+    "This removes {name} and all their details from the staff app for good.": "Thao tác này xóa vĩnh viễn {name} và mọi thông tin của họ khỏi ứng dụng nhân viên.",
+    "It doesn’t unsend their welcome email or cancel their membership payment. Do that separately if needed.": "Thao tác này không thu hồi email chào mừng đã gửi và không hủy khoản thanh toán hội viên. Hãy xử lý riêng nếu cần.",
+    "Delete member": "Xóa hội viên",
+    "Member no. {no} deleted": "Đã xóa hội viên số {no}"
   }
 };

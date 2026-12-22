@@ -3,6 +3,7 @@
 // POST  /api/members { fullName, dob, email, phone, plan }     -> add a member and send the Privé welcome email
 // POST  /api/members { id, resend: true }                      -> send the welcome email again
 // PATCH /api/members { id, fullName?, dob?, email?, phone?, plan? } -> correct a member's details
+// DELETE /api/members { id }                                  -> delete a member and their details (owner only)
 // Welcome emails use Brevo templates: BREVO_PRIVE_MONTHLY_TEMPLATE_ID and BREVO_PRIVE_UPFRONT_TEMPLATE_ID.
 import { q } from './_lib/db.js';
 import { handler, readBody, query, str, isoDate, londonToday, HttpError } from './_lib/http.js';
@@ -129,5 +130,15 @@ export default handler({
       throw e;
     }
     return { member: await load(rows[0].id, me) };
+  },
+
+  // Removes the member's details for good. It doesn't unsend an email or cancel a payment.
+  async DELETE(req) {
+    await requireUser(req, 'owner');
+    const b = await readBody(req);
+    const { rows } = await q('DELETE FROM members WHERE id = $1 RETURNING id, full_name', [Number(b.id)]);
+    if (!rows[0]) throw new HttpError(404, 'That member was not found. Please refresh.');
+    console.log('Member deleted', memberNo(rows[0].id));
+    return { ok: true, memberNo: memberNo(rows[0].id) };
   }
 });

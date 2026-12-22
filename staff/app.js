@@ -652,7 +652,8 @@
         (j.members.length ? '<div class="card"><table class="t"><thead><tr><th>' + T('No.') + '</th><th>' + T('Name') + '</th><th class="hide-sm">' + T('Plan') + '</th><th class="hide-sm">' + T('Welcome email') + '</th><th class="hide-sm"></th></tr></thead><tbody>' +
           j.members.map(function (x) {
             var pill = x.welcomeSent ? '<span class="pill">' + T('Sent') + '</span>' : '<span class="pill void">' + T('Not sent') + '</span>';
-            var acts = '<button class="btn ghost small" data-act="resend">' + (x.welcomeSent ? T('Resend') : T('Send')) + '</button> <button class="btn ghost small" data-act="edit">' + T('Edit') + '</button>';
+            var acts = '<button class="btn ghost small" data-act="resend">' + (x.welcomeSent ? T('Resend') : T('Send')) + '</button> <button class="btn ghost small" data-act="edit">' + T('Edit') + '</button>' +
+              (isOwner() ? ' <button class="btn danger small" data-act="del">' + T('Delete') + '</button>' : '');
             return '<tr data-m="' + x.id + '"><td>' + esc(x.memberNo) + '</td><td>' + esc(x.fullName) + '<div class="muted" style="font-size:.78rem">' + esc(x.email) + '</div>' +
               '<div class="muted" style="font-size:.78rem">' + T('Joined {date}', { date: esc(niceDate(x.joined)) }) + (x.createdBy ? ' · ' + T('by {name}', { name: esc(x.createdBy) }) : '') + '</div>' +
               '<div class="m-sm"><span class="muted" style="font-size:.78rem">' + planName(x.plan) + '</span> ' + pill + '<div class="m-sm-acts">' + acts + '</div></div></td>' +
@@ -666,6 +667,7 @@
       $$('tr[data-m]', m).forEach(function (tr) {
         var x = j.members.find(function (y) { return y.id === Number(tr.dataset.m); });
         tr.querySelectorAll('[data-act="edit"]').forEach(function (eb) { eb.addEventListener('click', function () { memberForm(x); }); });
+        tr.querySelectorAll('[data-act="del"]').forEach(function (db) { db.addEventListener('click', function () { deleteMember(x); }); });
         tr.querySelectorAll('[data-act="resend"]').forEach(function (rb) { rb.addEventListener('click', function (e) {
           if (x.welcomeSent && !confirm(T('Send the welcome email to {email} again?', { email: x.email }))) return;
           var b = e.currentTarget; busy(b, true);
@@ -676,6 +678,20 @@
         }); });
       });
     }).catch(failed);
+  }
+  function deleteMember(x) {
+    modal('<h2>' + T('Delete member no. {no}?', { no: esc(x.memberNo) }) + '</h2>' +
+      '<p>' + T('This removes {name} and all their details from the staff app for good.', { name: '<b>' + esc(x.fullName) + '</b>' }) + '</p>' +
+      '<p class="muted" style="font-size:.88rem">' + T('It doesn’t unsend their welcome email or cancel their membership payment. Do that separately if needed.') + '</p>' +
+      '<div class="err" id="derr"></div>' +
+      '<div class="acts"><button class="btn ghost" data-close>' + T('Keep') + '</button><button class="btn danger" data-save>' + T('Delete member') + '</button></div>', function (mm, close) {
+      mm.querySelector('[data-save]').addEventListener('click', function () {
+        var b = mm.querySelector('[data-save]'); busy(b, true);
+        api('DELETE', '/api/members', { id: x.id })
+          .then(function () { close(); toast(T('Member no. {no} deleted', { no: x.memberNo })); viewMembers(); })
+          .catch(function (er) { busy(b, false); mm.querySelector('#derr').textContent = er.message; });
+      });
+    });
   }
   function memberForm(x) {
     // Staff don't see a member's date of birth or phone once saved; the owner does
