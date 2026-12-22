@@ -158,24 +158,42 @@ Brevo doesn't need a photo for it.
 > See you soon. The coffee's on us, as always.
 > The Sora team
 
-### Setting it up in Brevo (owner, about 10 minutes)
+### How it's sent: by staff, in the studio, when a guest signs up
 
+Members only sign up in the studio, not on the website. So staff send this email themselves straight after
+the sign-up. In Brevo the simplest way for a "send it now to this one person" email is to have **adding the
+member to a list do the sending**: one form for staff, and the email goes within a minute.
+
+**Owner: one-off setup (about 10 minutes)**
 1. **Templates → New template → Paste your code.** Paste in the whole of `prive-monthly.html`. Name it
    "SORA Privé welcome: monthly", then set the subject, preview text and sender above. Do the same for
    `prive-upfront.html` as "SORA Privé welcome: upfront".
 2. **Contacts → Lists:** create two lists, "SORA Privé monthly" and "Privé Upfront".
 3. **Automations → Create → Custom workflow.** The trigger is "Contact added to list: SORA Privé monthly",
-   and the action is "Send an email: SORA Privé welcome: monthly". Make a second workflow for the upfront list.
-4. When someone joins, staff add them in Brevo to the right list, with their email and **FIRSTNAME**.
-   The email says "Hello there" if there's no first name.
+   and the action is "Send an email: SORA Privé welcome: monthly", sent straight away. Make a second
+   workflow for the upfront list.
+4. Give each staff member their own Brevo login (Settings → Users). Use a role that can add contacts
+   but can't send campaigns.
 5. Send a test to yourself first (Templates → … → Send a test) and open it on your phone. In the test,
    the name line may show `{{ contact.FIRSTNAME … }}`; real sends fill it in.
 
-Later, the staff app could send this automatically when a membership is recorded (just as `api/subscribe.js`
-sends the circle welcome). That's a website change, so it needs its own yes.
+**Staff: at the desk, after the guest has signed up and paid**
+1. Ask: "What's the best email for your membership details?" Read it back to them.
+2. In Brevo (on the studio tablet or phone): **Contacts → Add a contact.** Fill in the email and **FIRSTNAME**.
+   Under lists, tick **only one**: "SORA Privé monthly" or "Privé Upfront", whichever they bought.
+3. Save. The welcome email goes out within a minute. Tell them: "You'll have an email from us with
+   everything about your membership. Check your junk folder if it's not there."
+4. Hand over the welcome pack now, or note that it's waiting for their next visit.
+5. Wrong list ticked? Remove them from it, add them to the right one, and send the guest a quick sorry.
+
+Don't add members to the newsletter list ("Sora website") unless they say yes to the newsletter. Joining
+Privé on its own isn't consent to marketing emails.
+
+**If Brevo isn't to hand:** send it from the info@sorasora.co.uk inbox instead. Copy the text from "Copy"
+above, write their name in, and delete whichever version (monthly or upfront) doesn't apply.
 
 ### [CONFIRM] before turning it on
-- [ ] How do people join? The website's "Join Privé" button goes to the contact page, so I've assumed staff sign them up.
+- [x] Members sign up in the studio; staff send the email straight after (owner confirmed, 22 Dec 2026).
 - [x] Welcome pack is given at their next visit (owner confirmed, 22 Dec 2026).
 - [ ] Is asking them to reply with their birthday month OK? If you'd rather collect it at the desk or in the staff app, I'll remove that line.
 - [ ] Do you want their member number in the email? If yes, add a Brevo contact attribute (e.g. MEMBER_NUMBER) and I'll add it to the card.
