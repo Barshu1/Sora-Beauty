@@ -485,5 +485,6 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.zh={
 "Monthly Privé renews automatically until cancelled, with no minimum commitment. Cancel before your next payment to stop it renewing. Privé Upfront covers a 12-month period; please confirm renewal and any refund arrangements with us before purchasing. Your statutory rights are unaffected.": "月度 Privé 会自动续费直至取消，无最短期限要求。在下次扣款前取消即可停止续费。Privé Upfront 为期 12 个月，购买前请与我们确认续期及退款安排。您的法定权利不受影响。",
 "Do the standard appointment terms still apply?": "标准预约条款是否仍然适用？",
 "Yes. SORA Studio’s usual booking, cancellation and no-show policies apply to all member appointments. Priority access is subject to availability.": "是的。SORA Studio 的常规预约、取消及爽约政策适用于所有会员预约。优先预约视空位情况而定。",
-"Tap the card to turn it over": "轻触卡片可翻面"
+"Tap the card to turn it over": "轻触卡片可翻面",
+"2% back as credit on what you spend": "消费金额 2% 返还为额度"
 };

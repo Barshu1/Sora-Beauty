@@ -485,5 +485,6 @@ window.SORA_I18N=window.SORA_I18N||{};window.SORA_I18N.ja={
 "Monthly Privé renews automatically until cancelled, with no minimum commitment. Cancel before your next payment to stop it renewing. Privé Upfront covers a 12-month period; please confirm renewal and any refund arrangements with us before purchasing. Your statutory rights are unaffected.": "月額Privéは解約されるまで自動更新され、最低契約期間はありません。次回のお支払い前に解約すれば更新は停止されます。Privé Upfrontは12か月間のプランです。ご購入前に、更新および返金について当店にご確認ください。お客様の法的権利は影響を受けません。",
 "Do the standard appointment terms still apply?": "通常の予約規約は適用されますか？",
 "Yes. SORA Studio’s usual booking, cancellation and no-show policies apply to all member appointments. Priority access is subject to availability.": "はい。SORA Studioの通常の予約・キャンセル・無断キャンセルに関するポリシーは、すべての会員のご予約に適用されます。優先予約は空き状況によります。",
-"Tap the card to turn it over": "カードをタップすると裏面が見られます"
+"Tap the card to turn it over": "カードをタップすると裏面が見られます",
+"2% back as credit on what you spend": "ご利用金額の2%をクレジットで還元"
 };
