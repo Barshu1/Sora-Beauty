@@ -35,9 +35,6 @@ to list: Sora website", send straight away.
 > We're opening soon at 6 Pegler Square, Kidbrooke, London SE3 9GR. You'll be among the first to hear
 > the date, and to get first pick of appointments in our opening week.
 >
-> **A welcome from us:** follow @sorasoraldn on Instagram and show it at your first appointment
-> for 10% off. (New clients only, one per person, not combined with other offers.)
->
 > Until then, come and say hello on Instagram. We'd love to know what you're hoping to book.
 >
 > Speak soon,
@@ -72,9 +69,6 @@ Brevo's free plan sends 300 emails a day; if the list is bigger, Brevo spreads i
 > Facials: restoring facials tailored to your skin. From £40.
 >
 > Every visit comes with coffee, tea, a cold drink or a small snack. Just ask.
->
-> **Your welcome offer:** follow @sorasoraldn on Instagram and show it at your first appointment
-> for 10% off. (New clients only, one per person, not combined with other offers.)
 >
 > **Opening hours**
 > Tuesday to Saturday, 10:00 to 19:00

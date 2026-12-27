@@ -10,11 +10,6 @@ def h(t, size=30):
     return f'<h1 style="margin:0 0 22px;font-family:{SERIF};font-weight:400;font-size:{size}px;line-height:1.2;color:{INK};">{t}</h1>'
 def h2(t):
     return f'<p style="margin:26px 0 10px;font-family:{SANS};font-size:11px;letter-spacing:3px;text-transform:uppercase;color:{INK};">{t}</p>'
-def offer():
-    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 22px;border-top:1px solid {LINE};border-bottom:1px solid {LINE};"><tr><td style="padding:18px 0;">'
-            + p(f'<strong style="color:{INK};">A welcome from us:</strong> follow <a href="https://www.instagram.com/sorasoraldn/" style="color:{INK};">@sorasoraldn</a> on Instagram and show it at your first appointment for 10% off.', 'margin:0 0 6px;')
-            + p('New clients only. One per person. Not combined with other offers.', f'margin:0;font-size:12px;color:#8a7a6e;')
-            + '</td></tr></table>')
 def button(label, url):
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 14px;"><tr><td style="background:{BRAND};">'
             f'<a href="{url}" style="display:inline-block;padding:15px 34px;font-family:{SANS};font-size:12px;letter-spacing:3px;text-transform:uppercase;color:{CREAM};text-decoration:none;">{label}</a></td></tr></table>')
@@ -54,7 +49,6 @@ welcome = page(
   + p('Sora (そら) means “sky” in Japanese. We chose it for the feeling we want every visit to have: space, light and a little calm in your day.')
   + p('We’re a small studio in Kidbrooke Village for nails, hair, facials and lashes. Manicures start from £17, and every visit comes with coffee, tea, a cold drink or a small snack, on us.')
   + p(f'<strong style="color:{INK};">We open on Friday 26 February</strong> at 6 Pegler Square, Kidbrooke. You’ll be among the first to hear when opening-week appointments are ready.')
-  + offer()
   + p('Until then, come and say hello on Instagram. We’d love to know what you’re hoping to book.')
   + button('Follow us on Instagram', 'https://www.instagram.com/sorasoraldn/')
   + p(f'Speak soon,<br><span style="font-family:{SERIF};font-size:20px;color:{INK};">Sora Studio</span>', 'margin-top:18px;'),
@@ -74,7 +68,6 @@ opening = page(
       f'<strong style="color:{INK};">Facials.</strong> Restoring facials tailored to your skin. From £40.<br>'
       f'<strong style="color:{INK};">Lashes.</strong> Lash lifts, tints and extensions. From £18.')
   + p('Every visit comes with coffee, tea, a cold drink or a small snack. Just ask.')
-  + offer()
   + h2('Opening hours')
   + p('Tuesday to Saturday, 10:00 to 19:00<br>Sunday, 11:00 to 19:00<br>Monday, closed')
   + button('Book your appointment', f'{SITE}/contact')
