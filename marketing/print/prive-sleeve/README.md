@@ -6,6 +6,7 @@
 |---|---|
 | `sora-prive-sleeve-PRINT.pdf` | The print file. Page 1 = outside, page 2 = inside, page 3 = dieline (cut / fold / slits). 186 × 166 mm pages = 180 × 160 mm flat + 3 mm bleed. |
 | `sora-prive-sleeve-PROOF.pdf` | The same artwork with the dieline drawn on top, for checking only. Don't print this one. |
+| `design-board.pdf`, `design-board.png` | The full design on one A3 page: closed front, opened with the card in its slits, back, and both print sides. For approval and to show the printer. |
 | `preview-closed.png` | How it looks folded: front and back. |
 | `preview-outside.png`, `preview-inside.png` | Flat views with the dieline. |
 | `sora-mark-vector.svg` | The Sora mark as a sharp vector (traced from `assets/logo-mark.png`), for foil or any print size. |
