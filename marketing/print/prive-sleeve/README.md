@@ -13,13 +13,13 @@
 
 ## Size and construction (confirm with the printer)
 - Flat 180 × 160 mm, closed 160 × 90 mm.
-- **Assumed:** back panel 160 × 90 on top; front flap 160 × 70 folds up along the 90 mm line; two 10 mm
-  side flaps on the front flap fold in and glue to the back panel. Closed, the flap covers the back panel
-  from 20 mm down, so the top 20 mm of the inside ("To ____  SORA PRIVÉ") shows above the flap.
+- **Construction (owner confirmed it opens like a folder, 28 Dec 2026):** back panel 160 × 90 on top; front
+  flap 160 × 70 folds up along the 90 mm line; two 10 mm side flaps on the front flap fold in and are
+  **not glued**. Closed, the flap covers the back panel from 20 mm down, so the top 20 mm of the inside
+  ("To ____  SORA PRIVÉ") shows above the flap. Opened, the inside of the flap shows how the credit works.
 - The card (85.6 × 54 mm, standard card size) sits on the inside of the back panel, held by four corner slits.
 - **Ask the printer for their dieline for this size and send it over.** If their folds or flaps are different,
-  the artwork is quick to move. If the side flaps are **glued**, the inside of the flap ("Your credit / Your
-  benefits") can only be read by sliding the card out, so tell me, and I can move that text to the back.
+  the artwork is quick to move.
 
 ## Notes for the printer
 - Colours are designed in RGB. Ask for a CMYK conversion and a printed proof before the full run.
@@ -28,7 +28,7 @@
 - The gold mark on the front is printed as a gold gradient. For a premium finish, ask for **gold hot-foil**
   instead, using `sora-mark-vector.svg` as the foil shape (same position as on page 1).
 - Suggested stock: 350–400 gsm uncoated or soft-touch board, matt finish.
-- Keep glue areas (the two 10 mm side flaps and where they land) free of ink and varnish.
+- No glue: the side flaps just fold in. Crease all three folds.
 - Smallest text is 6 pt, in cream on brown: ask the printer to check it stays crisp.
 - The "To ______" line is on brown, so staff need a **gold or white pen** to write names.
 

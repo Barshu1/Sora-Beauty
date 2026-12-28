@@ -3,7 +3,7 @@
 #
 # Assumed construction (confirm against the printer's dieline before printing):
 #   back panel 160 x 90 (top), front flap 160 x 70 folds up over it along y = 90,
-#   two 10 mm side flaps on the front flap fold in and glue to the back panel, making a pocket.
+#   two 10 mm side flaps on the front flap fold in (not glued), so the sleeve opens like a folder (owner, 28 Dec 2026).
 #   Closed: the flap covers the back panel from 20 mm down; the top 20 mm of the inside stays visible.
 #   The card (85.6 x 54 mm) is held on the inside of the back panel by four corner slits.
 import os
@@ -135,8 +135,8 @@ def dieline_page():
     notes = (f'<svg viewBox="0 0 {PW} {PH}" style="position:absolute;inset:0;width:{PW}mm;height:{PH}mm"><g transform="translate({B},{B})" style="{lab}">'
              f'<text x="90" y="{FOLD/2-30}" text-anchor="middle">BACK PANEL 160 × 90 (inside view)</text>'
              f'<text x="90" y="{FOLD+40}" text-anchor="middle">FRONT FLAP 160 × 70</text>'
-             f'<text x="5" y="{FOLD+36}" text-anchor="middle" transform="rotate(-90 5 {FOLD+36})">glue 10</text>'
-             f'<text x="175" y="{FOLD+36}" text-anchor="middle" transform="rotate(90 175 {FOLD+36})">glue 10</text>'
+             f'<text x="5" y="{FOLD+36}" text-anchor="middle" transform="rotate(-90 5 {FOLD+36})">fold-in flap 10 (no glue)</text>'
+             f'<text x="175" y="{FOLD+36}" text-anchor="middle" transform="rotate(90 175 {FOLD+36})">fold-in flap 10 (no glue)</text>'
              f'<text x="90" y="{FOLD-1.2}" text-anchor="middle" style="fill:{FOLDC}">fold</text>'
              f'<text x="90" y="{H+2.6}" text-anchor="middle">flat 180 × 160 mm · closed 160 × 90 mm · magenta = cut · blue dashed = fold · 3 mm bleed</text>'
              '</g></svg>')
