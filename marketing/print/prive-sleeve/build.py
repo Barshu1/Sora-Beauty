@@ -19,10 +19,10 @@ CX, CY = 10 + (160 - CARD_W)/2, 28   # card top-left (inside view)
 BROWN, BROWN2, BROWN3 = '#35241b', '#2f1e16', '#291a13'
 CREAM, PAPER, INK, BODY, MUTED, GOLD = '#f5f2ea', '#fbf9f5', '#4a3b33', '#6b5a4f', '#8a7a6e', '#b89b6e'
 CREAMT = '#ecdcbe'
-# Whole sleeve is deep brown: text colours re-pointed to light tones that read on brown
-BG = f'linear-gradient(160deg,{BROWN} 0%,{BROWN2} 50%,{BROWN3} 100%)'
-INK, BODY, MUTED = CREAMT, '#d9c7a8', '#b9a68a'
-LINE = 'rgba(236,220,190,.22)'
+# Whole sleeve is cream beige (owner, 28 Dec 2026) so the deep brown card stands out; brown text, gold mark
+BEIGE1, BEIGE2, BEIGE3 = '#f3ede3', '#ece3d5', '#e4d9c8'
+BG = f'linear-gradient(160deg,{BEIGE1} 0%,{BEIGE2} 55%,{BEIGE3} 100%)'
+LINE = 'rgba(96,77,65,.22)'
 MARK = open(os.path.join(HERE, 'mark-path.txt')).read()   # vector Sora mark, viewBox 0 0 362 400
 
 def mark(w_mm, fill, extra_style='', grad=False):
@@ -57,14 +57,14 @@ p{{margin:0}}
 def outside():
     o = f'<div class="page" style="background:{BG}">'
     # front of the closed sleeve = outside of the flap. Drawn upright, then turned 180° (it folds up).
-    front = (f'<div style="position:absolute;inset:0;background:linear-gradient(160deg,{BROWN} 0%,{BROWN2} 50%,{BROWN3} 100%);overflow:hidden">'
+    front = (f'<div style="position:absolute;inset:0;background:{BG};overflow:hidden">'
              + mark(74.8, '', 'position:absolute;right:-32mm;top:-6.3mm', grad=True)
              + f'<div style="position:absolute;left:14mm;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">'
-               f'<p class="caps" style="font-size:7.5pt;letter-spacing:.42em;color:{CREAMT}">Sora Studio</p>'
-               f'<p class="serif" style="font-style:italic;font-size:26pt;line-height:1.1;color:{CREAMT};margin-top:2.5mm">Privé</p></div></div>')
+               f'<p class="caps" style="font-size:7.5pt;letter-spacing:.42em;color:{INK}">Sora Studio</p>'
+               f'<p class="serif" style="font-style:italic;font-size:26pt;line-height:1.1;color:{INK};margin-top:2.5mm">Privé</p></div></div>')
     # flap area incl. bleed below and side flaps, so the brown runs to every edge it touches
     o += box(-B, FOLD, W + 2*B, H - FOLD + B, f'<div style="position:absolute;left:{B+10}mm;top:0;width:160mm;height:70mm;transform:rotate(180deg)">{front}</div>',
-             f'background:{BROWN2}')
+             f'background:{BEIGE2}')
     # back of the closed sleeve = outside of the back panel (upright)
     back = (f'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
             + mark(11, '', grad=True)
