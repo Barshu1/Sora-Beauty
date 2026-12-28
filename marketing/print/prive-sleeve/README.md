@@ -23,12 +23,14 @@
 
 ## Notes for the printer
 - Colours are designed in RGB. Ask for a CMYK conversion and a printed proof before the full run.
-  Deep brown ≈ C0 M30 Y45 K85; cream ≈ C3 M4 Y9 K0.
+  The whole sleeve is deep brown (≈ C0 M30 Y45 K85), inside and out, with cream text (≈ C5 M12 Y28 K0)
+  and gold details. Dark full-ink sheets can mark or crack at the folds: ask for **creasing** before folding.
 - The gold mark on the front is printed as a gold gradient. For a premium finish, ask for **gold hot-foil**
   instead, using `sora-mark-vector.svg` as the foil shape (same position as on page 1).
 - Suggested stock: 350–400 gsm uncoated or soft-touch board, matt finish.
 - Keep glue areas (the two 10 mm side flaps and where they land) free of ink and varnish.
-- Smallest text is 6 pt.
+- Smallest text is 6 pt, in cream on brown: ask the printer to check it stays crisp.
+- The "To ______" line is on brown, so staff need a **gold or white pen** to write names.
 
 ## Wording (from membership.html and the terms, 28 Dec 2026)
 - Front: SORA STUDIO · Privé. Inside top: "To ______" and SORA PRIVÉ. Under the card: "A moment to yourself, at SORA."

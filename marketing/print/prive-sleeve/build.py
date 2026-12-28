@@ -19,14 +19,19 @@ CX, CY = 10 + (160 - CARD_W)/2, 28   # card top-left (inside view)
 BROWN, BROWN2, BROWN3 = '#35241b', '#2f1e16', '#291a13'
 CREAM, PAPER, INK, BODY, MUTED, GOLD = '#f5f2ea', '#fbf9f5', '#4a3b33', '#6b5a4f', '#8a7a6e', '#b89b6e'
 CREAMT = '#ecdcbe'
+# Whole sleeve is deep brown: text colours re-pointed to light tones that read on brown
+BG = f'linear-gradient(160deg,{BROWN} 0%,{BROWN2} 50%,{BROWN3} 100%)'
+INK, BODY, MUTED = CREAMT, '#d9c7a8', '#b9a68a'
+LINE = 'rgba(236,220,190,.22)'
 MARK = open(os.path.join(HERE, 'mark-path.txt')).read()   # vector Sora mark, viewBox 0 0 362 400
 
 def mark(w_mm, fill, extra_style='', grad=False):
     h = w_mm * 400 / 362
     defs = ''
     if grad:
-        fill = 'url(#gold)'
-        defs = ('<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">'
+        gid = 'gold%d' % (abs(hash((w_mm, extra_style))) % 100000)
+        fill = f'url(#{gid})'
+        defs = (f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1">'
                 '<stop offset="0" stop-color="#7a5a2c"/><stop offset=".18" stop-color="#c9a35f"/><stop offset=".32" stop-color="#f7e3b0"/>'
                 '<stop offset=".46" stop-color="#d4ae68"/><stop offset=".6" stop-color="#8f6a33"/><stop offset=".74" stop-color="#e9cf93"/>'
                 '<stop offset=".88" stop-color="#b38a4a"/><stop offset="1" stop-color="#f3dca4"/></linearGradient></defs>')
@@ -50,7 +55,7 @@ p{{margin:0}}
 
 # ---------------- OUTSIDE (printed side A, seen from the outside) ----------------
 def outside():
-    o = f'<div class="page" style="background:{CREAM}">'
+    o = f'<div class="page" style="background:{BG}">'
     # front of the closed sleeve = outside of the flap. Drawn upright, then turned 180° (it folds up).
     front = (f'<div style="position:absolute;inset:0;background:linear-gradient(160deg,{BROWN} 0%,{BROWN2} 50%,{BROWN3} 100%);overflow:hidden">'
              + mark(74.8, '', 'position:absolute;right:-32mm;top:-6.3mm', grad=True)
@@ -62,7 +67,7 @@ def outside():
              f'background:{BROWN2}')
     # back of the closed sleeve = outside of the back panel (upright)
     back = (f'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
-            + mark(11, '#604d41')
+            + mark(11, '', grad=True)
             + f'<p class="caps" style="margin-top:3.2mm;font-size:7pt;letter-spacing:.5em;padding-left:.5em;color:{INK}">Sora Studio</p>'
               f'<p class="serif" style="margin-top:1.2mm;font-size:9pt;color:{MUTED}">そら · the sky</p>'
               f'<div style="width:12mm;height:.25mm;background:{GOLD};margin:5mm 0 4.2mm"></div>'
@@ -73,7 +78,7 @@ def outside():
 
 # ---------------- INSIDE (printed side B) ----------------
 def inside():
-    i = f'<div class="page" style="background:{CREAM}">'
+    i = f'<div class="page" style="background:{BG}">'
     # top strip: still visible when the sleeve is closed
     i += box(10, 0, 160, VIS,
              f'<div style="position:absolute;left:14mm;right:14mm;top:7.5mm;display:flex;align-items:flex-end;justify-content:space-between">'
@@ -94,7 +99,7 @@ def inside():
              f'<p class="sans" style="{col}">Your membership comes back to you as treatment credit. One credit is worth £1.</p>'
              f'<p class="sans" style="{col};margin-top:1.6mm">When you book, your Privé price is applied first, then your credit. Any balance can be paid separately.</p></div>'
              f'<div><p {h4}>Your benefits</p>{perks}</div></div>'
-             f'<div style="position:absolute;left:14mm;right:14mm;bottom:8mm;border-top:.25mm solid #e2d9cc;padding-top:2.6mm;display:flex;justify-content:space-between">'
+             f'<div style="position:absolute;left:14mm;right:14mm;bottom:8mm;border-top:.25mm solid {LINE};padding-top:2.6mm;display:flex;justify-content:space-between">'
              f'<p class="sans" style="font-size:6pt;color:{MUTED}">Membership terms: sorasora.co.uk/terms</p>'
              f'<p class="sans" style="font-size:6pt;color:{MUTED}">info@sorasora.co.uk</p></div>')
     return i + '</div>'
