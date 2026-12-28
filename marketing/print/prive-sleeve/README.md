@@ -17,7 +17,7 @@
 - **Construction (owner confirmed it opens like a folder, 28 Dec 2026):** back panel 160 × 90 on top; front
   flap 160 × 70 folds up along the 90 mm line; two 10 mm side flaps on the front flap fold in and are
   **not glued**. Closed, the flap covers the back panel from 20 mm down, so the top 20 mm of the inside
-  ("To ____  SORA PRIVÉ") shows above the flap. Opened, the inside of the flap shows how the credit works.
+  ("SORA PRIVÉ") shows above the flap. Opened, the inside of the flap shows how the credit works.
 - The card (85.6 × 54 mm, standard card size) sits on the inside of the back panel, held by four corner slits.
 - **Ask the printer for their dieline for this size and send it over.** If their folds or flaps are different,
   the artwork is quick to move.
@@ -31,10 +31,9 @@
 - Suggested stock: 350–400 gsm uncoated or soft-touch board, matt finish.
 - No glue: the side flaps just fold in. Crease all three folds.
 - Smallest text is 6 pt, in cream on brown: ask the printer to check it stays crisp.
-- The "To ______" line is on brown, so staff need a **gold or white pen** to write names.
 
 ## Wording (from membership.html and the terms, 28 Dec 2026)
-- Front: SORA STUDIO · Privé. Inside top: "To ______" and SORA PRIVÉ. Under the card: "A moment to yourself, at SORA."
+- Front: SORA STUDIO · Privé. Inside top: SORA PRIVÉ. Under the card: "A moment to yourself, at SORA."
 - Inside flap: how the credit works, the five Privé benefits, sorasora.co.uk/terms, info@sorasora.co.uk.
 - Back: the Sora mark, そら · the sky, 6 Pegler Square, Kidbrooke Village, London SE3 9GR,
   sorasora.co.uk · @sorasoraldn · info@sorasora.co.uk.

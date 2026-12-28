@@ -81,10 +81,8 @@ def inside():
     i = f'<div class="page" style="background:{BG}">'
     # top strip: still visible when the sleeve is closed
     i += box(10, 0, 160, VIS,
-             f'<div style="position:absolute;left:14mm;right:14mm;top:7.5mm;display:flex;align-items:flex-end;justify-content:space-between">'
-             f'<div style="display:flex;align-items:flex-end;gap:2.5mm"><span class="serif" style="font-style:italic;font-size:15pt;line-height:1;color:{INK}">To</span>'
-             f'<span style="display:inline-block;width:58mm;border-bottom:.25mm solid {GOLD};margin-bottom:1mm"></span></div>'
-             f'<p class="caps" style="font-size:6.5pt;letter-spacing:.42em;color:{MUTED};margin-bottom:.8mm">Sora Privé</p></div>')
+             f'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">'
+             f'<p class="caps" style="font-size:6.5pt;letter-spacing:.5em;padding-left:.5em;color:{MUTED}">Sora Privé</p></div>')
     # line under the card
     i += box(10, CY + CARD_H + 2.2, 160, 6, f'<p class="serif" style="text-align:center;font-style:italic;font-size:10pt;color:{BODY}">A moment to yourself, at SORA.</p>')
     # inside of the flap (upright when the sleeve is open)
