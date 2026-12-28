@@ -43,9 +43,9 @@ There is no discount on the leaflet, because the 10% welcome offer was removed.
 
 [CONFIRM] The launch calendar sheet still assumes a grand opening on Sat 13 Feb 2027. The website says Friday 26 February. The leaflet follows the website.
 
-[CONFIRM] **Front photo:** the full-page photo is the nail lounge from the website, `assets/nails.jpg`, with a brown gradient rising from the bottom (owner, 28 Dec 2026). Two things to check:
-- **Resolution.** The website copy is only 1400 × 1019 px. Across a full A5 page that's about 105 dpi, so it will print soft. Print needs about 300 dpi. Please get the original full-size file (ideally 3500 px tall or more) from the designer or photographer, save it as `assets/nails.jpg`, or point `build.py` at it, and rebuild.
-- **Photo or render?** If this image is a designer's 3D render rather than a photo of the finished studio, ask whether it is still a fair picture of the real studio before printing.
+[CONFIRM] **Front photo:** `nail-lounge-front.jpg`, supplied by the owner on 28 Dec 2026. It's the nail lounge with the arched shelves, shown full page with a brown gradient rising from the bottom.
+- **Resolution.** The file is 1600 × 1164 px, about 135 dpi across the A5 page. That's better than the website copy (about 105 dpi), but still below the roughly 300 dpi that prints sharply. It may have been compressed when it was sent through chat. If a larger original exists (about 3500 px tall or more), replace `nail-lounge-front.jpg` and run `python3 build.py && node render.cjs`.
+- **It is a 3D render.** The street outside the window isn't Kidbrooke. That's fine as a picture of the studio's design, but check the finished studio matches it before printing.
 
 [CONFIRM] To see which venue works best, the website needs analytics that record `utm_source`, for example Vercel Web Analytics. Without that, count the sign-ups in the weeks after each drop.
 
