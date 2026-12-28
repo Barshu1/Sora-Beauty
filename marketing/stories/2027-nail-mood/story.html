@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:linear-gradient(170deg,#f3ede3 0%,#ece3d5 60%,#e6dccb 100%);font-family:Inter,sans-serif;color:#4a3b33}
+.top{position:absolute;top:150px;left:0;right:0;text-align:center}
+.mark{width:58px;height:auto;display:block;margin:0 auto 18px}
+.brand{font-family:Jost;letter-spacing:.5em;padding-left:.5em;font-size:21px;color:#6b5a4f;text-transform:uppercase;margin:0}
+h1{font-family:'Cormorant Garamond';font-weight:400;font-size:84px;line-height:1;margin:30px 0 0;white-space:nowrap;color:#4a3b33}
+h1 i{font-style:italic}
+.panel{position:absolute;left:70px;right:70px;height:470px;border-radius:30px;overflow:hidden;padding:26px;box-sizing:border-box;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.dark{top:500px;background:linear-gradient(160deg,#35241b,#2a1b13)}
+.soft{top:1150px;background:linear-gradient(160deg,#f6e7e3,#efdcd6)}
+.panel .ph{background-size:cover;background-position:center;border-radius:18px}
+.panel .ph.big{grid-row:1/3}
+.label{position:absolute;left:0;right:0;text-align:center;font-family:'Cormorant Garamond';font-style:italic;font-size:46px}
+.dark-l{top:432px;color:#4a3b33}
+.soft-l{top:1082px;color:#4a3b33}
+.label span{font-family:Jost;font-style:normal;font-size:18px;letter-spacing:.4em;vertical-align:middle;color:#b89b6e;margin:0 14px}
+.poll{position:absolute;left:190px;right:190px;top:990px;height:68px;border:3px dashed #b89b6e;border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:Jost;font-size:20px;letter-spacing:.2em;color:#b89b6e;text-transform:uppercase}
+.foot{position:absolute;top:1652px;left:0;right:0;text-align:center;font-family:Jost;font-size:22px;letter-spacing:.32em;color:#6b5a4f;text-transform:uppercase}
+.foot b{font-weight:500;color:#4a3b33}
+body.clean .poll{display:none}
+</style></head><body>
+<div class="top"><img class="mark" src="../../../assets/logo-mark-gold.png" alt=""><p class="brand">Sora Studio</p><h1>Your <i>2027</i> nail mood?</h1></div>
+<div class="label dark-l"><span>✦</span>Dark &amp; dramatic<span>✦</span></div>
+<div class="panel dark">
+ <div class="ph big" style="background-image:url(../../../assets/gallery/nails-7.jpg)"></div>
+ <div class="ph" style="background-image:url(../../../assets/gallery/nails-4.jpg)"></div>
+ <div class="ph" style="background-image:url(../../../assets/gallery/nails-6.jpg)"></div>
+</div>
+<div class="poll">Poll sticker here</div>
+<div class="label soft-l"><span>✦</span>Soft &amp; floral<span>✦</span></div>
+<div class="panel soft">
+ <div class="ph big" style="background-image:url(../../../assets/gallery/nails-1.jpg)"></div>
+ <div class="ph" style="background-image:url(../../../assets/gallery/nails-5.jpg)"></div>
+ <div class="ph" style="background-image:url(../../../assets/gallery/nails-2.jpg)"></div>
+</div>
+<div class="foot">DM <b>“SORA”</b> for an invite</div>
+<script>if(location.hash==='#clean')document.body.classList.add('clean')</script>
+</body></html>
