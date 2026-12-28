@@ -53,17 +53,19 @@ p{{margin:0}}
 </style></head><body>'''
 
 def front():
-    o = '<div class="page">'
-    o += box(0, 16, W, 0, mark(11))
-    o += box(0, 31, W, 0, '<p class="caps" style="text-align:center;font-size:7.5pt;letter-spacing:.5em;padding-left:.5em;color:#6b5a4f">Sora Studio</p>')
-    o += box(0, 40, W, 0, '<p class="serif" style="text-align:center;font-size:31pt;line-height:1.02;font-weight:400">A calm new studio,<br><i>just around the corner</i></p>')
-    o += box(0, 66, W, 0, f'<p class="caps" style="text-align:center;font-size:7.2pt;letter-spacing:.34em;padding-left:.34em;color:{BODY}">Nails &nbsp;·&nbsp; Hair &nbsp;·&nbsp; Facials &nbsp;·&nbsp; Lashes</p>')
-    # hero photo, shown whole: nails-5 is 1320x1063
-    pw = 112; ph = round(pw * 1063 / 1320, 2)
-    o += box((W-pw)/2, 76, pw, ph, '', f"background:url('{G}/nails-5.jpg') center/100% 100% no-repeat;border-radius:4mm;box-shadow:0 1.2mm 4mm rgba(60,40,25,.18)")
-    o += box(0, 76+ph+8, W, 0, '<p class="serif" style="text-align:center;font-size:21pt;font-style:italic;line-height:1">Opening Friday 26 February</p>')
-    o += box(0, 76+ph+19, W, 0, f'<p class="caps" style="text-align:center;font-size:7pt;letter-spacing:.3em;padding-left:.3em;color:{BODY}">6 Pegler Square · Kidbrooke Village · SE3 9GR</p>')
-    o += box(0, 196, W, 0, f'<p class="caps" style="text-align:center;font-size:7pt;letter-spacing:.3em;padding-left:.3em;color:{GOLD}">sorasora.co.uk &nbsp;·&nbsp; @sorasoraldn</p>')
+    # full-bleed store photo (assets/nails.jpg, the nail lounge), deep brown gradient rising from the bottom
+    A = os.path.join(HERE, '..', '..', '..', 'assets')
+    C = '#f3ede3'; C2 = '#e3d3bb'
+    o = (f'<div class="page" style="background:url(\'{A}/nails.jpg\') 50% 100%/auto 112% no-repeat">'
+         '<div style="position:absolute;inset:0;background:linear-gradient(to top,#24170f 0%,#2a1b13 22%,rgba(42,27,19,.9) 33%,rgba(42,27,19,.5) 45%,rgba(42,27,19,0) 58%)"></div>')
+    o += box(0, 120, W, 0, mark(8))
+    o += box(0, 131.5, W, 0, f'<p class="caps" style="text-align:center;font-size:7.5pt;letter-spacing:.5em;padding-left:.5em;color:{C2}">Sora Studio</p>')
+    o += box(0, 138, W, 0, f'<p class="serif" style="text-align:center;font-size:28pt;line-height:1.02;color:{C}">A calm new studio,<br><i>just around the corner</i></p>')
+    o += box(0, 162, W, 0, f'<p class="caps" style="text-align:center;font-size:7.2pt;letter-spacing:.34em;padding-left:.34em;color:{C2}">Nails &nbsp;·&nbsp; Hair &nbsp;·&nbsp; Facials &nbsp;·&nbsp; Lashes</p>')
+    o += box(40, 170, W-80, 0, '<div style="border-top:.25mm solid rgba(205,181,138,.55)"></div>')
+    o += box(0, 175, W, 0, f'<p class="serif" style="text-align:center;font-size:21pt;font-style:italic;line-height:1;color:{C}">Opening Friday 26 February</p>')
+    o += box(0, 186, W, 0, f'<p class="caps" style="text-align:center;font-size:7pt;letter-spacing:.3em;padding-left:.3em;color:{C2}">6 Pegler Square · Kidbrooke Village · SE3 9GR</p>')
+    o += box(0, 197, W, 0, '<p class="caps" style="text-align:center;font-size:7pt;letter-spacing:.3em;padding-left:.3em;color:#cdb58a">sorasora.co.uk &nbsp;·&nbsp; @sorasoraldn</p>')
     return o + '</div>'
 
 SERVICES = [
