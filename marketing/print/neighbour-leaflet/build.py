@@ -53,10 +53,10 @@ p{{margin:0}}
 </style></head><body>'''
 
 def front():
-    # full-bleed store photo (nail-lounge-front.jpg, owner's file, 28 Dec 2026), deep brown gradient rising from the bottom
+    # full-bleed store photo (nail-lounge-front-4k.jpg: owner's file, AI-upscaled 4K with Higgsfield, 28 Dec 2026), deep brown gradient rising from the bottom
     A = os.path.join(HERE, '..', '..', '..', 'assets')
     C = '#f3ede3'; C2 = '#e3d3bb'
-    o = (f'<div class="page" style="background:url(\'{HERE}/nail-lounge-front.jpg\') 56% 100%/auto 100% no-repeat">'
+    o = (f'<div class="page" style="background:url(\'{HERE}/nail-lounge-front-4k.jpg\') 56% 100%/auto 100% no-repeat">'
          '<div style="position:absolute;inset:0;background:linear-gradient(to top,#24170f 0%,#2a1b13 22%,rgba(42,27,19,.9) 33%,rgba(42,27,19,.5) 45%,rgba(42,27,19,0) 58%)"></div>')
     o += box(0, 120, W, 0, mark(8))
     o += box(0, 131.5, W, 0, f'<p class="caps" style="text-align:center;font-size:7.5pt;letter-spacing:.5em;padding-left:.5em;color:{C2}">Sora Studio</p>')
