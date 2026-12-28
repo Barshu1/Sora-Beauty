@@ -70,7 +70,7 @@ def front():
 
 SERVICES = [
     ('Nails', 'Manicures, pedicures, gel, BIAB, acrylic, extensions and nail art.', 'Manicures &amp; pedicures<br>from £17'),
-    ('Hair', 'Cuts, blow-dries, colour and treatments for healthy, easy hair.', 'Blow-dries from £35<br>Ladies’ cuts from £60'),
+    ('Hair <span style="font-family:Jost,sans-serif;font-size:6.6pt;letter-spacing:.24em;color:#b89b6e;vertical-align:middle;margin-left:2mm">LADIES &amp; GENTS</span>', 'Unisex cuts, blow-dries, colour and treatments for healthy, easy hair.', 'Gents’ cuts from £35<br>Ladies’ cuts from £60<br>Blow-dries from £35'),
     ('Facials', 'Restoring facials tailored to your skin, from deep cleanse to glow.', 'from £40'),
     ('Lashes', 'Lash lifts, tints and extensions, from soft and natural to full volume.', 'from £18'),
 ]
